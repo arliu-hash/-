@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四层 · 工匠志</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#372c27;background:#f9f4e9;font:13px system-ui;overflow:hidden}canvas{position:fixed;inset:0;cursor:grab}canvas:active{cursor:grabbing}header,nav,aside,#layers,footer,#load,section{position:fixed;z-index:2}header{left:3vw;top:4vh;pointer-events:none;display:flex;gap:14px;align-items:center}h1{font:600 24px 'Songti SC',serif;letter-spacing:.15em;margin:4px 0}small,footer{font:10px Georgia,serif;letter-spacing:.26em;color:#89522b}aside{right:3vw;top:4vh}button,nav,#layers,section{border:1px solid #66463235;border-radius:6px;background:#fffaf0ed;color:inherit}button{cursor:pointer;font:inherit;padding:9px 14px}button:hover{background:#f3dbb1}.on{color:#fff6dd;background:#493423!important}nav,section{left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px;box-shadow:0 3px 13px #39160a0a}nav{bottom:3.7vh}section{top:3.7vh}nav button,section button{border:0;background:none;border-radius:4px}#layers{right:3vw;top:calc(4vh + 46px);padding:13px 22px;line-height:2.45}label{display:block;cursor:pointer}input{accent-color:#97422e;margin-right:12px}footer{left:3vw;bottom:5vh;letter-spacing:.09em}#load{top:50%;width:100%;text-align:center}
+@media(max-width:960px){footer{display:none}nav button,section button{padding:9px 8px;font-size:12px}header,aside{top:16px}h1{font-size:18px}small{font-size:9px}nav,section{max-width:96vw;overflow:auto}aside button{padding:6px 7px}section{top:74px}#layers{top:52px}svg{display:none}}
+</style>
+<body><header><svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="#9f6326"><circle cx="24" cy="24" r="23"/><circle cx="24" cy="24" r="16" stroke-dasharray="2 3"/><path d="M5 24H43M24 5V43"/><circle cx="24" cy="24" r="10" fill="#e9b44f"/><path d="M15 27L33 21M17 31L33 26"/></svg><div><small>LEVEL IV · BABEL</small><h1>工匠志</h1></div></header>
+<section><button data-role="0">全员</button><button data-role="1">机械工匠</button><button data-role="2">石匠</button><button data-role="3">记录测量员</button></section>
+<aside><button id="mode">精细版</button> <button id="menu">图层</button> <button id="save">存图</button></aside><div id="layers" hidden></div>
+<div id="load">正在载入角色…</div>
+<nav><button data-pose="0">原画角度</button><button data-pose="1">侧面</button><button data-pose="2">反面</button><button data-pose="3">斜俯</button><button data-pose="4">面部</button><button data-pose="5">装备</button><button id="spin">↻ 旋转</button></nav>
+<footer>拖动旋转　/　滚轮缩放　/　右键平移</footer>
+<script>/*assets*/</script></body></html>

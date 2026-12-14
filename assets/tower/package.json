@@ -1,0 +1,16 @@
+{
+  "name":"babel-meridian",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"node Studio/build.mjs",
+    "generate":"python3 Studio/tower.py && python3 Studio/tower.py --mobile",
+    "check":"node Studio/check.mjs Babel.glb"
+  },
+  "dependencies":{
+    "forma-3d":"0.4.6",
+    "three":"0.181.2",
+    "esbuild":"0.28.2",
+    "gltf-validator":"2.0.0-dev.3.10"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name":"babel-fourth-level",
+  "private":true,
+  "type":"module",
+  "scripts":{
+    "build":"node Studio/build.mjs",
+    "generate":"python3 Studio/guild.py && python3 Studio/guild.py --mobile",
+    "check":"node Studio/lineup.mjs"
+  },
+  "dependencies":{
+    "forma-3d":"0.4.6",
+    "three":"0.181.2",
+    "esbuild":"0.28.2",
+    "gltf-validator":"2.0.0-dev.3.10"
+  }
+}

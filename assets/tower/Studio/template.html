@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巴别塔 · The Meridian</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#363047;background:#faf3e9;font:13px system-ui;overflow:hidden}canvas{position:fixed;inset:0;cursor:grab}canvas:active{cursor:grabbing}header,nav,aside,#layers,footer,#load{position:fixed;z-index:2}header{left:3.4vw;top:5vh;pointer-events:none}h1{font:500 34px 'Songti SC',serif;letter-spacing:.2em;margin:10px 0}small,footer{font:11px Georgia,serif;letter-spacing:.22em;color:#975c44}aside{right:3vw;top:5vh}button,nav,#layers{border:1px solid #66463230;border-radius:8px;background:#fff9eff0;color:inherit}button{cursor:pointer;font:inherit;padding:10px 14px}button:hover{background:#f1dfcb}.on{color:#ffefd6;background:#403952!important}nav{bottom:3vh;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px;box-shadow:0 5px 20px #39160a0c}nav button{border:0;background:none;border-radius:5px}#layers{right:3vw;top:calc(5vh + 52px);padding:13px 22px;line-height:2.45}label{display:block;cursor:pointer}input{accent-color:#97422e;margin-right:12px}footer{left:3.4vw;bottom:5vh;letter-spacing:.09em}#load{top:50%;width:100%;text-align:center}
+@media(max-width:930px){footer{display:none}nav button{padding:10px 8px;font-size:12px}header,aside{top:20px}h1{font-size:23px}small{font-size:9px}nav{max-width:96vw;overflow:auto}aside button{padding:7px 9px}#layers{top:65px}}
+</style>
+<body><header><small>THE MERIDIAN</small><h1>巴别塔</h1></header>
+<aside><button id="mode" title="切换精细版与移动版">精细版</button> <button id="menu">图层</button> <button id="save">存图</button></aside><div id="layers" hidden></div>
+<div id="load">正在装配拱廊…</div>
+<nav><button data-pose="0">正面</button><button data-pose="1">斜俯</button><button data-pose="2">背面</button><button data-pose="3">塔心</button><button data-pose="4">日轮门</button><button data-pose="5">塔冠</button><button id="spin">↻ 旋转</button></nav>
+<footer>拖动旋转　/　滚轮缩放　/　右键平移</footer>
+<script>/*assets*/</script></body></html>

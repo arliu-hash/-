@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env*
+!.env.example
+*.log
+*.blend[0-9]*
+*.zip
+*.bundle
+dist/
+coverage/
+assets/tower/Babel.html
+assets/guild/Guild.html
