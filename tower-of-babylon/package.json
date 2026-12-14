@@ -1,0 +1,10 @@
+{
+  "name":"tower-of-babylon-web",
+  "private":true,
+  "scripts":{
+    "setup":"npm ci --prefix caravan && npm ci --prefix scene01",
+    "caravan":"npm run build --prefix caravan -- --base ./ --outDir ../scene01/public/caravan --emptyOutDir",
+    "build":"npm run caravan && npm run build --prefix scene01",
+    "dev":"npm run caravan && npm run dev --prefix scene01"
+  }
+}

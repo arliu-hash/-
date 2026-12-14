@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#eee9db" />
+    <link rel="icon" href="data:," />
+    <title>Tower of Babylon · 城外商队</title>
+  </head>
+  <body>
+    <main id="stage" aria-label="巴比伦城外商队，交互式三维版画"></main>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="2" fill="#914c35" />
+          <path
+            d="M6 30h28M8 27h24l-2-6h-4l-1-6h-4l-1-6h-3l-1 6h-3l-1 6H9zM11 23l18-2M14 17l10-2M9 27l21-3"
+            stroke="#f6ebd2"
+            stroke-width="1.35"
+          /></svg
+        ><span>Tower of Babylon</span>
+      </div>
+      <button id="settings" aria-expanded="false">
+        <i data-icon="sliders"></i>渲染调节<i data-icon="down"></i>
+      </button>
+    </header>
+    <section class="caption">
+      <div class="chapter"><b></b>巴比伦城外</div>
+      <h1>The Caravan</h1>
+      <p>城 外 商 队</p>
+    </section>
+    <aside id="panel" hidden>
+      <div class="panelTitle">渲染调节 <em>Cross-hatch I</em></div>
+      <div id="fields"></div>
+      <details>
+        <summary>高级参数</summary>
+        <div id="advanced"></div>
+      </details>
+      <div class="actions">
+        <button id="pause">暂停动画</button
+        ><button id="save">保存当前效果</button
+        ><button id="reset">恢复默认</button>
+      </div>
+    </aside>
+    <footer>
+      <div class="instructions">
+        <span><i data-icon="mouse"></i>移动鼠标探看</span><b></b
+        ><span><i data-icon="scroll"></i>上下滚动探索</span>
+      </div>
+      <div class="tools">
+        <button id="play" title="暂停动画" aria-label="暂停动画">
+          <i data-icon="pause"></i></button
+        ><button id="full" title="切换全屏" aria-label="切换全屏">
+          <i data-icon="full"></i>
+        </button>
+      </div>
+    </footer>
+    <div id="load" role="status">正在载入商队…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

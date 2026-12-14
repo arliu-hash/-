@@ -1,0 +1,14 @@
+{
+  "name": "tower-of-babylon",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000 --strictPort",
+    "build": "vite build"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "three": "^0.180.0",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}
