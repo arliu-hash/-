@@ -8,7 +8,9 @@ RNG=Random(913)
 U=RNG.uniform
 pick=RNG.choice
 # Monument dimensions, in metres. Intervals share the same parameter t in revolutions.
+# 基础半径、每圈退距、每圈升高、圈数、每圈采样数。长度单位为米。
 BASE,SETBACK,PITCH,TURNS,STEPS=52,6.25,19,5.5,88
+# 每圈开间数。修改后同时检查门楼和西侧引桥的净空。
 BAYS=[25,22,19,16,14,12]
 WELL=6.5
 if LOD:STEPS=64
@@ -34,6 +36,7 @@ def archdef(n):
     S.append(f'def arcade{n}(w,a,b,h,k,d) = extrude2d([(-w,0),(-a,0),{a},(a,0),(w,0),(w,h+k),(-w,h-k)],-d/2,d/2) | rot(90,0,0)')
 for n in [6,8,10,14,20]:archdef(n)
 N=0
+# 统一输出具名构件。组名决定移动端合批边界，勿随意改序。
 def put(tag,expr,mat='lime',x=0,r=0,z=0,a=0):
     global N
     if LOD and tag in ('String','Abacus','Key','Sill','Orphrey','Lintel','Finial','Spine','Boss','Rib'):return

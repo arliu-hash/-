@@ -4,7 +4,13 @@
   "scripts": {
     "build": "npm --prefix assets/tower run build && npm --prefix assets/guild run build",
     "generate": "npm --prefix assets/tower run generate && npm --prefix assets/guild run generate",
-    "test": "npm run build && git diff --exit-code HEAD -- assets"
+    "test": "npm run build && npm run check && git diff --exit-code HEAD -- assets",
+    "check": "node tools/check-models.mjs"
   },
-  "dependencies": {"forma-3d":"0.4.6","three":"0.181.2","esbuild":"0.28.2","gltf-validator":"2.0.0-dev.3.10"}
+  "dependencies": {
+    "forma-3d": "0.4.6",
+    "three": "0.181.2",
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
 }

@@ -29,3 +29,7 @@ npm test
 - 避免提交密钥、个人配置、依赖目录和临时导出包。新增外部素材时记录来源及使用许可。
 
 ![第四层角色](assets/guild/Guild.jpg)
+
+## 开发入口
+
+[目录分工与加载示例](docs/architecture.md) · [模型索引](src/models.mjs) · [自动校验](tools/check-models.mjs)

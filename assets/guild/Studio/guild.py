@@ -26,6 +26,7 @@ def rot(a):return ' | rot'+tup(a) if any(a) else ''
 def move(p):return ' | move'+tup(p) if any(p) else ''
 zero=(0,0,0)
 @contextmanager
+# 局部坐标变换。先旋转再平移，所有位置以厘米为单位。
 def frame(p=zero,yaw=0,tilt=0,roll=0):
     stack.append(rot((tilt,roll,0))+rot((0,0,yaw))+move(p))
     try:yield
@@ -218,6 +219,7 @@ def arm(a,b,w,c,thick,wrap=False):
 def stud(p,r=1):
     disk('Rivet',bronze,p,r,.6,12)
     disk('Pin',gilt,add(p,(0,-.37,0)),r*.61,.44,10)
+# 机械工匠。支臂端点须与背架、量尺相接。
 def artisan():
     begin();group('00_Figure')
     for s in [-1,1]:
@@ -317,6 +319,7 @@ def artisan():
         for i in range(16):box('Graduation',bronze,(-5+i*2,-.81,.87),(.18,.16,1 if i%4 else 1.91))
     end('Artisan')
 artisan()
+# 石匠背对参考相机，机械臂朝向画面左侧。
 def mason():
     begin();group('00_Figure')
     for s in [-1,1]:
@@ -429,6 +432,7 @@ def mason():
                 rod('Socket',iron,(-10,0,0),(-6,0,0),2.12)
     end('Mason')
 mason()
+# 记录测量员。调整双手时同步调整记录板、笔和袖口。
 def scribe():
     begin();group('00_Figure')
     for s in [-1,1]:
