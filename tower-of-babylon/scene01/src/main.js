@@ -1,3 +1,4 @@
+import {paperCursor} from './cursor';
 import {narration,caravanSound} from './voice';
 import {skyPrint} from "./sky";
 import * as T from "three";
@@ -23,6 +24,7 @@ const r = new T.WebGLRenderer({
   }),
   canvas = r.domElement;
 $("#stage").append(canvas);
+const updateCursor=paperCursor(canvas);
 let locked = false,
   dirty = true,
   paused = false,
@@ -87,6 +89,12 @@ void main(){q=uv*6400.-vec2(3200.,1200.);norm=normal;gl_Position=projectionMatri
 scene.add(wall);
 import { stones } from './stones';
 import {mason} from "./mason";
+import {traveller} from './traveller';
+const closeup=traveller(uniforms,hatch);
+let portraitReady=false,portraitFailed=false;
+closeup.ready.then(()=>{portraitReady=true;dirty=true}).catch(error=>{
+ console.error(error);portraitFailed=true;dirty=true;
+});
 const workshop=mason(canvas,uniforms,hatch);
 const stonePass=stones(canvas, uniforms, hatch, ()=>dirty=true);
 const hints=document.querySelectorAll('.instructions span');
@@ -246,7 +254,8 @@ canvas.onpointerleave = center;
 window.onblur = center;
 // Account for the dry strokes and leave one third of a viewport before the quarry.
 const gapDelay=(.927+.854*.53+.32-1.09)/1.09;
-const cityCenter=2.96+.64*(1.555+gapDelay);
+const portraitCenter=1.31, cityOffset=1.21;
+const cityCenter=2.96+.64*(cityOffset+1.555+gapDelay);
 function pan(delta) {
   target = T.MathUtils.clamp(target + (delta * s.scroll) / 1840, 0, cityCenter);
   resetPath();
@@ -302,21 +311,61 @@ const city=document.createElement('iframe');
 city.title='02A 巴比伦城外';
 city.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:none;pointer-events:none;visibility:hidden';
 $('#stage').after(city);
+let retries=0, stalled=false, watchdog, lastProgress;
+function watchCity(){
+  clearTimeout(watchdog);
+  watchdog=setTimeout(()=>{stalled=true;dirty=true},60000);
+}
+function preloadCity(){
+  stalled=false;
+  city.src='./caravan/'+(retries?'?retry='+Date.now():'');
+  lastProgress=null;
+  watchCity();
+}
+function retryCity(){
+  retries++;
+  city.remove();
+  preloadCity();
+  $('#stage').after(city);
+}
+canvas.addEventListener('click',()=>{
+  if(stalled && pos>2.96 && city.contentDocument?.body?.dataset.ready!=='true')retryCity();
+});
+setTimeout(()=>{if(!city.src)preloadCity()},1200);
 function frame(now) {
   const dt = Math.min(0.2, (now - last) * 0.001);
   last = now;
   if (!paused) time += dt;
   const k = 1 - Math.exp(-s.damping * dt);
   smooth.lerp(ptr, k);
-  pos += (target - pos) * k;
-  if(target>.65 && !city.src) city.src='./caravan/index.html';
+  // Keep incoming scroll intent, but wait at the quarry until the spread can render.
+  const status=city.contentDocument?.body?.dataset;
+  const ready=status?.ready==='true';
+  const limit=!portraitReady&&!portraitFailed?2.96:ready?cityCenter:2.96+.64*portraitCenter;
+  const destination=Math.min(target,limit);
+  let step=(destination-pos)*k;
+  if(Math.max(pos,pos+step)>2.96 && Math.min(pos,pos+step)<cityCenter){
+    step=T.MathUtils.clamp(step,-.095,.095);
+  }
+  pos+=step;
+  if(target>.15 && !city.src)preloadCity();
   const quarryExit=Math.max(0,(pos-2.96)/.64);
-  const travel=pos>=cityCenter-.00001?1.555:Math.max(-.4,quarryExit-gapDelay);
+  const cityExit=Math.max(0,quarryExit-cityOffset);
+  const travel=pos>=cityCenter-.00001?1.555:cityExit-gapDelay;
   const child=city.contentWindow;
-  const ready=child.document.body?.dataset.ready==='true';
+  if(ready){clearTimeout(watchdog);stalled=false}
+  else if(status?.failed || stalled){
+    if(retries<2)retryCity();
+    else stalled=true;
+  }
+  else if(status?.progress && lastProgress!==status.progress){
+    lastProgress=status.progress;
+    watchCity();
+  }
+  const loading=stalled?'轻触重试载入商队':'载入城外商队 '+(status?.progress||'');
   caravanSound(ready?travel:0,paused);
-  child.explore?.(travel,smooth.x,smooth.y,paused);
-  city.style.visibility=travel>.015 && ready?'visible':'hidden';
+  child.explore?.(travel,smooth.x,smooth.y,paused,-gapDelay);
+  city.style.visibility=travel> -gapDelay && ready?'visible':'hidden';
   const inCity=travel>.62 && ready;
   if(inCity!==document.body.classList.contains('city')){
     document.body.classList.toggle('city',inCity);
@@ -338,19 +387,21 @@ function frame(now) {
       container.hidden=inCity;
     }
   }
-  if(quarryExit>=1.06 && ready){
+  if(cityExit>=1.06 && ready){
+    canvas.canStrike=canvas.nearStone=false;updateCursor();
     if(city.paperReady!==canvas.width+"x"+canvas.height){r.render(scene,camera);city.paperReady=canvas.width+"x"+canvas.height}
-    if(!city.sleeping) {workshop(r,0,0,true);city.sleeping=true;}
-    hints[0].lastChild.textContent=document.body.classList.contains('voice-blocked')?'轻触画面听旁白':'移动鼠标探看';
+    if(!city.sleeping) {workshop(r,0,0,paused);city.sleeping=true;}
+    hints[0].lastChild.textContent=document.body.classList.contains('voice-blocked')?'启用声音 · ↑ 键或轻触':'移动鼠标探看';
     hints[1].lastChild.textContent=travel>1.554?'向下滚动返回':'上下滚动探索';
     return;
   }
   city.sleeping=false;city.paperReady=false;
   const top = T.MathUtils.smoothstep(pos, 0.69, 1),
     y = Math.min(1648, pos * 2000),
-    angle = top * .16;
+    angle = top*.285 - .18*Math.sin(Math.PI*T.MathUtils.smoothstep(pos,0,.45))
+      +.12*Math.sin(Math.PI*T.MathUtils.smoothstep(pos,.45,1));
   const x = smooth.x * 108 * s.horizontal * s.track,
-    dy = smooth.y * 54 * s.vertical * s.track;
+    dy = smooth.y * 92 * s.vertical * s.track;
   camera.position.set(
     x,
     y + top * 382 + 1152 * Math.sin(angle) + dy,
@@ -359,7 +410,7 @@ function frame(now) {
   camera.lookAt(x * 0.18, y + top * 382 + dy * 0.18, -top * 74);
   const turn=T.MathUtils.smoothstep(pos,1,1.45);
   if(turn>0){
-    const pitch=.16+turn*(Math.PI/2-.16);
+    const pitch=.285+turn*(Math.PI/2-.285);
     // Start tracking before the pitch settles, then keep a constant scroll speed.
     const lead=T.MathUtils.clamp(pos-1.33,0,.12);
     // Keep the long broken strokes, then cross the bare tail quickly.
@@ -393,8 +444,10 @@ function frame(now) {
   const reveal=T.MathUtils.clamp((pos-1.765)/.57,0,1);
   const advance=T.MathUtils.clamp((pos-2.34)/.62,0,1);
   stonePass(r,reveal,paused?0:dt,paused,advance);
-  const hint=workshop(r,advance,paused?0:dt,paused,ready?quarryExit:0);
-  const labels=[document.body.classList.contains('voice-blocked')?'轻触画面听旁白':travel>.1?(ready?'移动鼠标探看':'载入城外商队'):advance>.91?hint:reveal?'移动拨开石块':pos>.23?'移动鼠标探看':'移动留下脚印',pos>2.90?'上下滚动探索':'向上滚动探索'];
+  const hint=workshop(r,quarryExit>=1.06?0:advance,paused?0:dt,paused,quarryExit);
+  closeup.draw(r,portraitCenter-quarryExit,smooth,time,ptr,paused?0:dt,paused);
+  updateCursor();
+  const labels=[document.body.classList.contains('voice-blocked')?'启用声音 · ↑ 键或轻触':travel>.1||(!ready&&target>3.82)?(ready?'移动鼠标探看':loading):quarryExit>.75?(portraitFailed?'人物载入失败':'移动鼠标探看'):advance>.91?hint:reveal?'移动拨开石块':pos>.23?'移动鼠标探看':'移动留下脚印',pos>2.90?'上下滚动探索':matchMedia('(pointer:fine)').matches?'滚轮或 ↑ 键向上探索':'向上滚动探索'];
   hints.forEach((el,i)=>{if(el.lastChild.textContent!==labels[i])el.lastChild.textContent=labels[i]});
   $("#load").hidden = true;
 }
@@ -434,6 +487,11 @@ panel.onpointerleave = () => (locked = false);
 panel.onwheel = (e) => e.stopPropagation();
 addEventListener("keydown", (e) => {
   if (e.key === "Escape") toggle(false);
+  if(e.target.closest("input, button, #panel") || e.ctrlKey || e.metaKey || e.altKey)return;
+  if(e.key==="ArrowUp"||e.key==="ArrowDown"){
+    e.preventDefault();
+    pan(e.key==="ArrowUp"?160:-160);
+  }
 });
 const fields = [
   ["排线"],
@@ -527,6 +585,8 @@ for (const [key, label, min, max, step] of fields) {
 sync();
 function playback() {
   paused = !paused;
+  closeup.playback(paused);
+  dirty=true;
   $("#pause").textContent = paused ? "继续动画" : "暂停动画";
   $("#play").innerHTML = icon(paused ? "play" : "pause");
   $("#play").title = $("#play").ariaLabel = $("#pause").textContent;

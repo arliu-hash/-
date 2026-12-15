@@ -58,6 +58,7 @@ export function stones(canvas,uniforms,hatch,redraw){
  const gaze=new T.Vector2(),aim=new T.Vector2();
  const home=new T.Vector3();
  return (renderer,progress,dt,paused,advance)=>{
+   canvas.nearStone=false;
    const travel=(.61+.19*Math.min(1,canvas.clientWidth/canvas.clientHeight/1.4))*(1-progress)-advance*1.35;
    const width=900*canvas.clientWidth/canvas.clientHeight;
    camera.aspect=width/900;camera.updateProjectionMatrix();
@@ -69,11 +70,10 @@ export function stones(canvas,uniforms,hatch,redraw){
    else aim.set(pointer.x*2/width,pointer.y/450);
    gaze.lerp(aim,1-Math.exp(-dt*4.8));
    const room=Math.min(1,width/1050);
-   box.position.set(room*(4*Math.sin(.51*clock)-17*gaze.x),
-     -50+travel*1160+6*Math.cos(.63*clock)-16*gaze.y,-115+12*Math.sin(.48*clock));
+   box.position.set(-room*6*gaze.x,
+     -50+travel*1160-5*gaze.y,-115);
    voice(progress-advance,paused,frame.uniforms.titleWidth.value);
-   box.rotation.set(.12*gaze.y+.025*Math.sin(.44*clock)+travel*.12,
-     -.18*gaze.x+.032*Math.cos(.51*clock),.009*Math.sin(.65*clock));
+   box.rotation.set(.035*gaze.y,-.032*gaze.x,0);
    for(const {group,bits,x,y,size,angle,cuts} of groups){
      const span=size*1.28*Math.min(1.25,width/1120);
      const depth=.16+size/440,phase=clock*(.52+.31*x)+x*31+y*17;
@@ -83,15 +83,16 @@ export function stones(canvas,uniforms,hatch,redraw){
      const z=layer+18*Math.cos(phase);
      const projection=1-z/4200,scale=span*projection;
      group.position.set((x-.5)*width+drift*(6*Math.cos(phase)-34*depth*gaze.x),
-       (.5-y)*900+travel*(940+460*depth)+drift*(10*Math.sin(phase)-24*depth*gaze.y),z);
+       (.5-y)*900+travel*(770+850*depth)+drift*(10*Math.sin(phase)-24*depth*gaze.y),z);
      group.position.x*=projection;group.position.y*=projection;
-     group.rotation.set(.068*Math.sin(phase*.83)+.13*gaze.y,
+     group.rotation.set(.068*Math.sin(phase*.83)+.18*gaze.y-.43*travel,
        .085*Math.cos(phase)-.16*gaze.x,angle+.035*Math.sin(phase));
      for(const b of bits){
        const {center:c,bit,i}=b;
        home.copy(c).multiplyScalar(scale).applyQuaternion(group.quaternion).add(group.position);
        home.multiplyScalar(4200/(4200-home.z));
        const distance=Math.hypot(home.x-pointer.x,home.y-pointer.y);
+       if(!paused && distance<36+span*.23)canvas.nearStone=true;
        const target=(1-T.MathUtils.smoothstep(distance,15,78+span*.48))*(1+.55*speed);
        for(let t=dt;t>0;t-=.01){
          const h=Math.min(.01,t),k=target>b.f?15+i%4*2:9;

@@ -1,5 +1,5 @@
 import "./style.css";
-import {createSpread, walkLayout} from "./portrait.js";
+import {createSpread, walkLayout, groundWidth} from "./portrait.js";
 import {createWalk} from "./walk.js";
 let drawSpread;
 import { grasses } from "./grasses.js";
@@ -201,14 +201,24 @@ function projection() {
     -(408 - horizon + offset * (1 - (0.00155 * F) / 8)) /
     408 /
     Math.max(1, 1.34 / cam.aspect);
-  cam.projectionMatrix.elements[0]/=1.2;
+  cam.projectionMatrix.elements[0]/=groundWidth;
   cam.projectionMatrix.elements[5]/=2.70;
   cam.projectionMatrix.elements[9]=(cam.projectionMatrix.elements[9]-.34)/2.70;
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
 }
 addEventListener("resize", resize);
 resize();
-window.explore=(travel,x,y,stop)=>{
+// The iframe preserves its drawing buffer. Never expose the warm-up pose
+// or the last rendered frame from an earlier visit to the spread.
+function clearSpread(){
+  r.setRenderTarget(null);
+  r.setClearColor(0x000000,0);
+  r.clear();
+}
+let entry=0;
+window.explore=(travel,x,y,stop,start=0)=>{
+  entry=start;
+  if(window.travel>entry && travel<=entry)clearSpread();
   window.skyCue?.(travel,stop);
   if(window.travel===travel && ptr.x===x && ptr.y===y && paused===stop)return;
   ptr.set(x,y);
@@ -218,7 +228,7 @@ window.explore=(travel,x,y,stop)=>{
   scroll=offset=.7*310*T.MathUtils.smoothstep(1-travel,0,.8)+.7*18*T.MathUtils.smoothstep(travel,.92,1.555);
 };
 function render(now) {
-  if(!(window.travel>.015)){last=now;return}
+  if(!(window.travel>entry)){last=now;return}
   if (fence) {
     if (gl.clientWaitSync(fence, 0, 0) === gl.TIMEOUT_EXPIRED) return;
     gl.deleteSync(fence);
@@ -247,12 +257,12 @@ function render(now) {
   // Ease the lift later, crossing eye level at 65% of the camera arc.
   const u=T.MathUtils.clamp((window.travel-.52)/1.035,0,1);
   const phase=T.MathUtils.smoothstep(u*(.34+.66*u),0,1);
-  const tilt=.7*.245*(2*phase-1);
+  const tilt=.8*(.285*(2*phase-1)-.062*(1-T.MathUtils.smoothstep(window.travel,0,1.18)));
   cam.userData.tilt=tilt;
   cam.rotation.x=-tilt;
   cam.position.set(
-    smooth.x * 0.235,
-    1.61 + smooth.y * .125 + 3.45*Math.sin(tilt),
+    smooth.x * .335,
+    1.61 + smooth.y * .18 + 3.45*Math.sin(tilt),
     3.77*(Math.cos(tilt)-1)-.48*Math.sin(tilt),
   );
   $(".caption").style.opacity = String(Math.max(0, 1 - Math.abs(offset) / 205));
@@ -437,6 +447,9 @@ async function makeInsets() {
   drawSpread = createSpread(r, scene, portrait, cam, createWalk(r, geometry, atlas), sceneRatioCap);
 }
 async function init() {
+  T.DefaultLoadingManager.onProgress=(_,done,total)=>{
+    document.body.dataset.progress=done+'/'+total;
+  };
   grasses(scene, world);
   await Promise.all([
     plate("13_sky", 172, [-550, -680, 2556, 2210], 0.94),
@@ -461,12 +474,14 @@ async function init() {
   cam.position.set(0,H,0);
   projection();
   drawSpread(0,smooth,ptr,0);
+  clearSpread();
   window.travel=saved;
   dirty=true;
   r.setAnimationLoop(render);
   document.body.dataset.ready = "true";
 }
 init().catch((e) => {
+  document.body.dataset.failed="true";
   $("#load").textContent = "场景载入失败 · " + e.message;
   console.error(e);
 });

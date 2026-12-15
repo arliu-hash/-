@@ -3,6 +3,8 @@ import {fieldPrint} from "./field.js";
 import * as T from "three";
 import {state, portraitView, portraitScale} from "./ink.js";
 
+// Expand the camera frustum and the paper together, keeping the town at its original scale.
+export const groundWidth=1.85;
 // Render extra space around the original resting crop. A larger aperture
 // uncovers more of that space without changing the scale of the subject.
 const insetOverscan = 1.18;
@@ -33,13 +35,13 @@ function createFrame(group, order) {
   });
   const shader = new T.ShaderMaterial({
     defines:order > 0 ? { TWO_INKS: 1 } : {},
-    uniforms:{banksMap:fieldPrint.uniforms.roadProfile, eye:{value:new T.Vector3()},inv:{value:new T.Matrix4()},image:{value:target.texture}, reveal:{value:1}, size:{value:new T.Vector2()},
+    uniforms:{walkCenter:{value:new T.Vector2()},banksMap:fieldPrint.uniforms.roadProfile, eye:{value:new T.Vector3()},inv:{value:new T.Matrix4()},image:{value:target.texture}, reveal:{value:1}, size:{value:new T.Vector2()},
       ink:{value:new T.Color()}, paper:{value:new T.Color()}, fade:{value:0}},
     vertexShader:`varying vec2 coord;
     void main(){coord=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`uniform sampler2D image;uniform vec2 size;uniform float reveal;uniform vec3 ink;varying vec2 coord;
     uniform vec3 paper;
-    uniform float fade; uniform mat4 inv; uniform vec3 eye; uniform sampler2D banksMap;
+    uniform vec2 walkCenter; uniform float fade; uniform mat4 inv; uniform vec3 eye; uniform sampler2D banksMap;
     ${frameEdge}
     void main(){
       float along;
@@ -55,12 +57,18 @@ function createFrame(group, order) {
       float row=max(0.,(plate.y-250.)*.1);
       int i=min(int(row),textureSize(banksMap,0).x-2);
       float bank=mix(texelFetch(banksMap,ivec2(i,0),0).g,texelFetch(banksMap,ivec2(i+1,0),0).g,row-float(i));
-      float gap=plate.x-bank+7.;
+      // Both rails open at the bank. Keep the broken edge anchored in terrain space.
+      q.x=(q.x-.5)*${groundWidth}+.5;
+      float span=size.x/${groundWidth};
+      float across=plate.x;
+      float rag=38.*(jitter(across*.016)-.5)+14.*(jitter(across*.064)-.5);
+      // The right rail tucks behind the walking panel. Only dry strokes emerge below.
+      float gap=across-bank+7.+rag;
       float lip=gap/max(.01,length(vec2(dFdx(gap),dFdy(gap))));
       if(ray.y>=0. || plate.y<300.) lip=-10000.;
-      q.x=(q.x-.5)*1.2+.5;
-      float left=max(q.x*size.x/1.2,lip);
-      float side=min(left,(1.-q.x)*size.x/1.2);
+      bool underWalk=(coord.y-.5)*size.y<walkCenter.x;
+      if((underWalk || q.x>1.01) && (coord.x-.5)*size.x>walkCenter.y)discard;
+      float side=min(max(q.x*span,lip),underWalk?span:(1.-q.x)*span);
       float top=q.y*size.y;
       along=side<top?top:q.x*size.x;
       rim=min(side,top)-.35-.65*jitter(along*.8)-.85*jitter(along*.12);
@@ -78,19 +86,35 @@ function createFrame(group, order) {
       gl_FragColor=vec4(mix(paper,fullInk,max(line,border)),alpha);
       #else
       float edge=1.-smoothstep(1.,2.3,(rim+.65*jitter(along))/1.3);
-      if(q.x>.5) edge*=smoothstep(2.,2.35,depth);
-      if(depth<2.45){
+
+      if(depth<2.85){
         // Same transverse axis as fieldInk. Clusters and pen tips stay on the soil.
         float lane=dot(ground,normalize(vec2(1050.,455.)))*65.;
-        float group=jitter(lane*.065+33.);
-        float end=1.365+.50*group+.14*jitter(lane*.23)+.09*jitter(lane);
-        end-=.31*(1.-smoothstep(-119.,-86.,lane))+.145*(1.-smoothstep(-100.,-44.,lane))*jitter(lane*.116+2.);
-        float dry=.085*(jitter(lane*2.+floor(depth*93.)*.37)-.5)
-                 +.045*(jitter(lane*5.+floor(depth*240.)*3.)-.5);
+        // Long pen bundles, measured across the same ground-space lanes as fieldInk.
+        float left=1.-smoothstep(-105.,-68.,lane);
+        float middle=1.-smoothstep(0.,10.,abs(lane+65.));
+        float split=1.-smoothstep(0.,7.,abs(lane+25.));
+        float toe=1.-smoothstep(1.,14.,abs(lane-3.));
+        float fringe=1.-smoothstep(0.,6.,abs(lane-18.));
+        float tuft=jitter(lane*.29+16.);
+        float hair=jitter(lane*1.78);
+        float end=2.15-.73*left-.15*left*jitter(lane*.064)-.72*middle-.64*split-.92*toe-.45*fringe
+                 +.39*(tuft-.5)+.15*(hair-.5)+.11*(jitter(lane*.084)-.5);
+        // Sparse split nibs along the outward sweep, with short gaps before the tips.
+        float sweep=1.-smoothstep(-86.,-71.,lane);
+        float bristle=jitter(lane*.87+1.6);
+        end+=sweep*(.33-.68*bristle);
+        end-=.52*(1.-smoothstep(0.,4.5,abs(lane+83.)));
+        end+=.35*smoothstep(19.,36.,lane);
+        end+=sweep*.26*smoothstep(.63,.9,jitter(depth*12.+lane*.57))*(1.-smoothstep(1.6,2.3,depth));
+        // Pull short groups forward in ground coordinates without moving the long nibs.
+        end-=smoothstep(1.59,2.25,end)*(.105+.055*jitter(lane*.135+6.));
+        float dry=.058*(jitter(lane*2.+floor(depth*93.)*.37)-.5)
+                 +.03*(jitter(lane*5.+floor(depth*240.)*3.)-.5);
         float density=clamp((paper.r-rgb.r)/max(.01,paper.r-ink.r),0.,1.);
-        float keep=smoothstep(-.014,.014,depth-end+dry-.19*(1.-density));
+        float keep=smoothstep(-.014,.014,depth-end+dry-.21*(1.-density));
         float mark=smoothstep(.12,.42,density)*keep;
-        alpha*=mix(max(edge*keep,mark),1.,smoothstep(2.16,2.45,depth));
+        alpha*=mix(max(edge*keep,mark),1.,smoothstep(2.55,2.85,depth));
       }
       gl_FragColor=vec4(mix(rgb,ink,edge),alpha);
       #endif
@@ -156,7 +180,7 @@ export function createSpread(renderer, scene, hero, wideCamera, drawWalk, sceneR
   const rig = new T.Group();
   page.add(rig);
   const screen = new T.PerspectiveCamera(45, 1, 1, 10000);
-  const layoutCaption=skyCaption(rig);
+  const layoutCaption=skyCaption(page);
   const wide = createFrame(rig, 0);
   const inserts = [createFrame(rig, 1), createFrame(rig, 2)];
   const camera = insetCamera(32, .02, 100);
@@ -175,8 +199,8 @@ export function createSpread(renderer, scene, hero, wideCamera, drawWalk, sceneR
     const radius = eye.length();
     camera.position.copy(look).add(eye);
     camera.lookAt(look);
-    camera.translateX(peek.x * radius * .112);
-    camera.translateY(radius * (peek.y * .052+Math.tan(tilt)));
+    camera.translateX(peek.x * radius * .158);
+    camera.translateY(radius * (peek.y * .075+Math.tan(tilt)));
     camera.lookAt(look);
     camera.translateX(peek.x * radius * .032);
     camera.translateY(radius * (peek.y * .016-tilt*.16));
@@ -198,7 +222,7 @@ export function createSpread(renderer, scene, hero, wideCamera, drawWalk, sceneR
 
   return function draw(scroll, peek, pointer, dt = 0) {
     const w = innerWidth, h = innerHeight;
-    const ratio = Math.min(sceneRatioCap, renderer.getPixelRatio());
+    const ratio = Math.min(sceneRatioCap, renderer.getPixelRatio(), Math.sqrt(6500000/(w*h*groundWidth*2.31)), renderer.capabilities.maxTextureSize/Math.max(w*groundWidth,h*2.31));
     const distance = Math.max(w * 1.07, h * 1.28);
     screen.aspect = w / h;
     screen.position.z = distance;
@@ -209,8 +233,16 @@ export function createSpread(renderer, scene, hero, wideCamera, drawWalk, sceneR
     // One vanishing point for the whole spread, including the ink borders.
     
 
-    rig.rotation.set(.085*peek.y,-.081*peek.x,0,"YXZ");
-    rig.position.set(.006*w*peek.x,h*(1.09*(1-window.travel)+.008*peek.y),0);
+    const pitch=.10*(.39*T.MathUtils.smoothstep(window.travel,1.10,1.65)
+      -.42*(1-T.MathUtils.smoothstep(window.travel,.24,1.10)));
+    rig.rotation.set(.035*peek.y+pitch,-.032*peek.x,0,"YXZ");
+    // Pivot at the upper rail on exit so the title stays inside the page.
+    const pivot=h*1.008, rise=Math.max(0,pitch);
+    // Keep the longest ink tips above the viewport at the quarry boundary.
+    const lead=.26*T.MathUtils.smoothstep(-window.travel,0,.55);
+    rig.position.set(.002*w*peek.x,
+      h*(1.09*(1-window.travel)+lead+.003*peek.y)+pivot*(1-Math.cos(rise)),
+      -pivot*Math.sin(rise));
     // Measure proximity on the tilted page, using each unexpanded rectangle.
     screen.updateMatrixWorld();
     rig.updateMatrixWorld();
@@ -221,8 +253,8 @@ export function createSpread(renderer, scene, hero, wideCamera, drawWalk, sceneR
     const margin = w < 650 ? .04 : .074;
     wide.frame.material.uniforms.inv.value.makeRotationFromQuaternion(wideCamera.quaternion).multiply(wideCamera.projectionMatrixInverse);
     wide.frame.material.uniforms.eye.value.copy(wideCamera.position);
-    layoutCaption(w,h);
-    wide.place(0, -.17*h*.854, w * (1 - 2 * margin)*1.2, h * .854*2.70, ratio);
+    layoutCaption(w,h,peek);
+    wide.place(0, -.17*h*.854, w * (1 - 2 * margin)*groundWidth, h * .854*2.70, ratio);
 
     // Clip fragment work to the visible slice of the extended terrain.
     const rt=wide.target;
@@ -275,6 +307,7 @@ export function createSpread(renderer, scene, hero, wideCamera, drawWalk, sceneR
       const outer=(limit*(distance-m[14]-m[6]*y)-sign*(m[12]+m[4]*y)-zSpan)/(m[0]+sign*limit*m[2]);
       f.position.x=sign*Math.min(sign*x,outer-f.scale.x*.5);
 
+      if(right)wide.frame.material.uniforms.walkCenter.value.set(f.position.y-wide.frame.position.y,f.position.x+.48*f.scale.x);
       if (y+height*.6>low && y-height*.6<high) {
         const drawInset = right ? drawWalk : drawPortrait;
         drawInset(insert.target, peek, wideCamera.userData.tilt || 0);

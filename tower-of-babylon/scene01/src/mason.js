@@ -1,3 +1,4 @@
+import {quarryCamera,trackGaze} from './quarryCamera';
 import {narration,soundContext} from './voice';
 import {inkMaterial} from './stones';
 import {chips} from './chips';
@@ -25,14 +26,14 @@ export function mason(canvas,u,hatch){
     void main(){
       vec4 v=modelViewMatrix*vec4(position,1.);
       N=normalize(normalMatrix*normal);P=position;
-      ${rim?'v.xyz+=N*1.85;':''}
+      ${rim&&kind!=='chip'?'v.xyz+=N*1.85;':''}
       gl_Position=projectionMatrix*v;
     }`,
     fragmentShader:hatch+`
     varying vec3 P,N;uniform float damage;
     void main(){
       vec3 n=normalize(N);
-      vec2 p=(P.xy+P.z*vec2(.23,-.71))*930.;
+      vec2 p=(P.xy+P.z*vec2(.23,-.71))*${kind==='chip'?'12.':'930.'};
       float grit=vapor(p*.51),drag=vapor(p*.068);
       float d=dot(n,normalize(vec3(-.46,.84,.49)));
       float tone=clamp(.69-.94*d+.24*(drag-.5)+.24*(grit-.5),0.,1.);
@@ -53,6 +54,12 @@ export function mason(canvas,u,hatch){
         float dry=ink*(1.-smoothstep(.17,.36,light))*smoothstep(.36,.72,drag);
         float contour=1.-smoothstep(.14,.3,n.z+.14*(grit-.5));
         ink=mix(ink,max(max(shade,dry),contour),skin);
+      `:kind==='chip'?`
+        float stripe=abs(fract(row)-.5)*2.;
+        float aa=clamp(fwidth(row)*.65,.09,.45);
+        float stroke=1.-smoothstep(w-aa,w+aa,stripe);
+        ink=max(stroke*smoothstep(.13,.35,tone),smoothstep(.72,.97,tone));
+        ink=max(ink,1.-smoothstep(.05,.28,n.z+.2*(grit-.5)));
       `:`
         // Follow the same cross section as the two actual halves.
         float seam=.064;
@@ -105,11 +112,12 @@ export function mason(canvas,u,hatch){
      ready=true;
    }catch(e){error=true;console.error(e)}
  }
- const debris=chips(slab,parts);
+ const debris=chips(slab,parts,ink('chip'),ink('chip',true));
  const frame=inkMaterial(3,u,hatch);
  frame.uniforms.titleWidth={value:500};
  const box=new T.Mesh(new T.PlaneGeometry(1200,400),frame);
- scene.add(box);
+ // Constant camera depth keeps the type upright through the quarry orbit.
+ scene.add(cam);cam.add(box);
  const voice=narration(box,true);
  let strike;
  const fallback=new Audio('./strike.mp3');
@@ -132,8 +140,19 @@ export function mason(canvas,u,hatch){
    const b=canvas.getBoundingClientRect();
    mouse.set(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height);
  }
+ const sample=new T.Vector3(),clip=new T.Matrix4();
  function over(){
    if(!enabled||!ready||stage===3||phase)return false;
+   if(Math.abs(mouse.x)>1||Math.abs(mouse.y)>1)return false;
+   // A narrow screen-space margin around the moving silhouette, shared by hint and click.
+   clip.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).multiply(hand.matrixWorld);
+   const vertices=hand.geometry.attributes.position;
+   const w=canvas.clientWidth,h=canvas.clientHeight,radius=Math.min(22,Math.max(12,h*.022));
+   for(let i=0;i<vertices.count;i+=5){
+     sample.fromBufferAttribute(vertices,i).applyMatrix4(clip);
+     const dx=(sample.x-mouse.x)*w*.5,dy=(sample.y-mouse.y)*h*.5;
+     if(dx*dx+dy*dy<radius*radius)return true;
+   }
    ray.setFromCamera(mouse,cam);return ray.intersectObject(hand,false).length>0;
  }
  canvas.addEventListener('pointermove',point);
@@ -151,26 +170,27 @@ export function mason(canvas,u,hatch){
    enabled=t>.91&&!paused;
    if(t<=0||!ready){
      voice(0,paused,frame.uniforms.titleWidth.value);
-     if(hover)canvas.style.cursor='';
+     canvas.canStrike=false;
      hover=false;phase=0;lift=0;down=null;
      return error?'模型加载失败':'加载石板中';
    }
    const width=900*canvas.clientWidth/canvas.clientHeight;
-   cam.aspect=width/900;cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=2.2*exit;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();cam.updateMatrixWorld();
+   // Orbit the slab as it recedes. Keep the original off-axis framing.
+   quarryCamera(cam,width,t,exit);
    clock+=dt;elapsed+=dt;age+=dt;
    lift+=((hover&&!phase?.021:0)-lift)*(1-Math.exp(-dt*14));
    const scale=Math.min(1,width/1180);
    const size=Math.max(408,Math.min(1100,width*.76));
    const length=Math.max(550,width*.62);
    const mx=mouse.x>1?0:mouse.x,my=mouse.x>1?0:mouse.y;
-   gaze.x+=(mx-gaze.x)*(1-Math.exp(-5*dt));gaze.y+=(my-gaze.y)*(1-Math.exp(-5*dt));
+   trackGaze(gaze,mx,my,dt);
    const narrow=width<1000;
    const bw=Math.min(625,width*(narrow?.72:.316));
    frame.uniforms.titleWidth.value=bw;
    const topMargin=Math.max(85,900*62/canvas.clientHeight);
-   box.position.set((narrow?-.065:-.294)*width+4*Math.sin(.51*clock)-14*gaze.x,
-     450-topMargin-.155*bw+(1-t)*1040+5*Math.cos(.63*clock)-11*gaze.y,-90);
-   box.rotation.set(.12*gaze.y+.025*Math.sin(.44*clock),-.18*gaze.x+.032*Math.cos(.51*clock),.009*Math.sin(.65*clock));
+   box.position.set((narrow?-.065:-.294)*width-6*gaze.x,
+     450-topMargin-.155*bw+(1-t)*1040-5*gaze.y,-3490);
+   box.rotation.set(.035*gaze.y,-.032*gaze.x,0);
    voice(t,paused,Math.min(width*.37,640)*(4200/4314)/(3400/3489));
    root.position.set(-width*(.055+.135*(1-scale))-19*gaze.x,(1-t)*1070-9*gaze.y,0);
    root.rotation.y=-.047*gaze.x;
@@ -218,7 +238,7 @@ export function mason(canvas,u,hatch){
    arm.position.y+=(1-t)*105;
    root.updateMatrixWorld(true);
    debris.update(dt);
-   hover=over();canvas.style.cursor=hover?'pointer':'';
+   hover=canvas.canStrike=over();
    renderer.autoClear=false;renderer.clearDepth();renderer.render(scene,cam);renderer.autoClear=true;
    return stage===3?'石板已凿开':'点击石镐敲击 · '+stage+'/3';
  };

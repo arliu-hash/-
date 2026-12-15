@@ -5,13 +5,17 @@ export const soundContext=Context?new Context():null;
 const skyBuffer=soundContext && fetch('./02A.mp3').then(r=>r.arrayBuffer())
  .then(data=>soundContext.decodeAudioData(data)).catch(()=>null);
 const font=new FontFace('Fell','url(./assets/fell.ttf)').load().then(f=>document.fonts.add(f));
-export function narration(box,second=false,sky=false,T=THREE){
- const audio=new Audio(sky?'./02A.mp3':second?'./01B.mp3':'./01A.mp3');
+export function narration(box,second=false,sky=false,T=THREE,portrait=false){
+ const panel=sky||portrait;
+ const audio=new Audio(portrait?'./01C.mp3':sky?'./02A.mp3':second?'./01B.mp3':'./01A.mp3');
  audio.preload='auto';
+ const first=!second;
+ if(first)audio.load();
  document.body.append(audio);
  if(sky){audio.onplaying=()=>spoken=true;audio.onended=audio.onpause=()=>spoken=false;}
  // Decode ahead of the cue. Resume the audio context inside the first trusted gesture.
  const context=soundContext;
+ let voiceGain,fadeTimer;
  let buffer,source,origin=0,offset=0,active=false,paused=false,blocked=false,pending=false;
  if(sky&&skyBuffer)skyBuffer.then(decoded=>buffer=decoded);
  else if(context)fetch(audio.src).then(r=>r.arrayBuffer()).then(data=>context.decodeAudioData(data))
@@ -23,11 +27,13 @@ export function narration(box,second=false,sky=false,T=THREE){
  function play(){
    if(!active||paused||pending||source||!audio.paused||audio.ended)return;
    markBlocked(false);
-   if(buffer&&context.state==='running'&&audio.currentTime===0){
+   if(!first&&buffer&&context.state==='running'&&audio.currentTime===0){
      if(offset>=buffer.duration)return;
      source=context.createBufferSource();
      source.buffer=buffer;
-     source.connect(context.destination);
+     voiceGain=context.createGain();
+     source.connect(voiceGain);
+     voiceGain.connect(context.destination);
      origin=context.currentTime-offset;
      source.start(0,offset);
      if(sky){spoken=true;const cue=source;cue.onended=()=>{if(source===cue)spoken=false;};}
@@ -42,18 +48,51 @@ export function narration(box,second=false,sky=false,T=THREE){
    if(context&&context.state!=='running')context.resume().then(()=>{if(blocked)play()}).catch(()=>{});
    if(blocked)play();
  }
+ if(first){
+   // Media playback can be permitted even when Web Audio is suspended.
+   // Re-check the cue after tab activation or an audio policy change.
+   document.addEventListener('visibilitychange',()=>{
+     if(!document.hidden&&active&&blocked)play();
+   });
+   audio.addEventListener('canplay',()=>{if(active&&blocked)play()});
+   window.addEventListener("wheel",unlock,{once:true,passive:true});
+   context?.addEventListener("statechange",()=>{if(context.state==="running"&&blocked)play()});
+ }
  for(const event of ['pointerdown','touchend','keydown','click'])window.addEventListener(event,unlock,{passive:true});
+ // Retire each buffer independently so a fast return cannot stop the next cue.
+ const fadeSeconds=.38;
  function stopVoice(reset){
    if(sky)spoken=false;
    if(source){
-     offset=Math.min(buffer.duration,context.currentTime-origin);
-     source.stop();source.disconnect();source=null;
+     const old=source, gain=voiceGain, now=context.currentTime;
+     offset=Math.min(buffer.duration,now-origin);
+     source=null;
+     old.onended=()=>{old.disconnect();gain.disconnect()};
+     const duration=reset&&!paused?fadeSeconds:0;
+     if(duration){
+       gain.gain.setValueAtTime(gain.gain.value,now);
+       gain.gain.linearRampToValueAtTime(0,now+duration);
+     }
+     old.stop(now+duration);
    }
-   audio.pause();
    if(reset){
-     active=false;offset=0;markBlocked(false);
-     if(audio.currentTime)audio.currentTime=0;
+     audio.autoplay=false;active=false;offset=0;markBlocked(false);
    }
+   clearInterval(fadeTimer);
+   if(!reset||paused||audio.paused||!audio.currentTime){
+     audio.pause();
+     if(reset&&audio.currentTime)audio.currentTime=0;
+     return;
+   }
+   const start=performance.now(), level=audio.volume;
+   fadeTimer=setInterval(()=>{
+     const t=Math.min(1,(performance.now()-start)/(fadeSeconds*1000));
+     audio.volume=level*(1-t);
+     if(t>=1){
+       clearInterval(fadeTimer);fadeTimer=null;
+       audio.pause();audio.currentTime=0;audio.volume=1;
+     }
+   },16);
  }
 
  const sheet=document.createElement('canvas');sheet.width=1536;sheet.height=second?480:240;
@@ -63,8 +102,8 @@ export function narration(box,second=false,sky=false,T=THREE){
    ctx.font='148px Fell, Georgia, serif';ctx.textAlign='center';
    if(second){
      ctx.font='134px Fell, Georgia, serif';
-     ctx.fillText(sky?'Now he had been summoned':'With every inch he cut,',768,178,1490);
-     ctx.fillText(sky?'to cut through the sky.':'the darkness receded.',768,384,1490);
+     ctx.fillText(portrait?'This was how he had always':sky?'Now he had been summoned':'With every inch he cut,',768,178,1490);
+     ctx.fillText(portrait?'come to know the world.':sky?'to cut through the sky.':'the darkness receded.',768,384,1490);
    }else ctx.fillText('Hillalum knew stone.',768,164);
    map.needsUpdate=true;
  }
@@ -88,7 +127,7 @@ export function narration(box,second=false,sky=false,T=THREE){
        vec2 p=st*vec2(1536.,240.);
        float tooth=.5*noise2(p*.025)+.32*noise2(p*.076)+.18*noise2(p*.29);
        float threshold=.98*st.x+.55*tooth-.12;
-       float lineClock=${sky?'(st.y>.5 ? seconds*.88 : (seconds-1.65)*.99)':second?'(st.y>.5 ? seconds*.86 : (seconds-2.05)*.95)':'clock'};
+       float lineClock=${panel?'(st.y>.5 ? seconds*.88 : (seconds-1.65)*.99)':second?'(st.y>.5 ? seconds*.86 : (seconds-2.05)*.95)':'clock'};
        float coverage=smoothstep(threshold-.065,threshold+.065,lineClock);
        // Break away islands of ink in glyph space, so tilting never shifts the pattern.
        float resistance=.57*tooth+.27*noise2(p*.009)+.16*(1.-st.x);
@@ -98,17 +137,22 @@ export function narration(box,second=false,sky=false,T=THREE){
      }`
  });
  const caption=new T.Mesh(new T.PlaneGeometry(1,1),material);
- if(sky){caption.renderOrder=5;material.depthTest=false;caption.visible=false;}caption.position.z=1;box.add(caption);
+ if(panel){caption.renderOrder=5;material.depthTest=false;caption.visible=false;}caption.position.z=1;box.add(caption);
  let silentStart=0,furthest=0,printTime=0;
  return (progress,stop,width)=>{
    paused=stop;
-   const span=width*.44*(second?148/134:1);
+   const span=width*.44*(second?148/134:1)*(panel?.7:1);
    caption.scale.set(span,span*sheet.height/sheet.width,1);
    if(progress<.49){
      if(active)stopVoice(true);
      printTime=0;furthest=0;wear.value=0;clock.value=0;caption.visible=false;return;
    }
-   if(!active&&(second?progress>.94:box.position.y<242)){
+   if(!active&&(!second||progress>.94)){
+     if(fadeTimer){
+       clearInterval(fadeTimer);fadeTimer=null;
+       audio.pause();audio.currentTime=0;audio.volume=1;
+     }
+     if(first)audio.autoplay=!stop;
      active=true;silentStart=performance.now();
    }
    if(!active)return;
@@ -117,7 +161,7 @@ export function narration(box,second=false,sky=false,T=THREE){
    furthest=Math.max(furthest,progress);
    const retreat=T.MathUtils.clamp((furthest-progress)/Math.max(.06,furthest-.55),0,1);
    wear.value=retreat===0?0:.1+.9*retreat;
-   if(stop){silentStart=performance.now();if(source||!audio.paused)stopVoice(false);return}
+   if(stop){audio.autoplay=false;silentStart=performance.now();if(source||!audio.paused)stopVoice(false);return}
    if(!blocked)play();
    const time=source?context.currentTime-origin:audio.currentTime;
    if(second){
@@ -126,9 +170,14 @@ export function narration(box,second=false,sky=false,T=THREE){
      if(!stop) printTime+=(now-silentStart)/1000;
      silentStart=now;
      clock.value=printTime;
-   }else clock.value=blocked?(performance.now()-silentStart)/1000:time;
+   }else {
+     // Keep the lettering moving even if autoplay is pending or denied.
+     const now=performance.now();
+     printTime=Math.max(time,printTime+(now-silentStart)/1000);
+     silentStart=now;clock.value=printTime;
+   }
    material.uniforms.seconds.value=clock.value;
-   if(second)clock.value*=sky?.49:.43;
+   if(second)clock.value*=panel?.49:.43;
    caption.visible=clock.value>0;
  };
 }
@@ -155,7 +204,7 @@ if(soundContext){
 }
 export function caravanSound(travel,paused){
   if(!hoofLoop||soundContext.state!=='running')return;
-  const volume=paused||document.hidden?0:THREE.MathUtils.smoothstep(travel,.32,.88)*(spoken?.58:1.4);
+  const volume=paused||document.hidden?0:THREE.MathUtils.smoothstep(travel,.32,.88)*.75*(spoken?.58:1.4);
   if(level===volume)return;
   level=volume;
   clearTimeout(stopTimer);

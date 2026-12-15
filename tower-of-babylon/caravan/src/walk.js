@@ -124,8 +124,8 @@ export function createWalk(renderer, geometry, atlas) {
     step(skeleton.bones,0,1,cycle,contacts.value[0]);
     step(skeleton.bones,4,-1,cycle+.5,contacts.value[1]);
     travel.value = cycle*stride;
-    const yaw = .53 - peek.x*.112;
-    const pitch = .56 + peek.y*.04 + tilt;
+    const yaw = .53 - peek.x*.158;
+    const pitch = .56 + peek.y*.058 + tilt;
     const radius = .677;
     aim.set(.125,.025+.004*sin(4*PI*cycle),-.010+.007*sin(2*PI*cycle));
     camera.position.set(cos(yaw)*cos(pitch),sin(pitch),sin(yaw)*cos(pitch))

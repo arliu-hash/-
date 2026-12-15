@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 // Integrate in slab coordinates so landed chips follow the slab during parallax.
-export function chips(slab,parts){
+export function chips(slab,parts,face,rim){
  // Rasterize the top of each half once. Collision then uses one lookup per particle.
  const res=256;
  function bake(){
@@ -28,9 +28,17 @@ export function chips(slab,parts){
  }
  const local=new T.Vector3(),inverse=new T.Quaternion();
  const geometry=new T.IcosahedronGeometry(1);
- const materials=[0x392b1b,0x897358,0xc0aa83].map(color=>new T.MeshBasicMaterial({color}));
+ // Break the regular silhouette while keeping coincident vertices welded.
+ const pos=geometry.attributes.position;
+ for(let i=0;i<pos.count;i++){
+   const v=new T.Vector3().fromBufferAttribute(pos,i);
+   v.multiplyScalar(.93+.18*Math.sin(19*v.x+5*v.y+13*v.z));
+   pos.setXYZ(i,v.x,v.y,v.z);
+ }
+ geometry.computeVertexNormals();
  const fragments=Array.from({length:51},(_,i)=>{
-   const mesh=new T.Mesh(geometry,materials[i%3]);
+   const mesh=new T.Mesh(geometry,face);
+   const edge=new T.Mesh(geometry,rim);edge.scale.setScalar(1.14);mesh.add(edge);
    mesh.visible=false;slab.add(mesh);
    return {mesh,v:new T.Vector3(),spin:new T.Vector3(),moving:false};
  });

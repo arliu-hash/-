@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {noise,paperTexture,state} from './ink';
 
-export function skyCaption(rig){
+export function skyCaption(page){
   const u={hashTex:{value:noise},paperTexture:{value:paperTexture},titleWidth:{value:540},
     ink:{value:new T.Color()},paper:{value:new T.Color()}};
   const frame=new T.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,depthWrite:false,
@@ -22,14 +22,14 @@ export function skyCaption(rig){
       float line=max(d.x,d.y)+(vapor(p*.045)-.5)*2.8+(dust-.5)*2.05;
       float stroke=max(.75*fwidth(line),.92+.47*v);
       float x=p.x/titleWidth+.5;
-      if(line>stroke||captionTime<=0.||captionTime<.98*x+.55*v-.12)discard;
+      if(line>stroke||captionTime<=0.||1.5*captionTime<.98*x+.55*v-.12)discard;
       if(.57*v+.27*vapor(p*.012)+.16*(1.-x)<captionWear)discard;
       vec3 base=paper*(1.+.09*(texture2D(paperTexture,gl_FragCoord.xy/1024.).r-.74));
       gl_FragColor=vec4(mix(base,ink,.94*smoothstep(-stroke-1.,-stroke,line)),1.);
       #include <colorspace_fragment>
     }`});
   const box=new T.Mesh(new T.PlaneGeometry(820,260),frame);
-  box.renderOrder=4;rig.add(box);
+  box.renderOrder=4;page.add(box);
   const tick=window.parent.bindSkyVoice?.(box,T);
   box.visible=!!tick;
   let span=600,progress=0,stop=false;
@@ -39,15 +39,18 @@ export function skyCaption(rig){
     stop=paused;
     if(travel<1.27)tick?.(0,stop,span);
   };
-  return (w,h)=>{
+  return (w,h,peek)=>{
     const scale=h/900, width=w/scale;
     const bw=Math.min(760,width*(width<1000?.65:.34));
-    span=Math.min(width*(width<1000?.68:.37),640);
+    span=1.30*Math.min(width*(width<1000?.68:.37),640);
     u.titleWidth.value=bw;
     u.paper.value.set(state.paper);u.ink.value.set(state.ink);
-    box.scale.setScalar(scale);
+    box.scale.setScalar(scale*.8);
     const clearance=Math.max(0,37-h*.07);
-    box.position.set(w*.442-bw*scale*.5,h*(.854*1.18-.075)-.155*bw*scale-clearance,1);
+    // Follow only the translation of the spread. Text never inherits its pitch.
+    box.position.set(w*((w<650?.474:.453)+.002*peek.x)-bw*scale*.4,
+      h*(.854*1.18-.135+1.09*(1-window.travel)+.003*peek.y)-.155*bw*scale-clearance,1);
+    box.rotation.set(.035*peek.y,-.032*peek.x,0,"YXZ");
     tick?.(progress,stop,span);
   };
 }
