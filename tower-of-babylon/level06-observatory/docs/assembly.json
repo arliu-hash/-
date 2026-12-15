@@ -1,0 +1,44 @@
+{
+  "Observatory": {
+    "triangles": 131524,
+    "nodes": 273,
+    "bytes": 4913528,
+    "errors": 0,
+    "warnings": 0
+  },
+  "Armillary": {
+    "triangles": 59068,
+    "nodes": 123,
+    "bytes": 2326720,
+    "errors": 0,
+    "warnings": 0
+  },
+  "Portal": {
+    "triangles": 14740,
+    "nodes": 30,
+    "bytes": 378580,
+    "errors": 0,
+    "warnings": 0
+  },
+  "Arrival": {
+    "triangles": 114592,
+    "nodes": 262,
+    "bytes": 4086880,
+    "errors": 0,
+    "warnings": 0
+  },
+  "Sky": {
+    "triangles": 16644,
+    "nodes": 25,
+    "bytes": 494752,
+    "errors": 0,
+    "warnings": 0
+  },
+  "Babylon-VI": {
+    "triangles": 148168,
+    "nodes": 298,
+    "bytes": 5408116,
+    "errors": 0,
+    "warnings": 0
+  }
+}

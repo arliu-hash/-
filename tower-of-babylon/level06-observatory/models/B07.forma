@@ -1,0 +1,5 @@
+# VI - B07 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Hoop_1 = pipe(2.5,2.454,0.38,segs=120) | mat("lapis",color=(0.192157,0.32549,0.564706),metallic=0,roughness=0.77) | group("Body")
+Lip_2 = pipe(2.505,2.451,0.012,segs=120) | move(0,0,-0.186) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Moulding")
+Lip_3 = pipe(2.505,2.451,0.012,segs=120) | move(0,0,0.186) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Moulding")

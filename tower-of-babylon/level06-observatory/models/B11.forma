@@ -1,0 +1,10 @@
+# VI - B11 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Bearing_1 = pipe(0.21,0.0725,0.068,segs=32) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Body")
+Liner_2 = pipe(0.136,0.0725,0.154,segs=32) | mat("bronze",color=(0.537255,0.317647,0.180392),metallic=0.47,roughness=0.34) | group("Body")
+Rivet_3 = cyl(0.022,0.094,segs=8) | move(0,0.167,0) | rot(0,0,0) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")
+Rivet_4 = cyl(0.022,0.094,segs=8) | move(0,0.167,0) | rot(0,0,60) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")
+Rivet_5 = cyl(0.022,0.094,segs=8) | move(0,0.167,0) | rot(0,0,120) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")
+Rivet_6 = cyl(0.022,0.094,segs=8) | move(0,0.167,0) | rot(0,0,180) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")
+Rivet_7 = cyl(0.022,0.094,segs=8) | move(0,0.167,0) | rot(0,0,240) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")
+Rivet_8 = cyl(0.022,0.094,segs=8) | move(0,0.167,0) | rot(0,0,300) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")

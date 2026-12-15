@@ -1,0 +1,6 @@
+# VI - D09 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Vessel_1 = revolve([(0.002,0),(0.067,0),(0.092,0.04),(0.07,0.069),(0.029,0.079),(0.025,0.089),(0.002,0.089)],segs=18) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Body")
+Nozzle_2 = extrude2d([(0,0),(0.14,-0.017),(0.146,0.019),(0,0.052)],-0.0195,0.0195) | rot(90,0,0) | move(0,0,0.046) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Body")
+Loop_3 = pipe(0.047,0.035,0.012,segs=16) | rot(90,0,0) | move(-0.075,0,0.081) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Body")
+Flame_4 = revolve([(0.001,0),(0.017,0.022),(0.013,0.048),(0.001,0.093)],segs=9) | move(0.136,0,0.058) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Flame")

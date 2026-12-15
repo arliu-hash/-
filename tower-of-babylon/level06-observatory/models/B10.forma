@@ -1,0 +1,4 @@
+# VI - B10 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Teeth_1 = gear(12,module=0.016666667,h=0.065,bore=0.026) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Body")
+Hub_2 = pipe(0.058,0.026,0.091,segs=16) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Body")

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    观星台 · 巴别塔 VI
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      color: #39283a;
+      font: 14px system-ui;
+      background: #ecdbbe;
+    }
+    canvas {
+      display: block;
+    }
+    header,
+    footer {
+      position: fixed;
+      left: 3.2vw;
+      right: 3.2vw;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    header {
+      top: 4vh;
+    }
+    footer {
+      bottom: 4vh;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button,
+    select {
+      pointer-events: auto;
+      font: inherit;
+      color: #33283b;
+      border: 1px solid #6a474441;
+      padding: 10px 13px;
+      background: #fff5e3f5;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.on {
+      background: #1f3356;
+      color: #ffdb92;
+    }
+    strong {
+      font: 600 24px serif;
+      background: #202f50;
+      color: #ffe2a7;
+      padding: 9px 15px;
+      letter-spacing: 0.09em;
+      margin-right: auto;
+    }
+    small {
+      font: 12px system-ui;
+      letter-spacing: 0.16em;
+      padding-right: 10px;
+      color: #efc577;
+    }
+    @media (max-width: 780px) {
+      header,
+      footer {
+        gap: 5px;
+      }
+      header {
+        flex-wrap: wrap;
+      }
+      strong {
+        font-size: 17px;
+      }
+      small {
+        display: none;
+      }
+      button,
+      select {
+        font-size: 12px;
+        padding: 8px;
+      }
+      select {
+        max-width: 41vw;
+      }
+    }
+  </style>
+  <header>
+    <strong><small>BABEL　/　VI</small>观星台</strong
+    ><select id="model" aria-label="单体预览">
+      <option value="">全景与单体</option></select
+    ><button id="light">切换夜色</button><button id="reset">复位</button>
+  </header>
+  <footer></footer>
+  <script type="module" src="./src/view.js"></script>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "level06-observatory",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node studio/generate.mjs",
+    "models": "node studio/build.mjs",
+    "assemble": "node studio/assemble.mjs",
+    "build": "vite build --base ./ && node studio/portable.mjs",
+    "dev": "vite",
+    "all": "npm run generate && npm run models && npm run assemble && npm run build",
+    "test": "node studio/check.mjs",
+    "catalog": "node studio/catalog.mjs",
+    "game": "node studio/game.mjs",
+    "test:game": "node --test studio/rules.test.mjs",
+    "preview:game": "vite preview --outDir dist-game --host 127.0.0.1 --port 4196 --strictPort"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "forma-3d": "0.4.6",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

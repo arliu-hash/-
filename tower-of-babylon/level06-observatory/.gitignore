@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.blend1
+*.log
+.DS_Store
+
+dist-game/
+/Play-VI.html
+/Observatory.html
+/Catalog.html
