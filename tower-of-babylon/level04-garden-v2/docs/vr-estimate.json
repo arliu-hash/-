@@ -1,0 +1,59 @@
+{
+  "views": 672,
+  "plants": 14,
+  "peakTriangles": {
+    "name": "Stairs",
+    "height": 1.19,
+    "yaw": 300,
+    "pitch": 0.15,
+    "offset": 0.032,
+    "triangles": 148532,
+    "calls": 89
+  },
+  "peakCalls": {
+    "name": "Stairs",
+    "height": 1.68,
+    "yaw": 330,
+    "pitch": 0.15,
+    "offset": 0.032,
+    "triangles": 148446,
+    "calls": 89
+  },
+  "perLocation": [
+    [
+      "Seed",
+      140896,
+      82
+    ],
+    [
+      "Entry",
+      147386,
+      83
+    ],
+    [
+      "Pool",
+      134160,
+      75
+    ],
+    [
+      "Side",
+      141036,
+      83
+    ],
+    [
+      "Exit",
+      139494,
+      77
+    ],
+    [
+      "Gate",
+      145978,
+      86
+    ],
+    [
+      "Stairs",
+      148532,
+      89
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+# Babylon IV / W02 / Z-up metres / generated for Forma-Pipe
+units("m")
+Channel_1 = box(0.54,1.66,0.04) | move(0,0,0.02) | mat("stone",color=(0.956863,0.835294,0.678431),roughness=0.64) | group("Canal")
+Side_2 = box(0.09,1.66,0.19) | move(-0.225,0,0.132) | mat("cream",color=(1,0.929412,0.807843),roughness=0.64) | group("Canal")
+Gold_3 = box(0.097,1.66,0.015) | move(-0.225,0,0.228) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Canal")
+Side_4 = box(0.09,1.66,0.19) | move(0.225,0,0.132) | mat("cream",color=(1,0.929412,0.807843),roughness=0.64) | group("Canal")
+Gold_5 = box(0.097,1.66,0.015) | move(0.225,0,0.228) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Canal")
+Water_6 = box(0.36,1.66,0.02) | move(0,0,0.183) | mat("water",color=(0.376471,0.717647,0.721569),roughness=0.64) | group("Pool")

@@ -1,0 +1,9 @@
+# Babylon IV / Court / Z-up metres / generated for Forma-Pipe
+units("m")
+Floor_1 = cyl(12.36,0.221,segs=96) | move(0,0,-0.11) | mat("stone",color=(0.956863,0.835294,0.678431),roughness=0.64) | group("Court")
+Band_2 = pipe(2.55,2.512,0.012,segs=60) | move(0,-1.15,0.006) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Court")
+Band_3 = pipe(2.63,2.592,0.012,segs=60) | move(0,-1.15,0.006) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Court")
+Band_4 = pipe(4.3,4.262,0.012,segs=60) | move(0,-1.15,0.006) | mat("blue",color=(0.211765,0.341176,0.568627),roughness=0.64) | group("Court")
+Band_5 = pipe(4.412,4.374,0.012,segs=60) | move(0,-1.15,0.006) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Court")
+Band_6 = pipe(5.69,5.652,0.012,segs=60) | move(0,-1.15,0.006) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Court")
+Band_7 = pipe(6.19,6.152,0.012,segs=60) | move(0,-1.15,0.006) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Court")

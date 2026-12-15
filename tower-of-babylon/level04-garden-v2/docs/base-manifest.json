@@ -1,0 +1,1519 @@
+{
+  "P01": {
+    "id": "P01",
+    "key": "Seed",
+    "title": "金色种子",
+    "priority": "P0",
+    "pivot": "种核中心",
+    "split": "琥珀核、六片独立外壳",
+    "collision": "抓取球半径 0.115 m",
+    "notes": "沿 Y 轴拉升。壳片原点设在下端，金粉与光迹交给特效层。原样片外环已分离到 P04。",
+    "limit": 2500,
+    "source": "按概念重建",
+    "file": "models/L4_P01_Seed.glb",
+    "size": [
+      0.186,
+      0.332,
+      0.184
+    ],
+    "min": [
+      -0.093,
+      -0.166,
+      -0.092
+    ],
+    "max": [
+      0.093,
+      0.166,
+      0.092
+    ],
+    "tris": 2480,
+    "parts": 13,
+    "materials": [
+      "amber",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "Grip": [
+        0,
+        0,
+        0
+      ],
+      "Sprout": [
+        0,
+        0.165,
+        0
+      ]
+    },
+    "art": true
+  },
+  "P02": {
+    "id": "P02",
+    "key": "Basin",
+    "title": "黄铜水盘",
+    "priority": "P0",
+    "pivot": "底座接地中心",
+    "split": "盘足、盘身、叶肋、镶口",
+    "collision": "圆柱，半径 0.375 m",
+    "notes": "将 Seed 挂点与 P01 的 Grip 对齐。放回试玩场景时底座 Y 设为 0.146 m。",
+    "limit": 3200,
+    "source": "样片 Forma 分件整理",
+    "file": "models/L4_P02_Basin.glb",
+    "size": [
+      0.75,
+      0.35,
+      0.75
+    ],
+    "min": [
+      -0.375,
+      0,
+      -0.375
+    ],
+    "max": [
+      0.375,
+      0.35,
+      0.375
+    ],
+    "tris": 2952,
+    "parts": 52,
+    "materials": [
+      "gold",
+      "copper",
+      "aqua",
+      "shine"
+    ],
+    "sockets": {
+      "Seed": [
+        0,
+        0.634,
+        0
+      ],
+      "Ripple": [
+        0,
+        0.317,
+        0
+      ]
+    },
+    "art": true
+  },
+  "P03": {
+    "id": "P03",
+    "key": "Amphora",
+    "title": "蓝釉双耳罐",
+    "priority": "P2",
+    "pivot": "罐底中心",
+    "split": "陶胎、双耳、釉带",
+    "collision": "近处简化圆柱",
+    "notes": "庭院与入口共用。花纹适合烘入同一条纹理带。",
+    "limit": 1300,
+    "source": "按概念重建",
+    "file": "models/L4_P03_Amphora.glb",
+    "size": [
+      0.8844,
+      0.89,
+      0.782
+    ],
+    "min": [
+      -0.4422,
+      0,
+      -0.391
+    ],
+    "max": [
+      0.4422,
+      0.89,
+      0.391
+    ],
+    "tris": 1128,
+    "parts": 20,
+    "materials": [
+      "chalk",
+      "blue",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "Neck": [
+        0,
+        0.89,
+        0
+      ]
+    },
+    "art": false
+  },
+  "P04": {
+    "id": "P04",
+    "key": "SeedOrbit",
+    "title": "种子刻度环",
+    "priority": "P1",
+    "pivot": "轨道旋转中心",
+    "split": "双环、刻度",
+    "collision": "无碰撞",
+    "notes": "与 P01 同心，绕 Z 轴缓慢旋转。抓取时可隐藏。",
+    "limit": 1150,
+    "source": "样片 Forma 分件整理",
+    "file": "models/L4_P04_SeedOrbit.glb",
+    "size": [
+      0.552,
+      0.552,
+      0.009
+    ],
+    "min": [
+      -0.276,
+      -0.276,
+      -0.0045
+    ],
+    "max": [
+      0.276,
+      0.276,
+      0.0045
+    ],
+    "tris": 1136,
+    "parts": 14,
+    "materials": [
+      "gold",
+      "shine"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "A01": {
+    "id": "A01",
+    "key": "SunGate",
+    "title": "日轮门",
+    "priority": "P0",
+    "pivot": "门槛线中心",
+    "split": "门体、蓝釉券面、日轮、齿饰",
+    "collision": "两侧盒体，保留中间净空，另加场景切换触发区",
+    "notes": "中线沿 Z，门宽 2.96 m，拱顶净高 3.34 m。两面均装饰。预留侧浮雕面。",
+    "limit": 5200,
+    "source": "按概念重建",
+    "file": "models/L4_A01_SunGate.glb",
+    "size": [
+      4.74,
+      4.758,
+      1.6233
+    ],
+    "min": [
+      -2.37,
+      0,
+      -0.8116
+    ],
+    "max": [
+      2.37,
+      4.758,
+      0.8116
+    ],
+    "tris": 5096,
+    "parts": 291,
+    "materials": [
+      "stone",
+      "shadow",
+      "chalk",
+      "blue",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "Threshold": [
+        0,
+        0,
+        0
+      ],
+      "Sun": [
+        0,
+        3.915,
+        0.7
+      ],
+      "VineL": [
+        -1.74,
+        4.15,
+        0.7
+      ],
+      "VineR": [
+        1.74,
+        4.15,
+        0.7
+      ]
+    },
+    "art": true
+  },
+  "A03": {
+    "id": "A03",
+    "key": "Pier",
+    "title": "回廊方柱",
+    "priority": "P1",
+    "pivot": "底面中心",
+    "split": "柱脚、柱身、蓝釉带、柱帽",
+    "collision": "单盒体",
+    "notes": "四根柱支撑一段拱顶。侧面预留石刻贴花，复制时共用网格。",
+    "limit": 650,
+    "source": "按概念重建",
+    "file": "models/L4_A03_Pier.glb",
+    "size": [
+      0.62,
+      2.75,
+      0.62
+    ],
+    "min": [
+      -0.31,
+      0,
+      -0.31
+    ],
+    "max": [
+      0.31,
+      2.75,
+      0.31
+    ],
+    "tris": 540,
+    "parts": 45,
+    "materials": [
+      "stone",
+      "shadow",
+      "chalk",
+      "blue",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "Cap": [
+        0,
+        2.75,
+        0
+      ]
+    },
+    "art": false
+  },
+  "A04": {
+    "id": "A04",
+    "key": "Barrel",
+    "title": "筒形拱顶",
+    "priority": "P1",
+    "pivot": "起拱线中心",
+    "split": "券石、拱腹、端面金边",
+    "collision": "高处免碰撞",
+    "notes": "净跨 2.7 m，深 3.36 m。沿 Z 接续，柱帽顶高 2.75 m。",
+    "limit": 850,
+    "source": "按概念重建",
+    "file": "models/L4_A04_Barrel.glb",
+    "size": [
+      3.556,
+      1.778,
+      3.36
+    ],
+    "min": [
+      -1.778,
+      0,
+      -1.68
+    ],
+    "max": [
+      1.778,
+      1.778,
+      1.68
+    ],
+    "tris": 820,
+    "parts": 5,
+    "materials": [
+      "stone",
+      "chalk",
+      "gold"
+    ],
+    "sockets": {
+      "Out": [
+        0,
+        0,
+        -1.68
+      ],
+      "In": [
+        0,
+        0,
+        1.68
+      ]
+    },
+    "art": false
+  },
+  "A02": {
+    "id": "A02",
+    "key": "Arcade",
+    "title": "单跨拱廊",
+    "priority": "P0",
+    "pivot": "底面中心",
+    "split": "A03 方柱 × 4 ＋ A04 拱顶",
+    "collision": "两侧盒体，保留中间净空",
+    "notes": "沿 −Z 每 3.36 m 重复，柱脚互不重合。地面单独配置。",
+    "limit": 3500,
+    "source": "拼装样例",
+    "file": "models/L4_A02_Arcade.glb",
+    "size": [
+      3.74,
+      4.528,
+      3.36
+    ],
+    "min": [
+      -1.87,
+      0,
+      -1.68
+    ],
+    "max": [
+      1.87,
+      4.528,
+      1.68
+    ],
+    "tris": 2980,
+    "parts": 185,
+    "materials": [
+      "stone",
+      "shadow",
+      "chalk",
+      "blue",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "In": [
+        0,
+        0,
+        1.68
+      ],
+      "Out": [
+        0,
+        0,
+        -1.68
+      ]
+    },
+    "art": true
+  },
+  "A05": {
+    "id": "A05",
+    "key": "Steps",
+    "title": "外廊石阶",
+    "priority": "P1",
+    "pivot": "低端踏步前沿中心",
+    "split": "七级踏步、压边",
+    "collision": "建议斜坡代理，关闭逐级相机抬升",
+    "notes": "踏面深 0.56 m，高 0.14 m。两段串接还原 14 级。",
+    "limit": 300,
+    "source": "按概念重建",
+    "file": "models/L4_A05_Steps.glb",
+    "size": [
+      3.3,
+      0.98,
+      3.921
+    ],
+    "min": [
+      -1.65,
+      0,
+      -3.92
+    ],
+    "max": [
+      1.65,
+      0.98,
+      0.001
+    ],
+    "tris": 252,
+    "parts": 21,
+    "materials": [
+      "stone",
+      "chalk",
+      "gold"
+    ],
+    "sockets": {
+      "In": [
+        0,
+        0,
+        0
+      ],
+      "Out": [
+        0,
+        0.98,
+        -3.92
+      ]
+    },
+    "art": false
+  },
+  "A06": {
+    "id": "A06",
+    "key": "Terrace1",
+    "title": "内层梯田",
+    "priority": "P1",
+    "pivot": "塔心地面投影",
+    "split": "挡土墙、压顶、蓝釉带、泥土",
+    "collision": "环段代理，泥土面单设种植射线",
+    "notes": "内半径 6.60 m。绕塔心旋转 31.2490° 接续，两段为一组，四向留通道。",
+    "limit": 1000,
+    "source": "按概念重建",
+    "file": "models/L4_A06_Terrace1.glb",
+    "size": [
+      4.8049,
+      0.5,
+      2.588
+    ],
+    "min": [
+      -2.4024,
+      0,
+      6.332
+    ],
+    "max": [
+      2.4024,
+      0.5,
+      8.92
+    ],
+    "tris": 504,
+    "parts": 6,
+    "materials": [
+      "stone",
+      "blue",
+      "chalk",
+      "gold",
+      "soil"
+    ],
+    "sockets": {
+      "Left": [
+        -2.09,
+        0.48,
+        7.4732
+      ],
+      "Right": [
+        2.09,
+        0.48,
+        7.4732
+      ],
+      "Plant": [
+        0,
+        0.48,
+        7.76
+      ]
+    },
+    "art": true
+  },
+  "A07": {
+    "id": "A07",
+    "key": "Terrace2",
+    "title": "中层梯田",
+    "priority": "P1",
+    "pivot": "塔心地面投影",
+    "split": "挡土墙、压顶、蓝釉带、泥土",
+    "collision": "环段代理，泥土面单设种植射线",
+    "notes": "内半径 8.95 m。绕塔心旋转 31.2490° 接续，两段为一组，四向留通道。",
+    "limit": 1000,
+    "source": "按概念重建",
+    "file": "models/L4_A07_Terrace2.glb",
+    "size": [
+      6.0707,
+      1.82,
+      2.6748
+    ],
+    "min": [
+      -3.0354,
+      0,
+      8.5952
+    ],
+    "max": [
+      3.0354,
+      1.82,
+      11.27
+    ],
+    "tris": 504,
+    "parts": 6,
+    "materials": [
+      "stone",
+      "blue",
+      "chalk",
+      "gold",
+      "soil"
+    ],
+    "sockets": {
+      "Left": [
+        -2.7229,
+        1.8,
+        9.7364
+      ],
+      "Right": [
+        2.7229,
+        1.8,
+        9.7364
+      ],
+      "Plant": [
+        0,
+        1.8,
+        10.11
+      ]
+    },
+    "art": false
+  },
+  "A08": {
+    "id": "A08",
+    "key": "Terrace3",
+    "title": "外层梯田",
+    "priority": "P1",
+    "pivot": "塔心地面投影",
+    "split": "挡土墙、压顶、蓝釉带、泥土",
+    "collision": "环段代理，泥土面单设种植射线",
+    "notes": "内半径 11.30 m。绕塔心旋转 31.2490° 接续，两段为一组，四向留通道。",
+    "limit": 1000,
+    "source": "按概念重建",
+    "file": "models/L4_A08_Terrace3.glb",
+    "size": [
+      7.3366,
+      3.14,
+      2.7616
+    ],
+    "min": [
+      -3.6683,
+      0,
+      10.8584
+    ],
+    "max": [
+      3.6683,
+      3.14,
+      13.62
+    ],
+    "tris": 504,
+    "parts": 6,
+    "materials": [
+      "stone",
+      "blue",
+      "chalk",
+      "gold",
+      "soil"
+    ],
+    "sockets": {
+      "Left": [
+        -3.3559,
+        3.12,
+        11.9996
+      ],
+      "Right": [
+        3.3559,
+        3.12,
+        11.9996
+      ],
+      "Plant": [
+        0,
+        3.12,
+        12.46
+      ]
+    },
+    "art": false
+  },
+  "A09": {
+    "id": "A09",
+    "key": "Aqueduct",
+    "title": "输水高架单跨",
+    "priority": "P2",
+    "pivot": "底面中心",
+    "split": "高墩、贯通拱、导水槽",
+    "collision": "远景无碰撞",
+    "notes": "正 X 每 5.4 m 拼一跨，水面可合批。",
+    "limit": 550,
+    "source": "按概念重建",
+    "file": "models/L4_A09_Aqueduct.glb",
+    "size": [
+      5.4,
+      13.01,
+      1.69
+    ],
+    "min": [
+      -2.7,
+      0,
+      -0.845
+    ],
+    "max": [
+      2.7,
+      13.01,
+      0.845
+    ],
+    "tris": 340,
+    "parts": 8,
+    "materials": [
+      "stone",
+      "chalk",
+      "aqua"
+    ],
+    "sockets": {
+      "In": [
+        -2.7,
+        12.855,
+        0
+      ],
+      "Out": [
+        2.7,
+        12.855,
+        0
+      ]
+    },
+    "art": false
+  },
+  "A10": {
+    "id": "A10",
+    "key": "Island",
+    "title": "远景浮岛",
+    "priority": "P2",
+    "pivot": "岛面中心",
+    "split": "浮岩、地被、树群",
+    "collision": "无碰撞",
+    "notes": "供云海外景复用，瀑布用独立特效。",
+    "limit": 880,
+    "source": "按概念重建",
+    "file": "models/L4_A10_Island.glb",
+    "size": [
+      5.9389,
+      5.5274,
+      5.8785
+    ],
+    "min": [
+      -2.9695,
+      -4.2,
+      -2.8785
+    ],
+    "max": [
+      2.9695,
+      1.3274,
+      3
+    ],
+    "tris": 418,
+    "parts": 14,
+    "materials": [
+      "shadow",
+      "leaf",
+      "wood",
+      "light",
+      "green"
+    ],
+    "sockets": {
+      "Fall": [
+        0,
+        0,
+        2.98
+      ]
+    },
+    "art": false
+  },
+  "W04": {
+    "id": "W04",
+    "key": "Coping",
+    "title": "池沿弧石",
+    "priority": "P1",
+    "pivot": "水池圆心地面投影",
+    "split": "石基、蓝釉层、金边、压顶",
+    "collision": "复用池沿碰撞",
+    "notes": "绕 Y 每 15° 一块，共 24 块。",
+    "limit": 200,
+    "source": "按概念重建",
+    "file": "models/L4_W04_Coping.glb",
+    "size": [
+      0.6239,
+      0.28,
+      0.3156
+    ],
+    "min": [
+      -0.312,
+      0,
+      2.0721
+    ],
+    "max": [
+      0.312,
+      0.28,
+      2.3877
+    ],
+    "tris": 148,
+    "parts": 7,
+    "materials": [
+      "stone",
+      "blue",
+      "gold",
+      "chalk"
+    ],
+    "sockets": {
+      "Left": [
+        -0.2924,
+        0,
+        2.2208
+      ],
+      "Right": [
+        0.2924,
+        0,
+        2.2208
+      ]
+    },
+    "art": false
+  },
+  "W01": {
+    "id": "W01",
+    "key": "Pool",
+    "title": "中央浅水池",
+    "priority": "P0",
+    "pivot": "池底圆心",
+    "split": "24 块 W04、池底、独立水面",
+    "collision": "环形池沿代理，水面可射线命中",
+    "notes": "外径 4.78 m。水面高 0.193 m，水盘偏向入口 1.23 m。",
+    "limit": 4500,
+    "source": "拼装样例",
+    "file": "models/L4_W01_Pool.glb",
+    "size": [
+      4.7755,
+      0.28,
+      4.7755
+    ],
+    "min": [
+      -2.3877,
+      0,
+      -2.3877
+    ],
+    "max": [
+      2.3877,
+      0.28,
+      2.3877
+    ],
+    "tris": 3912,
+    "parts": 170,
+    "materials": [
+      "stone",
+      "blue",
+      "gold",
+      "chalk",
+      "sea",
+      "aqua"
+    ],
+    "sockets": {
+      "Basin": [
+        0,
+        0.146,
+        1.23
+      ],
+      "Canal0": [
+        1.69,
+        0.193,
+        1.69
+      ],
+      "Canal1": [
+        1.69,
+        0.193,
+        -1.69
+      ],
+      "Canal2": [
+        -1.69,
+        0.193,
+        -1.69
+      ],
+      "Canal3": [
+        -1.69,
+        0.193,
+        1.69
+      ]
+    },
+    "art": true
+  },
+  "W02": {
+    "id": "W02",
+    "key": "Channel",
+    "title": "明渠直段",
+    "priority": "P1",
+    "pivot": "底面中心",
+    "split": "石槽、双侧金边、水面",
+    "collision": "两条低盒体",
+    "notes": "沿 Z 每 1.66 m 拼一段，内净宽 0.36 m。可把 W03 置于 Gate 挂点。",
+    "limit": 150,
+    "source": "按概念重建",
+    "file": "models/L4_W02_Channel.glb",
+    "size": [
+      0.54,
+      0.235,
+      1.66
+    ],
+    "min": [
+      -0.27,
+      0,
+      -0.83
+    ],
+    "max": [
+      0.27,
+      0.235,
+      0.83
+    ],
+    "tris": 72,
+    "parts": 6,
+    "materials": [
+      "sea",
+      "stone",
+      "gold",
+      "aqua"
+    ],
+    "sockets": {
+      "In": [
+        0,
+        0.193,
+        -0.83
+      ],
+      "Out": [
+        0,
+        0.193,
+        0.83
+      ],
+      "Gate": [
+        0,
+        0.235,
+        0
+      ]
+    },
+    "art": false
+  },
+  "W03": {
+    "id": "W03",
+    "key": "Sluice",
+    "title": "手轮水闸",
+    "priority": "P1",
+    "pivot": "两脚底面中央",
+    "split": "车架、Wheel、Shutter",
+    "collision": "框架盒体，手轮球形交互区",
+    "notes": "Wheel 绕 Y 轴转，Shutter 沿 Y 上升 0.18 m。下探部分进入渠内。",
+    "limit": 1800,
+    "source": "按概念重建",
+    "file": "models/L4_W03_Sluice.glb",
+    "size": [
+      0.574,
+      0.885,
+      0.348
+    ],
+    "min": [
+      -0.287,
+      -0.175,
+      -0.174
+    ],
+    "max": [
+      0.287,
+      0.71,
+      0.174
+    ],
+    "tris": 1096,
+    "parts": 36,
+    "materials": [
+      "gold",
+      "copper",
+      "shine",
+      "sea"
+    ],
+    "sockets": {
+      "Handle": [
+        0,
+        0.685,
+        0
+      ]
+    },
+    "art": true
+  },
+  "B01": {
+    "id": "B01",
+    "key": "Crown",
+    "title": "倒悬母花冠",
+    "priority": "P0",
+    "pivot": "倒挂花心",
+    "split": "四层花瓣、花丝、花药",
+    "collision": "无碰撞，花心挂特效",
+    "notes": "预留根冠与星环挂点，按分层依次舒展。完整体见组装文件。",
+    "limit": 10800,
+    "source": "样片 Forma 分件整理",
+    "file": "models/L4_B01_Crown.glb",
+    "size": [
+      6.2574,
+      1.7292,
+      6.2312
+    ],
+    "min": [
+      -3.1161,
+      -1.5792,
+      -3.1991
+    ],
+    "max": [
+      3.1413,
+      0.15,
+      3.0322
+    ],
+    "tris": 10440,
+    "parts": 91,
+    "materials": [
+      "peach",
+      "pink",
+      "rose",
+      "red",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "Roots": [
+        0,
+        0.02,
+        0
+      ],
+      "Orbit": [
+        0,
+        -0.42,
+        0
+      ],
+      "Pollen": [
+        0,
+        -1.38,
+        0
+      ]
+    },
+    "art": true
+  },
+  "B02": {
+    "id": "B02",
+    "key": "AerialRoots",
+    "title": "倒生根冠",
+    "priority": "P1",
+    "pivot": "根冠底部",
+    "split": "主根、侧根",
+    "collision": "无碰撞",
+    "notes": "挂到 B01.Roots。末端绑定微风，根部不动。",
+    "limit": 3300,
+    "source": "按概念重建",
+    "file": "models/L4_B02_AerialRoots.glb",
+    "size": [
+      4.2779,
+      2.2089,
+      4.2684
+    ],
+    "min": [
+      -2.1108,
+      -0.1352,
+      -2.0965
+    ],
+    "max": [
+      2.1671,
+      2.0737,
+      2.1719
+    ],
+    "tris": 2220,
+    "parts": 118,
+    "materials": [
+      "wood",
+      "shadow"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "B03": {
+    "id": "B03",
+    "key": "Orrery",
+    "title": "母花黄铜星环",
+    "priority": "P1",
+    "pivot": "星环中心",
+    "split": "星环、两颗轨道珠",
+    "collision": "无实体碰撞",
+    "notes": "挂到 B01.Orbit，绕 Y 旋转。",
+    "limit": 1600,
+    "source": "按概念重建",
+    "file": "models/L4_B03_Orrery.glb",
+    "size": [
+      6.881,
+      0.244,
+      6.722
+    ],
+    "min": [
+      -3.419,
+      -0.122,
+      -3.361
+    ],
+    "max": [
+      3.462,
+      0.122,
+      3.361
+    ],
+    "tris": 1352,
+    "parts": 3,
+    "materials": [
+      "gold"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "B04": {
+    "id": "B04",
+    "key": "Blade",
+    "title": "折脊长叶",
+    "priority": "P1",
+    "pivot": "叶柄接茎点",
+    "split": "叶面、中脉",
+    "collision": "无实体碰撞",
+    "notes": "尖端朝 +X，叶片为双面薄片，沿茎秆节点复用。",
+    "limit": 70,
+    "source": "按概念重建",
+    "file": "models/L4_B04_Blade.glb",
+    "size": [
+      0.5647,
+      0.2188,
+      0.2439
+    ],
+    "min": [
+      -0.0027,
+      -0.003,
+      -0.112
+    ],
+    "max": [
+      0.5619,
+      0.2158,
+      0.1319
+    ],
+    "tris": 60,
+    "parts": 2,
+    "materials": [
+      "leaf",
+      "shine"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "B05": {
+    "id": "B05",
+    "key": "Sunflower",
+    "title": "日轮花头",
+    "priority": "P1",
+    "pivot": "花托中心",
+    "split": "分层花瓣、花盘、花粉",
+    "collision": "无实体碰撞",
+    "notes": "花面朝 +Y。接茎尖切线，俯视检查层叠花瓣。",
+    "limit": 3000,
+    "source": "样片 Forma 分件整理",
+    "file": "models/L4_B05_Sunflower.glb",
+    "size": [
+      0.6841,
+      0.1524,
+      0.6962
+    ],
+    "min": [
+      -0.3518,
+      -0.0012,
+      -0.3405
+    ],
+    "max": [
+      0.3323,
+      0.1513,
+      0.3557
+    ],
+    "tris": 2884,
+    "parts": 34,
+    "materials": [
+      "amber",
+      "gold",
+      "shine"
+    ],
+    "sockets": {
+      "Nectar": [
+        0,
+        0.12,
+        0
+      ]
+    },
+    "art": false
+  },
+  "B06": {
+    "id": "B06",
+    "key": "Orchid",
+    "title": "兰花花头",
+    "priority": "P1",
+    "pivot": "花托中心",
+    "split": "分层花瓣、花盘、花粉",
+    "collision": "无实体碰撞",
+    "notes": "花面朝 +Y。接茎尖切线，俯视检查层叠花瓣。",
+    "limit": 3000,
+    "source": "样片 Forma 分件整理",
+    "file": "models/L4_B06_Orchid.glb",
+    "size": [
+      0.6779,
+      0.18,
+      0.6266
+    ],
+    "min": [
+      -0.3385,
+      -0.0012,
+      -0.3126
+    ],
+    "max": [
+      0.3394,
+      0.1788,
+      0.314
+    ],
+    "tris": 2452,
+    "parts": 30,
+    "materials": [
+      "amber",
+      "gold",
+      "lilac"
+    ],
+    "sockets": {
+      "Nectar": [
+        0,
+        0.12,
+        0
+      ]
+    },
+    "art": false
+  },
+  "B07": {
+    "id": "B07",
+    "key": "Bell",
+    "title": "藤上垂铃",
+    "priority": "P1",
+    "pivot": "花柄顶部",
+    "split": "花冠、下垂花丝",
+    "collision": "无实体碰撞",
+    "notes": "朝 −Y 悬垂，绕挂点轻摆。",
+    "limit": 310,
+    "source": "按概念重建",
+    "file": "models/L4_B07_Bell.glb",
+    "size": [
+      0.1668,
+      0.1479,
+      0.1754
+    ],
+    "min": [
+      -0.0748,
+      -0.1474,
+      -0.0877
+    ],
+    "max": [
+      0.092,
+      0.0006,
+      0.0877
+    ],
+    "tris": 248,
+    "parts": 12,
+    "materials": [
+      "lilac",
+      "amber",
+      "gold"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "B08": {
+    "id": "B08",
+    "key": "Star",
+    "title": "五瓣星花",
+    "priority": "P1",
+    "pivot": "花柄端点",
+    "split": "星形花瓣、花药",
+    "collision": "无实体碰撞",
+    "notes": "贴在闭环路径外侧，朝玩家可见面。",
+    "limit": 160,
+    "source": "按概念重建",
+    "file": "models/L4_B08_Star.glb",
+    "size": [
+      0.1668,
+      0.068,
+      0.1754
+    ],
+    "min": [
+      -0.0748,
+      0,
+      -0.0877
+    ],
+    "max": [
+      0.092,
+      0.068,
+      0.0877
+    ],
+    "tris": 140,
+    "parts": 6,
+    "materials": [
+      "sky",
+      "amber"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "B09": {
+    "id": "B09",
+    "key": "Spray",
+    "title": "细叶枝梢",
+    "priority": "P1",
+    "pivot": "支枝根部",
+    "split": "枝梢与成对小叶",
+    "collision": "无实体碰撞",
+    "notes": "沿快速笔触发散复制，按距离控制密度。",
+    "limit": 220,
+    "source": "按概念重建",
+    "file": "models/L4_B09_Spray.glb",
+    "size": [
+      0.7425,
+      0.4164,
+      0.0236
+    ],
+    "min": [
+      -0.0035,
+      -0.0072,
+      -0.008
+    ],
+    "max": [
+      0.739,
+      0.4092,
+      0.0156
+    ],
+    "tris": 208,
+    "parts": 17,
+    "materials": [
+      "green",
+      "leaf",
+      "light"
+    ],
+    "sockets": {},
+    "art": false
+  },
+  "G01": {
+    "id": "G01",
+    "key": "Spear",
+    "title": "日轮直茎",
+    "priority": "P0",
+    "pivot": "主茎入土点",
+    "split": "直茎、B04、B05",
+    "collision": "无实体碰撞",
+    "notes": "垂直慢拉时保持单主茎。花托沿终点法线。",
+    "limit": 3700,
+    "source": "手势定型样例",
+    "file": "models/L4_G01_Spear.glb",
+    "size": [
+      1.1154,
+      1.9753,
+      0.7691
+    ],
+    "min": [
+      -0.5309,
+      0,
+      -0.3855
+    ],
+    "max": [
+      0.5844,
+      1.9753,
+      0.3835
+    ],
+    "tris": 3284,
+    "parts": 47,
+    "materials": [
+      "green",
+      "leaf",
+      "shine",
+      "amber",
+      "gold"
+    ],
+    "sockets": {
+      "Tip": [
+        0,
+        1.72,
+        0
+      ]
+    },
+    "art": true
+  },
+  "G02": {
+    "id": "G02",
+    "key": "Spiral",
+    "title": "螺旋兰藤",
+    "priority": "P0",
+    "pivot": "主茎入土点",
+    "split": "螺旋茎、B04、B07",
+    "collision": "无实体碰撞",
+    "notes": "以实测 3D 曲线代替预览轴线，局部下垂统一取世界下向。",
+    "limit": 4400,
+    "source": "手势定型样例",
+    "file": "models/L4_G02_Spiral.glb",
+    "size": [
+      0.9724,
+      1.8473,
+      0.975
+    ],
+    "min": [
+      -0.4816,
+      -0.0339,
+      -0.4819
+    ],
+    "max": [
+      0.4908,
+      1.8135,
+      0.4931
+    ],
+    "tris": 3796,
+    "parts": 100,
+    "materials": [
+      "green",
+      "gold",
+      "leaf",
+      "shine",
+      "lilac",
+      "amber"
+    ],
+    "sockets": {
+      "Tip": [
+        -0.3536,
+        1.78,
+        -0.0675
+      ]
+    },
+    "art": true
+  },
+  "G03": {
+    "id": "G03",
+    "key": "Flick",
+    "title": "飞羽细枝",
+    "priority": "P0",
+    "pivot": "主茎入土点",
+    "split": "主枝、B09 侧枝",
+    "collision": "无实体碰撞",
+    "notes": "快速挥动时沿笔触切线发散。远处每隔一个节点采样。",
+    "limit": 3100,
+    "source": "手势定型样例",
+    "file": "models/L4_G03_Flick.glb",
+    "size": [
+      1.5902,
+      1.4119,
+      0.6841
+    ],
+    "min": [
+      -0.0279,
+      -0.007,
+      -0.3036
+    ],
+    "max": [
+      1.5622,
+      1.405,
+      0.3805
+    ],
+    "tris": 2456,
+    "parts": 188,
+    "materials": [
+      "green",
+      "leaf",
+      "light"
+    ],
+    "sockets": {},
+    "art": true
+  },
+  "B10": {
+    "id": "B10",
+    "key": "Flare",
+    "title": "巨花单瓣",
+    "priority": "P1",
+    "pivot": "花瓣根部",
+    "split": "折边花瓣",
+    "collision": "无实体碰撞",
+    "notes": "长度沿 +X，围绕花托的 Y 轴旋转排布。",
+    "limit": 140,
+    "source": "按概念重建",
+    "file": "models/L4_B10_Flare.glb",
+    "size": [
+      0.81,
+      0.4669,
+      0.7875
+    ],
+    "min": [
+      0,
+      0,
+      -0.3937
+    ],
+    "max": [
+      0.81,
+      0.4669,
+      0.3937
+    ],
+    "tris": 96,
+    "parts": 1,
+    "materials": [
+      "pink"
+    ],
+    "sockets": {
+      "Tip": [
+        0.81,
+        0.418,
+        0
+      ]
+    },
+    "art": false
+  },
+  "G04": {
+    "id": "G04",
+    "key": "Dwell",
+    "title": "驻点巨花",
+    "priority": "P0",
+    "pivot": "主茎入土点",
+    "split": "短茎、B10、花心、B04",
+    "collision": "无实体碰撞",
+    "notes": "停留一秒放大局部花苞。分瓣绕根部舒展。",
+    "limit": 4000,
+    "source": "手势定型样例",
+    "file": "models/L4_G04_Dwell.glb",
+    "size": [
+      1.5102,
+      1.3593,
+      1.3253
+    ],
+    "min": [
+      -0.7002,
+      -0.0111,
+      -0.439
+    ],
+    "max": [
+      0.81,
+      1.3481,
+      0.8863
+    ],
+    "tris": 2624,
+    "parts": 57,
+    "materials": [
+      "green",
+      "leaf",
+      "shine",
+      "peach",
+      "pink",
+      "rose",
+      "red",
+      "gold"
+    ],
+    "sockets": {},
+    "art": true
+  },
+  "G05": {
+    "id": "G05",
+    "key": "Closed",
+    "title": "闭环花藤",
+    "priority": "P0",
+    "pivot": "主茎入土点",
+    "split": "双股藤、B04、B08",
+    "collision": "无实体碰撞",
+    "notes": "闭合曲线按弧长分布节点。封口处发光，保留中心贯通。",
+    "limit": 4500,
+    "source": "手势定型样例",
+    "file": "models/L4_G05_Closed.glb",
+    "size": [
+      1.6336,
+      1.6468,
+      0.1932
+    ],
+    "min": [
+      -0.8168,
+      0,
+      -0.058
+    ],
+    "max": [
+      0.8168,
+      1.6468,
+      0.1352
+    ],
+    "tris": 3892,
+    "parts": 63,
+    "materials": [
+      "green",
+      "leaf",
+      "shine",
+      "sky",
+      "amber"
+    ],
+    "sockets": {
+      "Join": [
+        0.5103,
+        1.3092,
+        0
+      ]
+    },
+    "art": true
+  }
+}
