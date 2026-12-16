@@ -1,0 +1,24 @@
+IV-Grain 26 closed parts
+IV-Grain.glb 1 2192
+IV-Nursery 41 closed parts
+IV-Nursery.glb 1 2188
+IV-Sluice 42 closed parts
+IV-Sluice.glb 2 1832
+VI-Chart 76 closed parts
+VI-Chart.glb 2 3298
+VI-Drive 80 closed parts
+VI-Drive.glb 3 2856
+VI-Ashlars 39 closed parts
+VI-Ashlars.glb 1 1120
+IV-Canopy 78 closed parts
+IV-Canopy.glb 1 4116
+IV-Herbs 105 closed parts
+IV-Herbs.glb 1 3578
+IV-Perch 42 closed parts
+IV-Perch.glb 1 2120
+VI-Lantern 17 closed parts
+VI-Lantern.glb 1 1074
+VI-Standard 22 closed parts
+VI-Standard.glb 1 1002
+VI-Scope 26 closed parts
+VI-Scope.glb 1 888

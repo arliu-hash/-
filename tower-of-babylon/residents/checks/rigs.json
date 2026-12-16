@@ -1,0 +1,255 @@
+{
+  "Cultivator": {
+    "farTriangles": 3452,
+    "triangles": 8350,
+    "bones": 18,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 5.3,
+        "tracks": 10,
+        "maxCm": 35.85,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 10,
+        "maxCm": 17.74,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "AnimalKeeper": {
+    "farTriangles": 3594,
+    "triangles": 8818,
+    "bones": 21,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 6.2,
+        "tracks": 9,
+        "maxCm": 7.128,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 9,
+        "maxCm": 9.389,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "WaterTender": {
+    "farTriangles": 3336,
+    "triangles": 8126,
+    "bones": 18,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 5.8,
+        "tracks": 10,
+        "maxCm": 29.077,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 10,
+        "maxCm": 17.785,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "WaderKeeper": {
+    "farTriangles": 3070,
+    "triangles": 7432,
+    "bones": 19,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 7.4,
+        "tracks": 7,
+        "maxCm": 6.255,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 7,
+        "maxCm": 9.307,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Walker": {
+    "farTriangles": 2084,
+    "triangles": 5056,
+    "bones": 4,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 3.9,
+        "tracks": 3,
+        "maxCm": 9.599,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 3,
+        "maxCm": 19.247,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Kid": {
+    "farTriangles": 816,
+    "triangles": 1970,
+    "bones": 4,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 3.9,
+        "tracks": 3,
+        "maxCm": 12.61,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 3,
+        "maxCm": 10.991,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Wader": {
+    "farTriangles": 480,
+    "triangles": 1158,
+    "bones": 4,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 3.9,
+        "tracks": 3,
+        "maxCm": 5.48,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 3,
+        "maxCm": 6.464,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Grazing": {
+    "farTriangles": 480,
+    "triangles": 1158,
+    "bones": 4,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 3.9,
+        "tracks": 3,
+        "maxCm": 9.568,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 3,
+        "maxCm": 13.254,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Artisan": {
+    "farTriangles": 2348,
+    "triangles": 5676,
+    "bones": 19,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 4.6,
+        "tracks": 8,
+        "maxCm": 13.076,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 8,
+        "maxCm": 17.535,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Mason": {
+    "farTriangles": 2902,
+    "triangles": 7002,
+    "bones": 19,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 6.7,
+        "tracks": 9,
+        "maxCm": 21.887,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 9,
+        "maxCm": 15.988,
+        "footDriftCm": 0
+      }
+    ]
+  },
+  "Surveyor": {
+    "farTriangles": 1676,
+    "triangles": 4042,
+    "bones": 18,
+    "errors": 0,
+    "warnings": 0,
+    "motions": [
+      {
+        "clip": "Work",
+        "seconds": 5.2,
+        "tracks": 7,
+        "maxCm": 4.849,
+        "footDriftCm": 0
+      },
+      {
+        "clip": "Respond",
+        "seconds": 2.55,
+        "tracks": 7,
+        "maxCm": 15.234,
+        "footDriftCm": 0
+      }
+    ]
+  }
+}

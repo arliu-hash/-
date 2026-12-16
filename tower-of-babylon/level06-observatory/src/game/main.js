@@ -184,7 +184,9 @@ async function launch() {
       sound.start()
       let session
       try {
-        session = await navigator.xr.requestSession('immersive-vr', { requiredFeatures: ['local-floor'] })
+        session = await navigator.xr.requestSession('immersive-vr', {
+          requiredFeatures: ['local-floor'],
+        })
         await renderer.xr.setSession(session)
         $('vr').textContent = 'VR 中'
       } catch {
@@ -201,6 +203,7 @@ async function launch() {
   $('loading').hidden = true
   ui.hidden = false
   // Read-only telemetry for browser and headset QA.
+  if (location.search.includes('review=1')) window.reviewVI = { game, renderer, camera }
   window.observatory = () => ({
     angles: m.items.map((h) => h.angle),
     locks: m.items.map((h) => h.locked),

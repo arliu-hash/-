@@ -1,0 +1,11 @@
+# Babylon IV / A10 / Z-up metres / generated for Forma-Pipe
+units("m")
+Crag_1 = revolve([(0.01,-4),(0.83,-2.42),(1.19,-2.2),(2.33,-1.384),(2.81,-0.276),(3,-0.175),(3,-0.045)],segs=11) | mat("pinkstone",color=(0.847059,0.607843,0.529412),roughness=0.64) | group("Island")
+Soil_2 = cyl(2.99,0.094,segs=12) | mat("sage",color=(0.552941,0.666667,0.47451),roughness=0.64) | group("Island")
+Tree_3 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.56) | move(0,1.65,0) | mat("leaf",color=(0.67451,0.752941,0.482353),roughness=0.64) | group("Island")
+Tree_4 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.842504) | move(0.671627,-1.462326,0) | mat("cedar",color=(0.262745,0.411765,0.341176),roughness=0.64) | group("Island")
+Tree_5 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.985961) | move(-1.190471,0.941998,0) | mat("leaf",color=(0.67451,0.752941,0.482353),roughness=0.64) | group("Island")
+Tree_6 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.919762) | move(1.438502,-0.20738,0) | mat("cedar",color=(0.262745,0.411765,0.341176),roughness=0.64) | group("Island")
+Tree_7 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.676489) | move(-1.359298,-0.574412,0) | mat("leaf",color=(0.67451,0.752941,0.482353),roughness=0.64) | group("Island")
+Tree_8 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.375881) | move(0.970876,1.225536,0) | mat("cedar",color=(0.262745,0.411765,0.341176),roughness=0.64) | group("Island")
+Tree_9 = revolve([(0.12,0.02),(0.24,0.53),(0.189,1),(0.01,1.71)],segs=6) | scale(1,1,0.165896) | move(-0.361596,-1.597871,0) | mat("leaf",color=(0.67451,0.752941,0.482353),roughness=0.64) | group("Island")

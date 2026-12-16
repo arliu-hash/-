@@ -39,7 +39,7 @@ ray=transpose(mat3(viewMatrix))*(inverse(projectionMatrix)*clip).xyz;gl_Position
 varying vec3 ray;uniform float night,hour,turn,trail,dusk,burst;
 void main(){
 vec3 d=normalize(ray);float f=smoothstep(-.26,.47,d.y);
-vec3 sky=mix(mix(vec3(1.,.898,.822),vec3(.393,.778,.929),f),mix(vec3(.46,.39,.6),vec3(.028,.079,.235),smoothstep(-.16,.17,d.y)),night);
+vec3 sky=mix(mix(vec3(1.,.83,.728),vec3(.368,.483,.807),f),mix(vec3(.46,.39,.6),vec3(.028,.079,.235),smoothstep(-.16,.17,d.y)),night);
 float sunset=1.-smoothstep(-.11,.67,d.y);
 vec3 orange=mix(vec3(.545,.478,.744),vec3(1.,.65,.41),sunset);
 sky=mix(sky,orange,dusk*.87);
@@ -64,9 +64,15 @@ for(int j=0;j<3;j++){
  float r0=fract(x*sc)-.5;
  dens+=.055*sqrt(max(0.,.25-r0*r0))/sc;
  }
- float y=h+dens-d.y;
- vec3 bank=mix(vec3(.99,.92,.896),vec3(.679,.712,.882),smoothstep(.005,.087,y+.018*noise2(vec2(x*7.,d.y*69.))));
- if(y>0.)sky=mix(sky,bank*tint-.081*(1.-smoothstep(.0001,.0018,y)),(1.-smoothstep(.075,.168,y))*.89);
+ // Higher cumulus towers flank the central instrument, leaving clear space inside the rings.
+ float tower=smoothstep(.14,.68,abs(d.x))*smoothstep(.12,.75,noise2(vec2(x*.39,2.7+a)));
+ float crest=(.21*tower+.025)*(1.-a*.28);
+ float y=h+dens+crest-d.y;
+ float body=y+.023*noise2(vec2(x*7.,d.y*69.));
+ vec3 bank=mix(vec3(1.,.916,.761),vec3(.946,.751,.758),smoothstep(.012,.059,body));
+ bank=mix(bank,vec3(.689,.644,.877),smoothstep(.048,.127,body));
+ bank+=.036*(noise2(vec2(x*9.,d.y*110.))-.5);
+ if(y>0.)sky=mix(sky,bank*tint-.062*(1.-smoothstep(.0001,.0018,y)),(1.-smoothstep(.105,.25,y))*.95);
 }
 // Spherical longitudes carry the stars. A streak stays tangent to its parallel.
 vec2 q=vec2((uv.x+turn)/6.2831853,uv.y/6.2831853)*288.;
@@ -119,6 +125,7 @@ vec3 sh=pig*vec3(.64,.565,.73)+vec3(.076,.059,.113);
 vec3 day=mix(sh,pig*vec3(1.075,1.016,.982)+vec3(.025,.008,.013),lit);
 vec3 dark=mix(pig*vec3(.37,.36,.605)+vec3(.08,.066,.16),pig*vec3(.79,.72,.91),lit);
 dark=mix(dark,day*vec3(1.09,.98,.90),metal);
+day*=vec3(1.055,.977,.948);
 vec3 outp=mix(day,dark,night)*mix(vec3(1.),vec3(1.08,.81,.75),dusk);
 float spec=pow(max(0.,dot(N,normalize(L+V))),25.);
 float rim=pow(1.-max(dot(N,V),0.),3.);

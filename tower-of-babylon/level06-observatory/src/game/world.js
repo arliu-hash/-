@@ -164,6 +164,11 @@ export async function buildWorld(renderer, scene, u, m) {
   const indexBase = index.quaternion.clone()
   // Only stationary geometry is in the shadow atlas. A spinning hoop must
   // never leave a frozen shadow across the miniature.
+  // Keep the stairs and portal outside the central batch. The bridge faces away
+  // from them, so a single bound for all 91k triangles would defeat frustum culling.
+  take('Ascent_01', stone, scene)
+  const portal = src.getObjectByName('Gate_01')
+  for (const part of [...portal.children]) take(part.name, stone, scene)
   take('Observatory', stone, scene)
   const shadow = sunlight(renderer, scene, u)
   const dust = sparks(u)
@@ -191,7 +196,8 @@ export async function buildWorld(renderer, scene, u, m) {
     u.hour.value = time
     u.burst.value = smooth((age - 0.45) / 0.55) * (1 - smooth((age - 1) / 1.25))
     u.trail.value = T.MathUtils.damp(u.trail.value, clamp((power - 1.8) * 0.16, 0, 1), 6, dt)
-    dust.material.uniforms.twinkle.value = 0.16 + 0.48 * u.night.value + u.burst.value + u.trail.value * 0.35
+    dust.material.uniforms.twinkle.value =
+      0.16 + 0.48 * u.night.value + u.burst.value + u.trail.value * 0.35
     sun.position.set(-29 + 6 * Math.sin(s.angle), 18.5 - 39 * T.MathUtils.lerp(day, post, eclipse), -51)
     sun.lookAt(center)
     sun.visible = sun.position.y > -0.51

@@ -1,0 +1,10 @@
+# Babylon IV / Flora / Z-up metres / generated for Forma-Pipe
+units("m")
+Floret_1 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,0) | mat("salmon",color=(0.992157,0.537255,0.427451),roughness=0.64) | group("Petals")
+Floret_2 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,51.428571) | mat("blush",color=(1,0.705882,0.607843),roughness=0.64) | group("Petals")
+Floret_3 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,102.857143) | mat("salmon",color=(0.992157,0.537255,0.427451),roughness=0.64) | group("Petals")
+Floret_4 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,154.285714) | mat("blush",color=(1,0.705882,0.607843),roughness=0.64) | group("Petals")
+Floret_5 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,205.714286) | mat("salmon",color=(0.992157,0.537255,0.427451),roughness=0.64) | group("Petals")
+Floret_6 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,257.142857) | mat("blush",color=(1,0.705882,0.607843),roughness=0.64) | group("Petals")
+Floret_7 = extrude2d([(0.006,0),(0.142,-0.064),(0.225,0),(0.142,0.064)],-0.0055,0.0055) | rot(0,-24,0) | rot(0,0,308.571429) | mat("salmon",color=(0.992157,0.537255,0.427451),roughness=0.64) | group("Petals")
+Pollen_8 = revolve([(0.065,0),(0.076,0.086),(0.03,0.11)],segs=7) | mat("honey",color=(1,0.741176,0.270588),roughness=0.64) | group("Petals")

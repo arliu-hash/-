@@ -1,8 +1,10 @@
+import { occupied } from '../life/sites.js'
 import * as T from 'three'
 import { clamp, smooth } from './mechanism.js'
 
 // Eye-independent floor coordinates. Allow a shoulder margin on all exposed edges.
 export function ground(x, z) {
+  if (occupied(x, z)) return null
   const radius = Math.hypot(x, z)
   if (radius >= 3.02 && radius <= 5.77) return 0
   if (radius > 5.65 && radius < 11.32) {
@@ -91,7 +93,11 @@ export function traveler(rig, camera, portal) {
     const from = place
     const stairs = from === 'stair' && name === 'bridge'
     const lens = (from === 'bridge' && name === 'lens') || (from === 'lens' && name === 'bridge')
-    if (immersive || !(stairs || lens) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      immersive ||
+      !(stairs || lens) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       jump(name)
       return
     }

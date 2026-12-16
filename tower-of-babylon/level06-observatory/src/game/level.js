@@ -1,3 +1,4 @@
+import { residents } from '../life/people.js'
 import * as T from 'three'
 import { palette } from './shaders.js'
 import { inkPass } from '../ink.js'
@@ -16,9 +17,12 @@ export function createObservatory({ renderer, camera, deck, onPortal = () => {},
   const u = palette(),
     ink = inkPass(renderer, u),
     sound = chimes()
-  const hover = new Set()
+  const hover = new Set(),
+    eye = new T.Vector3()
+  let crew
   const m = mechanism((type, h) => {
     sound.play(type, h)
+    if (['grab', 'lock', 'reveal'].includes(type)) crew?.react(type === 'reveal')
     onEvent(type, h?.i)
   })
   const nav = traveler(rig, camera, (where) => {
@@ -37,7 +41,8 @@ export function createObservatory({ renderer, camera, deck, onPortal = () => {},
   scene.add(rig)
   function load() {
     if (disposed) throw Error('第六层已释放')
-    return (loading ??= buildWorld(renderer, scene, u, m).then((w) => {
+    return (loading ??= buildWorld(renderer, scene, u, m).then(async (w) => {
+      if (!disposed) crew = await residents(scene, u)
       world = w
       if (disposed) recycle()
       else world.animate(0, hover, false)
@@ -115,6 +120,7 @@ export function createObservatory({ renderer, camera, deck, onPortal = () => {},
     else controls.update(dt)
     m.step(dt)
     world.animate(dt, hover, immersive)
+    crew.update(dt, camera.getWorldPosition(eye), nav.exterior, m.items)
   }
   function draw() {
     if (active) ink.draw(scene, camera)
@@ -144,6 +150,7 @@ export function createObservatory({ renderer, camera, deck, onPortal = () => {},
     sound.pause()
   }
   function recycle() {
+    crew?.dispose()
     const materials = new Set(),
       geometries = new Set()
     scene.traverse((o) => {

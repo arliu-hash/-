@@ -1,0 +1,442 @@
+{
+  "A01": {
+    "parts": 155,
+    "tris": 2272,
+    "bytes": 112876,
+    "sha256": "607f04eb38aac37c3fb468692715eb52bc53258c7ce301965c84bb7359fe48ab",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 5748,
+    "runtimeTriangles": 5748
+  },
+  "A02": {
+    "parts": 82,
+    "tris": 144,
+    "bytes": 23792,
+    "sha256": "a4a306a5d3bb7ac4fc90469ce06702b7adeeddb7ca0a7727ef1c497d55c5cc92",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 1512,
+    "runtimeTriangles": 1512
+  },
+  "A03": {
+    "parts": 16,
+    "tris": 104,
+    "bytes": 11524,
+    "sha256": "4ec7190dd60a9efd159ac312049d8344ac89fcd730cbf10281462a18b40789a2",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 288,
+    "runtimeTriangles": 288
+  },
+  "A04": {
+    "parts": 18,
+    "tris": 40,
+    "bytes": 7384,
+    "sha256": "6b3a9ad68b4f9c8c27ef7eb6290ca394cb2e32d9fd59f5744d2cc57b417c77ba",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 360,
+    "runtimeTriangles": 360
+  },
+  "A05": {
+    "parts": 21,
+    "tris": 36,
+    "bytes": 6436,
+    "sha256": "7967f53d863a9cb66f82fa11b09c5e078e2008e6e76235670dcefec3021c1373",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 252,
+    "runtimeTriangles": 252
+  },
+  "A06": {
+    "parts": 6,
+    "tris": 456,
+    "bytes": 20484,
+    "sha256": "9cb93bfc9f2f12b2bf87bfe403303117f9ac84b81be264766ecc93574c711fa6",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 456,
+    "runtimeTriangles": 456
+  },
+  "A07": {
+    "parts": 11,
+    "tris": 468,
+    "bytes": 22136,
+    "sha256": "c6712ce173c47de17b8e4793d4c3f04332483017643ce34bc0e3743c9f9b1d6e",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 516,
+    "runtimeTriangles": 516
+  },
+  "A08": {
+    "parts": 11,
+    "tris": 468,
+    "bytes": 22140,
+    "sha256": "7e9ba81fae8507f514f89aed739d6d943b4c5d3253bd7716ca968f001ed74b38",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 516,
+    "runtimeTriangles": 516
+  },
+  "A09": {
+    "parts": 9,
+    "tris": 280,
+    "bytes": 14416,
+    "sha256": "8011cdc5c31661b0d8a0138bcf1da1799a7a1e42bbb9c07f3ff3f1894401c92a",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 328,
+    "runtimeTriangles": 328
+  },
+  "A10": {
+    "parts": 9,
+    "tris": 294,
+    "bytes": 14728,
+    "sha256": "6e807199c253df990101713898eac80f8dd7c976cca620f42fb107ea26b91e9f",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 534,
+    "runtimeTriangles": 534
+  },
+  "B01": {
+    "parts": 145,
+    "tris": 18624,
+    "bytes": 576472,
+    "sha256": "ced0e46fd54c3871e704f182e2167ed68c16cd5a5f51a439e42a7541a7fb61d7",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 20256,
+    "runtimeTriangles": 9744
+  },
+  "B02": {
+    "parts": 91,
+    "tris": 1758,
+    "bytes": 88624,
+    "sha256": "d954a88269a5edb013bbc97e7ba1c69f6c50116665ee7f6d5095eb8fd38af34b",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 5424,
+    "runtimeTriangles": 4304
+  },
+  "B03": {
+    "parts": 4,
+    "tris": 908,
+    "bytes": 28808,
+    "sha256": "a87bfeeb63003fc7c2044980292b96f16b6bad68ce144b1213e1ae4bf74f6ffe",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 1188,
+    "runtimeTriangles": 1188
+  },
+  "B04": {
+    "parts": 2,
+    "tris": 144,
+    "bytes": 6896,
+    "sha256": "173004c3b477b4a0a41572f14a3a0c6d7d4578a4834f6c42c2b8f4cf056f0502",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 144,
+    "runtimeTriangles": 80
+  },
+  "B05": {
+    "parts": 51,
+    "tris": 4444,
+    "bytes": 165552,
+    "sha256": "59f5e09066bf626ca04ff165d111a9318ace521b1ee114d66fb3e1dd8598455c",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 4972,
+    "runtimeTriangles": 2572
+  },
+  "B06": {
+    "parts": 44,
+    "tris": 3352,
+    "bytes": 122316,
+    "sha256": "baa47eee08174ed8135acce0e68e0068eaf6f972f7765c7b5fc5c26cdf721a6b",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 3880,
+    "runtimeTriangles": 2180
+  },
+  "B07": {
+    "parts": 9,
+    "tris": 178,
+    "bytes": 11704,
+    "sha256": "0256f2788dfabd4273017185d2b208f33574498189138aeb0457b43732685460",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 358,
+    "runtimeTriangles": 158
+  },
+  "B08": {
+    "parts": 6,
+    "tris": 98,
+    "bytes": 6508,
+    "sha256": "205c5f01e47b171d5693fc69db6b73b58c63b9091217badfde2b4c103b16ce33",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 322,
+    "runtimeTriangles": 122
+  },
+  "B09": {
+    "parts": 13,
+    "tris": 114,
+    "bytes": 9152,
+    "sha256": "daa6c960aafa98fb5aa9d0ff4b40fa0deb9a1d8ec29822dc6b738b9c143fb67e",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 554,
+    "runtimeTriangles": 170
+  },
+  "B10": {
+    "parts": 1,
+    "tris": 332,
+    "bytes": 8868,
+    "sha256": "36dcdbdd905dbc67311ad67246f7f3e188936636ab888d14e00094258ea41885",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 332,
+    "runtimeTriangles": 132
+  },
+  "Bridge": {
+    "parts": 3,
+    "tris": 24,
+    "bytes": 3236,
+    "sha256": "6ed397999cd1e8c04467d6a42283ac1361896b797a0e3cd63b39e44bc50b18d5",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 36,
+    "runtimeTriangles": 36
+  },
+  "Bud": {
+    "parts": 15,
+    "tris": 222,
+    "bytes": 12768,
+    "sha256": "85a954a58cbed4bb69bd0b6f97ccfb7f95a9c5097b6a0a6cf8913d975af7c738",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 838,
+    "runtimeTriangles": 278
+  },
+  "Bush": {
+    "parts": 8,
+    "tris": 360,
+    "bytes": 21224,
+    "sha256": "bbd722248eba54d82b9c047025ac7473b109eb03354c9f61e152184625ee4377",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 360,
+    "runtimeTriangles": 168
+  },
+  "Cascade": {
+    "parts": 1,
+    "tris": 76,
+    "bytes": 3588,
+    "sha256": "42ea3a1161afa382e47ac14955f777a672616c63025e3f91cdc3b6482d7307d1",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 76,
+    "runtimeTriangles": 76
+  },
+  "Court": {
+    "parts": 7,
+    "tris": 3260,
+    "bytes": 103256,
+    "sha256": "89deb4f080560a47117794d7b21f43198ce52e492ec21a90dc4bc334ff5f7a5d",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 3260,
+    "runtimeTriangles": 3260
+  },
+  "Fan": {
+    "parts": 9,
+    "tris": 720,
+    "bytes": 32924,
+    "sha256": "e188ad309705c57c996c25b5e7800a543b30ff3a304a3bb991e02ff082015d3d",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 720,
+    "runtimeTriangles": 216
+  },
+  "Flora": {
+    "parts": 8,
+    "tris": 66,
+    "bytes": 6176,
+    "sha256": "85216e11ae1cf06e2df17280b2892000097cd38b67a904118ba14a66a1c58fa3",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 126,
+    "runtimeTriangles": 126
+  },
+  "G01": {
+    "parts": 64,
+    "tris": 4908,
+    "bytes": 188256,
+    "sha256": "880359514f51c0ee10b2a6b58d5007dec0154f5433e4a7f7973c0a961c02cb1a",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 5868,
+    "runtimeTriangles": 3084
+  },
+  "G02": {
+    "parts": 71,
+    "tris": 1240,
+    "bytes": 55372,
+    "sha256": "384f189a81b39ba2fc4a607071edcc764291a7685ad9776d26aa73283917fb57",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 3832,
+    "runtimeTriangles": 2208
+  },
+  "G03": {
+    "parts": 66,
+    "tris": 158,
+    "bytes": 20624,
+    "sha256": "b92919f6c5b2a076ef016edf637674281ca41c3a30e8ba66841ed83013458037",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 2814,
+    "runtimeTriangles": 894
+  },
+  "G04": {
+    "parts": 82,
+    "tris": 6154,
+    "bytes": 234156,
+    "sha256": "156ea7048f60b114606ae4dfbd21d24ff168a09aaed2614eb2e304b6c05e3064",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 7066,
+    "runtimeTriangles": 3048
+  },
+  "G05": {
+    "parts": 36,
+    "tris": 2010,
+    "bytes": 73452,
+    "sha256": "5f04b53a9dbe06541ade366074534b7c12a68c1325656687fee7c160f82e8847",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 3552,
+    "runtimeTriangles": 2464
+  },
+  "Ivy": {
+    "parts": 26,
+    "tris": 368,
+    "bytes": 20184,
+    "sha256": "b6aec6202cb29746c5491d124309efca93ef2340c21a3ddc73ec8c9fd4a9e569",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 632,
+    "runtimeTriangles": 632
+  },
+  "P01": {
+    "parts": 31,
+    "tris": 1464,
+    "bytes": 41072,
+    "sha256": "36e21f2cc424dd1cb980b509cd0a72f83f6a6ba1516e5cf8f3692aea6adee936",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 3728,
+    "runtimeTriangles": 1836
+  },
+  "P02": {
+    "parts": 71,
+    "tris": 3840,
+    "bytes": 120456,
+    "sha256": "1f29e07d889e914bc9a4b6da1f98725c7cce27575a1e765cf35a6e6b115da000",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 6972,
+    "runtimeTriangles": 4988
+  },
+  "P03": {
+    "parts": 24,
+    "tris": 2228,
+    "bytes": 69724,
+    "sha256": "75db95469aa37f7e4e8843182536125c6ed65d48176db6a7940405e6d33b45bb",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 2608,
+    "runtimeTriangles": 2608
+  },
+  "P04": {
+    "parts": 14,
+    "tris": 792,
+    "bytes": 28728,
+    "sha256": "7cabb0446fc586ce56d2de66841ffc979f56aed3b5756ad3046a4410156352de",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 912,
+    "runtimeTriangles": 912
+  },
+  "Ring": {
+    "parts": 1,
+    "tris": 288,
+    "bytes": 9744,
+    "sha256": "bc045c31805da48729a19781048bd9f0933c96d0197f95848f5d095848d6c8db",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 288,
+    "runtimeTriangles": 288
+  },
+  "Spire": {
+    "parts": 1,
+    "tris": 70,
+    "bytes": 3588,
+    "sha256": "f53666d02f82ebd482548e2f5ff64f0f47d54f884202687f1995e5e2b22e8179",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 70,
+    "runtimeTriangles": 70
+  },
+  "W01": {
+    "parts": 170,
+    "tris": 788,
+    "bytes": 49064,
+    "sha256": "5b2c44b76a658d3b791cfa0806faa2fbc6a08fc68a4c58908fa187e4341dbac2",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 4952,
+    "runtimeTriangles": 4952
+  },
+  "W02": {
+    "parts": 6,
+    "tris": 48,
+    "bytes": 6352,
+    "sha256": "ae24d4b5b1fb176a268959d7704e443eb673c4a407711d8bba02520132fb9e7a",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 72,
+    "runtimeTriangles": 72
+  },
+  "W03": {
+    "parts": 31,
+    "tris": 484,
+    "bytes": 25240,
+    "sha256": "d67f846055cb3451288b94a0d0e870ff9bd8852995ae0873f1aa53b14cb48780",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 808,
+    "runtimeTriangles": 808
+  },
+  "W04": {
+    "parts": 7,
+    "tris": 156,
+    "bytes": 10792,
+    "sha256": "a11de39bf2c40657ad51127c445bb12a03f1d8ddb977f5e9655c404f265f8dc2",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 180,
+    "runtimeTriangles": 180
+  },
+  "Ziggurat": {
+    "parts": 51,
+    "tris": 84,
+    "bytes": 14948,
+    "sha256": "0fdb704a418dfb65326fa26012684c64bc74e906cae1af936127a51840669e37",
+    "errors": 0,
+    "warnings": 0,
+    "expandedTriangles": 612,
+    "runtimeTriangles": 612
+  }
+}

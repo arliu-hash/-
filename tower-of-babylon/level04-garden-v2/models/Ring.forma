@@ -1,0 +1,3 @@
+# Babylon IV / Ring / Z-up metres / generated for Forma-Pipe
+units("m")
+Ring_1 = pipe(0.128,0.124,0.009,segs=36) | mat("honey",color=(1,0.741176,0.270588),roughness=0.64) | group("Orbit")
