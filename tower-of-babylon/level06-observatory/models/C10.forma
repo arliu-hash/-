@@ -1,0 +1,8 @@
+# VI - C10 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Orbit_1 = pipe(24,23.963,0.04,segs=60) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Track")
+Orbit_2 = pipe(23.6,23.563,0.04,segs=60) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Track")
+Orbit_3 = pipe(22.7,22.663,0.04,segs=60) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Track")
+Satellite_4 = sphere(0.27,segs=8) | move(0,-24,0) | rot(0,0,0) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Bead")
+Satellite_5 = sphere(0.27,segs=8) | move(0,-23.6,0) | rot(0,0,130) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Bead")
+Satellite_6 = sphere(0.27,segs=8) | move(0,-22.7,0) | rot(0,0,260) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Bead")

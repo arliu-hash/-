@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>空中花园 · 模型图鉴</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        color: #4a3424;
+        font-family: system-ui;
+        background: #f9f2e1;
+        background-image: radial-gradient(#98734024 0.65px, transparent 0.8px);
+        background-size: 5px 5px;
+      }
+      canvas {
+        display: block;
+        cursor: grab;
+        touch-action: none;
+      }
+      header,
+      footer {
+        position: fixed;
+        left: 4%;
+        right: 4%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header {
+        top: 4%;
+        pointer-events: none;
+      }
+      small {
+        color: #95472f;
+        letter-spacing: 3px;
+        font: bold 13px Georgia;
+      }
+      h1 {
+        font:
+          600 35px 'Songti SC',
+          serif;
+        margin: 10px 0 6px;
+        letter-spacing: 4px;
+      }
+      #data {
+        font: 14px system-ui;
+      }
+      button,
+      a {
+        font: 15px system-ui;
+        color: inherit;
+        background: #fffbefdd;
+        cursor: pointer;
+        pointer-events: auto;
+        text-decoration: none;
+        border: 1px solid #ac8f6d88;
+        border-radius: 24px;
+        padding: 10px 18px;
+      }
+      button:hover,
+      a:hover {
+        background: #fff;
+      }
+      button[aria-pressed='true'] {
+        background: #843e29;
+        color: #fff6dd;
+      }
+      footer {
+        bottom: 4%;
+        flex-direction: column;
+        font-size: 13px;
+        gap: 15px;
+        pointer-events: none;
+      }
+      nav {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 750px) {
+        button,
+        a {
+          font-size: 13px;
+          padding: 8px 12px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        small {
+          font-size: 10px;
+          letter-spacing: 1px;
+        }
+        header {
+          align-items: flex-start;
+        }
+        #ops {
+          display: grid;
+          gap: 6px;
+        }
+        #data {
+          font-size: 11px;
+        }
+      }
+      #dimensions {
+        font-size: 13px;
+        margin-top: 6px;
+        color: #92664c;
+      }
+      nav {
+        align-items: center;
+        pointer-events: auto;
+      }
+      select {
+        appearance: auto;
+        font: 15px system-ui;
+        padding: 11px 15px;
+        border: 1px solid #ac8f6d88;
+        border-radius: 28px;
+        background: #fffaf1;
+        color: inherit;
+        max-width: 58vw;
+      }
+      #count {
+        font: 15px Georgia;
+        letter-spacing: 1px;
+        margin-left: 9px;
+      }
+      body.plate > *:not(#print) {
+        display: none;
+      }
+      #print {
+        width: 100vw;
+        height: auto;
+      }
+      @media (max-width: 580px) {
+        #count {
+          display: none;
+        }
+        #dimensions {
+          font-size: 11px;
+        }
+        header,
+        footer {
+          left: 4%;
+          right: 4%;
+        }
+        select {
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small id="section">IV　/　THE HANGING GARDEN</small>
+        <h1>天井母花</h1>
+        <div id="data"></div>
+        <div id="dimensions"></div>
+      </div>
+      <div id="ops">
+        <button id="mesh" aria-pressed="false">线框</button> <button id="reset">复位</button>
+        <a href="./index.html">进入花园 ↗</a>
+      </div>
+    </header>
+    <footer>
+      <span>拖动旋转　·　滚轮或双指缩放　·　右键平移</span>
+      <nav>
+        <button id="prev" title="上一个">←</button>
+        <select id="select" aria-label="选择单体模型"></select>
+        <button id="next" title="下一个">→</button>
+        <output id="count"></output>
+      </nav>
+    </footer>
+    <script type="module" src="/studio/gallery.js"></script>
+  </body>
+</html>

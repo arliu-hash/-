@@ -1,0 +1,140 @@
+{
+  "AnimalKeeper.glb": {
+    "triangles": 8818,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 479948
+  },
+  "Cultivator.glb": {
+    "triangles": 8350,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 490648
+  },
+  "Grazing.glb": {
+    "triangles": 1158,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 63472
+  },
+  "IV-Canopy.glb": {
+    "triangles": 4116,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 142132
+  },
+  "IV-Grain.glb": {
+    "triangles": 2192,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 80464
+  },
+  "IV-Herbs.glb": {
+    "triangles": 3578,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 168084
+  },
+  "IV-Nursery.glb": {
+    "triangles": 2188,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 76916
+  },
+  "IV-Perch.glb": {
+    "triangles": 2120,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 85352
+  },
+  "IV-Sluice.glb": {
+    "triangles": 1832,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 82652
+  },
+  "Kid.glb": {
+    "triangles": 1970,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 92632
+  },
+  "Wader.glb": {
+    "triangles": 1158,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 64308
+  },
+  "WaderKeeper.glb": {
+    "triangles": 7432,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 375876
+  },
+  "Walker.glb": {
+    "triangles": 5056,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 310080
+  },
+  "WaterTender.glb": {
+    "triangles": 8126,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 442232
+  },
+  "Artisan.glb": {
+    "triangles": 5676,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 340228
+  },
+  "Mason.glb": {
+    "triangles": 7002,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 425052
+  },
+  "Surveyor.glb": {
+    "triangles": 4042,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 238844
+  },
+  "VI-Ashlars.glb": {
+    "triangles": 1120,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 66168
+  },
+  "VI-Chart.glb": {
+    "triangles": 3298,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 139152
+  },
+  "VI-Drive.glb": {
+    "triangles": 2856,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 135316
+  },
+  "VI-Lantern.glb": {
+    "triangles": 1074,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 41444
+  },
+  "VI-Scope.glb": {
+    "triangles": 888,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 35848
+  },
+  "VI-Standard.glb": {
+    "triangles": 1002,
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 40848
+  }
+}

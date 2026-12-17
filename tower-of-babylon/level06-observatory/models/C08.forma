@@ -1,0 +1,6 @@
+# VI - C08 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Drum_1 = cyl(0.021,0.006,segs=14) | move(0,0,0.003) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Body")
+Orbit_2 = pipe(0.024,0.022,0.003,segs=16) | rot(90,0,0) | move(0,0,0.03) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Body")
+Orbit_3 = pipe(0.022,0.02,0.003,segs=16) | rot(32,0,0) | move(0,0,0.03) | mat("lapis",color=(0.192157,0.32549,0.564706),metallic=0,roughness=0.77) | group("Body")
+Orbit_4 = pipe(0.02,0.018,0.003,segs=16) | rot(142,0,0) | move(0,0,0.03) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Body")

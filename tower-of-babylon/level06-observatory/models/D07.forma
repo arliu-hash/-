@@ -1,0 +1,12 @@
+# VI - D07 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Link_1 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,0) | move(0,0,0) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Link_2 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,90) | move(0,0,-0.065) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Link_3 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,180) | move(0,0,-0.13) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Link_4 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,270) | move(0,0,-0.195) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Link_5 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,360) | move(0,0,-0.26) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Link_6 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,450) | move(0,0,-0.325) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Link_7 = pipe(0.045,0.033,0.012,segs=10) | rot(90,0,0) | rot(0,0,540) | move(0,0,-0.39) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Links")
+Weight_8 = revolve([(0.001,-0.85),(0.052,-0.727),(0.113,-0.677),(0.132,-0.59),(0.122,-0.518),(0.047,-0.46),(0.04,-0.402),(0.001,-0.402)],segs=18) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Bob")
+Belt_9 = pipe(0.134,0.11,0.055,segs=18) | move(0,0,-0.585) | mat("lapis",color=(0.192157,0.32549,0.564706),metallic=0,roughness=0.77) | group("Bob")
+Bracket_10 = box(0.122,0.213,0.068) | move(0,-0.081,0.033) | mat("brass",color=(0.792157,0.501961,0.211765),metallic=0.47,roughness=0.34) | group("Body")

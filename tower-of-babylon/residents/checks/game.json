@@ -1,0 +1,455 @@
+{
+  "garden": {
+    "state": {
+      "count": 0,
+      "plants": 0,
+      "exterior": false,
+      "season": 0
+    },
+    "calls": 62,
+    "tris": 116112,
+    "geometries": 56,
+    "sites": 14,
+    "top": [
+      [
+        "Stonework",
+        15130
+      ],
+      [
+        "A01_body",
+        11496
+      ],
+      [
+        "B01_body",
+        9744
+      ],
+      [
+        "P03_body",
+        5216
+      ],
+      [
+        "P02_body",
+        4800
+      ],
+      [
+        "W01_body",
+        4572
+      ],
+      [
+        "B02_body",
+        4304
+      ],
+      [
+        "AnimalKeeper",
+        3594
+      ]
+    ]
+  },
+  "hover": {
+    "attention": 0.9879464975315846,
+    "cursor": "pointer",
+    "visible": true
+  },
+  "tipError": 0.00001466145292446221,
+  "awakened": {
+    "state": {
+      "count": 3,
+      "plants": 3,
+      "exterior": false,
+      "season": 1
+    },
+    "calls": 74,
+    "tris": 132716,
+    "geometries": 68,
+    "sites": 14,
+    "top": [
+      [
+        "",
+        18348
+      ],
+      [
+        "Stonework",
+        15130
+      ],
+      [
+        "A01_body",
+        11496
+      ],
+      [
+        "B01_body",
+        9744
+      ],
+      [
+        "P03_body",
+        5216
+      ],
+      [
+        "P02_body",
+        4800
+      ],
+      [
+        "W01_body",
+        4572
+      ],
+      [
+        "B02_body",
+        4304
+      ]
+    ]
+  },
+  "garden-movement": [
+    [
+      "AnimalKeeper",
+      0.051045112418358934
+    ],
+    [
+      "Kid",
+      0.10120654482922006
+    ],
+    [
+      "WaterTender",
+      0.04119383799671131
+    ],
+    [
+      "Cultivator",
+      0.06986768607870705
+    ],
+    [
+      "WaderKeeper",
+      0.016358614394899725
+    ],
+    [
+      "Walker",
+      0.06767179277849004
+    ],
+    [
+      "Wader",
+      0.08990785803826604
+    ],
+    [
+      "Grazing",
+      0.05965214531010715
+    ]
+  ],
+  "reentry": {
+    "state": {
+      "count": 3,
+      "plants": 3,
+      "exterior": false,
+      "season": 1
+    },
+    "calls": 74,
+    "tris": 131336,
+    "geometries": 69,
+    "sites": 14,
+    "top": [
+      [
+        "",
+        16968
+      ],
+      [
+        "Stonework",
+        15130
+      ],
+      [
+        "A01_body",
+        11496
+      ],
+      [
+        "B01_body",
+        9744
+      ],
+      [
+        "P03_body",
+        5216
+      ],
+      [
+        "P02_body",
+        4800
+      ],
+      [
+        "W01_body",
+        4572
+      ],
+      [
+        "B02_body",
+        4304
+      ]
+    ]
+  },
+  "bridge": {
+    "state": {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    "calls": 29,
+    "tris": 134366,
+    "geometries": 40,
+    "sites": 10,
+    "top": [
+      [
+        "Observatory",
+        73460
+      ],
+      [
+        "Stonework",
+        9480
+      ],
+      [
+        "Stars",
+        8976
+      ],
+      [
+        "Sky_01",
+        7720
+      ],
+      [
+        "Moon",
+        4104
+      ],
+      [
+        "Sun",
+        3072
+      ],
+      [
+        "Ascent_01",
+        3000
+      ],
+      [
+        "C02_01",
+        2964
+      ]
+    ]
+  },
+  "reveal": {
+    "state": {
+      "angles": [
+        1.22,
+        -1.57,
+        2.09
+      ],
+      "locks": [
+        true,
+        true,
+        true
+      ],
+      "won": true,
+      "age": 4.40839999999999,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 145338,
+      "calls": 27,
+      "buffers": 45,
+      "textures": 7
+    },
+    "calls": 27,
+    "tris": 145338,
+    "geometries": 45,
+    "sites": 10,
+    "top": [
+      [
+        "Observatory",
+        73460
+      ],
+      [
+        "Microcosm",
+        13836
+      ],
+      [
+        "Stonework",
+        9480
+      ],
+      [
+        "Stars",
+        8976
+      ],
+      [
+        "Sky_01",
+        7720
+      ],
+      [
+        "Moon",
+        4104
+      ],
+      [
+        "Index",
+        3096
+      ],
+      [
+        "Sun",
+        3072
+      ]
+    ]
+  },
+  "observatory-movement": [
+    [
+      "Surveyor",
+      0.08171267369808423
+    ],
+    [
+      "Artisan",
+      0.05114057277578578
+    ],
+    [
+      "Mason",
+      0.0345088554592793
+    ]
+  ],
+  "night": {
+    "state": {
+      "angles": [
+        3.12,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 133614,
+      "calls": 30,
+      "buffers": 45,
+      "textures": 7
+    },
+    "calls": 30,
+    "tris": 133614,
+    "geometries": 45,
+    "sites": 10,
+    "top": [
+      [
+        "Observatory",
+        73460
+      ],
+      [
+        "Stonework",
+        9480
+      ],
+      [
+        "Stars",
+        8976
+      ],
+      [
+        "Sky_01",
+        7720
+      ],
+      [
+        "Moon",
+        4104
+      ],
+      [
+        "Sun",
+        3072
+      ],
+      [
+        "Ascent_01",
+        3000
+      ],
+      [
+        "C02_01",
+        2964
+      ]
+    ]
+  },
+  "return": {
+    "state": {
+      "angles": [
+        3.12,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 133614,
+      "calls": 30,
+      "buffers": 45,
+      "textures": 7
+    },
+    "calls": 30,
+    "tris": 133614,
+    "geometries": 45,
+    "sites": 10,
+    "top": [
+      [
+        "Observatory",
+        73460
+      ],
+      [
+        "Stonework",
+        9480
+      ],
+      [
+        "Stars",
+        8976
+      ],
+      [
+        "Sky_01",
+        7720
+      ],
+      [
+        "Moon",
+        4104
+      ],
+      [
+        "Sun",
+        3072
+      ],
+      [
+        "Ascent_01",
+        3000
+      ],
+      [
+        "C02_01",
+        2964
+      ]
+    ]
+  },
+  "errors": []
+}

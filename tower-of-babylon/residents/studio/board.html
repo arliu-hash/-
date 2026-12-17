@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>巴别塔 · 众生谱</title>
+<style>
+:root{--ink:#3c3450;--blue:#27465a;--russet:#a04a20;--stroke:#69472644;--paper:#fcf5e5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.47 system-ui,sans-serif}button,select,a{font:inherit;color:inherit;cursor:pointer}
+body{height:100dvh;display:grid;grid-template:76px auto / 300px 1fr}
+header{display:flex;align-items:center;gap:16px;padding:0 32px;grid-column:span 2;border-bottom:1px solid var(--stroke);background:#fff9ef}
+svg{color:var(--russet)}strong,h1,h2{font-family:Georgia,serif}strong{font-size:23px;letter-spacing:.045em}small{color:var(--russet);font:13px Georgia,serif;letter-spacing:.14em}
+header a:first-of-type{margin-left:auto}a{text-decoration:none;border-bottom:1px solid #b98246;padding:7px 2px;font-size:14px}a:hover{color:var(--russet)}
+aside{border-right:1px solid var(--stroke);overflow:auto;padding:10px 19px 30px;background:#f6efde;scrollbar-width:thin}
+h2{font-size:14px;letter-spacing:.12em;color:var(--russet);margin:24px 8px 10px}
+button{background:none;border:1px solid transparent;border-radius:6px;min-height:40px;padding:8px 14px;transition:box-shadow .15s}
+aside button{display:flex;align-items:center;width:100%;gap:15px;text-align:left;padding-left:9px}button i{font:italic 14px Georgia,serif;opacity:.62}button b{margin-left:auto;font-weight:400;color:#b78045}
+button:hover{background:#e4d9bf77;box-shadow:inset 0 0 0 1px var(--stroke)}button[aria-pressed=true]{background:var(--blue);color:#fff9eb}
+main{min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 54% 45%,#fffef3,#f2e5c8)}
+#atelier{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+article{pointer-events:none;position:absolute;top:35px;left:4%}h1{font-size:32px;letter-spacing:.08em;margin:6px 0}p{margin:0 0 10px;font-size:14px}
+#caption{max-width:16em;color:#655346}
+#readout{font-size:12px;color:#6f6152;font-variant-numeric:tabular-nums}
+nav{position:absolute;right:3%;top:22px;display:flex;gap:6px}nav button{background:#fffaf1ce;border:1px solid var(--stroke);font-size:13px}
+footer{margin:0 4% 22px;border-top:1px solid var(--stroke);padding-top:16px;display:flex;align-items:center;gap:12px}
+input{accent-color:var(--russet);flex:1;min-width:40px}output{font:15px Georgia,serif;width:96px;text-align:right;font-variant-numeric:tabular-nums}
+#note{position:absolute;right:4%;bottom:18px;color:#75654d;font-size:12px}
+select{display:none}button:disabled{opacity:.4;cursor:auto}footer[hidden]{display:none}
+@media(max-width:1050px){body{grid-template-columns:220px 1fr}strong{font-size:19px}#caption{max-width:10em}article{top:72px}h1{font-size:24px}footer{gap:4px}nav{top:12px}}
+@media(max-width:820px){body{grid-template:58px 52px minmax(0,1fr)/100%}header{grid-column:1;padding:0 12px;gap:9px}header svg,header small,aside,#note,#caption,#eyebrow{display:none}header a{font-size:12px}header strong{font-size:16px}select{display:block;margin:8px 4%;background:transparent;border:1px solid var(--stroke);border-radius:5px;padding:4px}article{top:11px}h1{display:none}nav{top:5px}article{max-width:110px}button{padding:6px 8px;font-size:13px}footer{margin-bottom:12px;padding-top:7px;flex-wrap:wrap}output{font-size:12px;width:70px}nav button{min-height:34px}}
+</style></head><body>
+<header><svg viewBox="0 0 44 44" height="42" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="22" cy="18" rx="20" ry="8" transform="rotate(-28 22 18)"/><circle cx="22" cy="18" r="15"/><path d="m6 37 32 0M2 41h40M13 30l4-11 7-2 1-7 4 20zm1-5 14-4"/></svg><strong>巴别塔 · 众生谱</strong><small>THE TOWER OF BABYLON</small>
+<a href="../level04-garden-v2/portable/index.html">空中花园 ↗</a>
+<a href="../level06-observatory/Play-VI.html">观星台 ↗</a></header>
+<select id="select" aria-label="切换角色和工位"></select><aside></aside>
+<main><div id="atelier">
+<article><small id="eyebrow"></small><h1></h1><p id="caption"></p><div id="readout"></div></article>
+<nav><button id="bones">骨架</button><button id="turn">环视</button><button id="home">复位</button></nav>
+<div id="note">拖动旋转　滚轮缩放　右键平移</div>
+</div>
+<footer><button id="work">作业</button><button id="reply">回应</button><button id="pause">暂停</button>
+<input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="动作时间轴"><output id="time"></output></footer>
+</main><script type="module">/*APP*/</script></body></html>

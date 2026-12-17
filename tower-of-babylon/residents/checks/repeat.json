@@ -1,0 +1,272 @@
+{
+  "roles": [
+    "饲养者",
+    "耕作者",
+    "引水维护者",
+    "涉禽看护者",
+    "步行机",
+    "小羊",
+    "白鹭",
+    "觅食的白鹭",
+    "记录测量员",
+    "机械工匠",
+    "石匠",
+    "谷盘",
+    "育苗床",
+    "引水轮",
+    "星图仪",
+    "齿轮架",
+    "石样座",
+    "育苗棚",
+    "晾草台",
+    "鸟栖架",
+    "星灯",
+    "星幡",
+    "望远镜"
+  ],
+  "repeat": [
+    {
+      "count": 3,
+      "plants": 3,
+      "exterior": false,
+      "season": 0.17000000000000015,
+      "calls": 73,
+      "tri": 131958,
+      "geo": 64,
+      "tex": 13
+    },
+    {
+      "count": 14,
+      "plants": 14,
+      "exterior": false,
+      "season": 1,
+      "calls": 95,
+      "tri": 140560,
+      "geo": 89,
+      "tex": 13
+    },
+    {
+      "count": 22,
+      "plants": 14,
+      "exterior": false,
+      "season": 1,
+      "calls": 95,
+      "tri": 140560,
+      "geo": 89,
+      "tex": 13
+    },
+    {
+      "count": 32,
+      "plants": 14,
+      "exterior": false,
+      "season": 1,
+      "calls": 95,
+      "tri": 140560,
+      "geo": 89,
+      "tex": 13
+    }
+  ],
+  "repeatVI": [
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    },
+    {
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "locks": [
+        false,
+        false,
+        false
+      ],
+      "won": false,
+      "age": 0,
+      "place": "bridge",
+      "pos": [
+        0.48,
+        1.69,
+        10.58
+      ],
+      "paused": false,
+      "triangles": 134366,
+      "calls": 29,
+      "buffers": 40,
+      "textures": 7
+    }
+  ],
+  "errors": []
+}

@@ -1,15 +1,23 @@
 # 巴别塔 · Babel
 
-当前仓库包含游戏的三维资产、建模源文件和 Three.js 预览工具。游戏运行时尚未选定。
+[游戏工程](tower-of-babylon/) · [空中花园](tower-of-babylon/level04-garden-v2/) · [拨动星辰](tower-of-babylon/level06-observatory/) · [人物绑定与工位](tower-of-babylon/residents/)
+
+第四层与第六层使用 Three.js 和 WebXR。[37 秒关卡预览](tower-of-babylon/residents/previews/Babylon-IV-VI.mp4) 展示了种植、角色动作与星环解谜。
+
+| 第四层 · 空中花园 | 第六层 · 观星台 |
+| --- | --- |
+| ![水池与育苗区](tower-of-babylon/residents/previews/L4.jpg) | ![天球仪与校准台](tower-of-babylon/residents/previews/L6.jpg) |
+
+## 初版模型
 
 | 模块 | 精细模型 | 移动模型 | 说明 |
 | --- | --- | --- | --- |
 | 环塔 | [Babel.glb](assets/tower/Babel.glb) | [Babel-VR.glb](assets/tower/Babel-VR.glb) | [坡道与拱廊](assets/tower/README.md) |
 | 第四层工匠 | [Guild.glb](assets/guild/Guild.glb) | [Guild-VR.glb](assets/guild/Guild-VR.glb) | [单人模型与装备](assets/guild/README.md) |
 
-GLB 可直接导入引擎。单位为米，Y 轴向上。人物保持静态姿势，碰撞、骨骼和导航需在后续开发中配置。
+GLB 可直接导入引擎。单位为米，Y 轴向上。此表列出原始静态模型。两个关卡使用带骨骼动画的独立角色，工作姿态可在 [Blender 源文件](tower-of-babylon/residents/rigs/Babylon-Actors.blend) 中修改。
 
-## 首次运行
+## 重建初版模型
 
 使用 Node.js 24，在仓库根目录运行以下命令。
 

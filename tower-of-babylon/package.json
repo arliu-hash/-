@@ -2,6 +2,9 @@
   "name":"tower-of-babylon-web",
   "private":true,
   "scripts":{
+    "residents:setup":"npm ci --prefix level04-garden-v2 && npm ci --prefix level06-observatory",
+    "residents:build":"npm run build --prefix level04-garden-v2 && npm run game --prefix level06-observatory && cd residents && node studio/board.mjs",
+    "residents:test":"npm test --prefix level04-garden-v2 && npm run test:game --prefix level06-observatory && cd residents && node studio/assets.mjs",
     "setup":"npm ci --prefix caravan && npm ci --prefix scene01",
     "caravan":"npm run build --prefix caravan -- --base ./ --outDir ../scene01/public/caravan --emptyOutDir",
     "build":"npm run caravan && npm run build --prefix scene01",

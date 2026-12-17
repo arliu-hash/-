@@ -1,0 +1,194 @@
+@font-face {
+  font-family: Fell;
+  src: url('/assets/fell.ttf');
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5ebd8;
+  color: #463325;
+  font: 15px system-ui;
+  overflow: hidden;
+  user-select: none;
+}
+canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active {
+  cursor: grabbing;
+}
+header,
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 28px 3.5vw;
+}
+header {
+  top: 0;
+  background: linear-gradient(#fff4d7aa, transparent);
+}
+footer {
+  bottom: 0;
+  justify-content: center;
+}
+#title,
+nav,
+button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#title {
+  filter: drop-shadow(0 1px 4px #fff1ce);
+}
+#title svg {
+  width: 42px;
+  color: #904122;
+}
+small {
+  font:
+    14px Fell,
+    serif;
+  letter-spacing: 2px;
+}
+h1,
+h2 {
+  margin: 0;
+  font:
+    600 30px 'Songti SC',
+    serif;
+  letter-spacing: 5px;
+}
+button,
+#hint,
+dialog {
+  border: 1px solid #72523366;
+  color: inherit;
+  background: #fff5dfeb;
+  box-shadow: 0 2px 6px #42240c26;
+  border-radius: 30px;
+}
+button {
+  height: 42px;
+  justify-content: center;
+  padding: 0 19px;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  gap: 7px;
+}
+button:hover {
+  background: #fff9ea;
+  transform: translateY(-1px);
+}
+button svg {
+  width: 21px;
+}
+#vr {
+  background: #873f29;
+  color: #fff8de;
+}
+#sound,
+#help,
+#close {
+  padding: 0;
+  width: 42px;
+}
+#help {
+  position: absolute;
+  right: 3.5vw;
+  font: 22px Fell;
+}
+#hint {
+  padding: 12px 24px;
+  letter-spacing: 1.4px;
+}
+#hint:empty {
+  visibility: hidden;
+}
+dialog {
+  max-width: min(92vw, 420px);
+  border-radius: 14px;
+  padding: 30px;
+  line-height: 1.8;
+  background: #fff5df;
+}
+dialog::backdrop {
+  background: #382a2244;
+}
+#close {
+  float: right;
+  font-size: 23px;
+}
+@media (max-width: 670px) {
+  header {
+    padding: 14px 12px;
+  }
+  small,
+  #title svg {
+    display: none;
+  }
+  h1 {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+  button,
+  #hint {
+    font-size: 12px;
+    padding: 0 10px;
+    height: 36px;
+    gap: 5px;
+  }
+  #sound,
+  #help {
+    width: 36px;
+  }
+  nav {
+    gap: 5px;
+  }
+  #hint {
+    line-height: 35px;
+    letter-spacing: 0;
+  }
+  footer {
+    padding: 14px 8px;
+  }
+}
+
+@media (max-width: 970px) {
+  footer #hint {
+    font-size: 12px;
+    letter-spacing: 0;
+    padding: 0 10px;
+    line-height: 35px;
+  }
+}
+@media (max-width: 420px) {
+  footer {
+    justify-content: flex-start;
+    padding-left: 3vw;
+  }
+  footer #hint {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+}
+@media (max-height: 510px) {
+  footer #hint,
+  .ink-open footer #hint {
+    display: none;
+  }
+  footer {
+    min-height: 56px;
+    padding: 8px 12px;
+  }
+}

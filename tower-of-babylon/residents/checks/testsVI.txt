@@ -1,0 +1,17 @@
+
+> level06-observatory@2.0.0 test:game
+> node --test studio/rules.test.mjs
+
+✔ coasting, braking, same angular distance at different frame rates (0.642708ms)
+✔ snaps modulo 2π, reveals once only on release, allows post-reveal manipulation and restart (0.865875ms)
+✔ two full circular drags cross the seam, straight and grazing rays use fallback (0.77025ms)
+✔ bridge margins, perimeter gaps, thirty stairs, continuous crossing and portal events (2.80375ms)
+✔ simulated XR controllers own independent hoops, haptics, tracking loss and unmount (1.554916ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.655584

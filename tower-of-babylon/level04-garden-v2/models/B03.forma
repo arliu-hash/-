@@ -1,0 +1,6 @@
+# Babylon IV / B03 / Z-up metres / generated for Forma-Pipe
+units("m")
+Ring_1 = pipe(3.389,3.363,0.032,segs=96) | mat("honey",color=(1,0.741176,0.270588),roughness=0.64) | group("Orbit")
+Bead_2 = revolve([(0.04,-0.11),(0.099,-0.073),(0.123,0),(0.099,0.073),(0.04,0.11)],segs=14) | move(3.376,0,0) | rot(0,0,0) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Orbit")
+Bead_3 = revolve([(0.04,-0.11),(0.099,-0.073),(0.123,0),(0.099,0.073),(0.04,0.11)],segs=14) | move(3.376,0,0) | rot(0,0,127) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Orbit")
+Bead_4 = revolve([(0.04,-0.11),(0.099,-0.073),(0.123,0),(0.099,0.073),(0.04,0.11)],segs=14) | move(3.376,0,0) | rot(0,0,254) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Orbit")

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#172749" />
+    <title>拨动星辰 · 巴别塔 VI</title>
+    <link rel="stylesheet" href="./src/game/style.css" />
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="seal" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="28" fill="#213153" stroke="#553e41" />
+          <g fill="none" stroke="#ffda92" stroke-width="1">
+            <circle cx="32" cy="32" r="25" />
+            <circle cx="32" cy="32" r="22" stroke-dasharray="1 4.76" />
+            <ellipse cx="32" cy="32" rx="27" ry="9" transform="rotate(-34,32,32)" />
+            <ellipse cx="32" cy="32" rx="17" ry="9" transform="rotate(55,32,32)" />
+          </g>
+          <path
+            d="M32 0 35 26 46 18 38 29 61 32 38 35 46 46 35 38 32 64 29 38 18 46 26 35 3 32 26 29 18 18 29 26Z"
+            fill="#ffdc91"
+            stroke="#674036"
+            stroke-width=".8"
+          />
+          <circle cx="32" cy="32" r="4" fill="#fff2c1" stroke="#553b31" />
+        </symbol>
+        <symbol id="guide-icon" viewBox="0 0 24 24">
+          <path
+            d="M12 6Q7 3 2 5V19 Q7 17 12 20 Q17 17 22 19 V5 Q17 3 12 6V20 M5 9l4 1 M5 13l4 1 M15 10l4-1 M15 14l4-1"
+          />
+        </symbol>
+        <symbol id="sound-icon" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3z M16 9q3 3 0 6 M19 6q6 6 0 12" />
+        </symbol>
+        <symbol id="mute-icon" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3z M16 9l6 6m-6 0 6-6" />
+        </symbol>
+        <symbol id="fullscreen-icon" viewBox="0 0 24 24">
+          <path d="M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5" />
+        </symbol>
+        <symbol id="gate-icon" viewBox="0 0 24 24">
+          <path
+            d="M4 21V10a8 8 0 1 1 16 0v11M8 21V10a4 4 0 1 1 8 0v11M2 21h20M3 11h5m8 0h5M12 2v4M5 6l3 2m11-2-3 2"
+          />
+        </symbol>
+        <symbol id="home-icon" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 1v5m0 12v5M1 12h5m12 0h5M8 16l2-6 6-2-2 6z" />
+        </symbol>
+        <symbol id="back-icon" viewBox="0 0 24 24"><path d="M4 4v6h6 M4 10a8 8 0 1 1 1 7" /></symbol>
+      </defs>
+    </svg>
+    <canvas id="stage" tabindex="-1" aria-label="观星台，可拖动的天球仪"></canvas>
+    <div id="loading">
+      <svg><use href="#seal" /></svg><span>正在展开星图</span>
+    </div>
+    <main id="interface" hidden>
+      <header>
+        <div id="brand">
+          <svg><use href="#seal" /></svg>
+          <div>
+            <span>巴别塔　·　第六层</span>
+            <h1>拨动星辰</h1>
+          </div>
+        </div>
+        <nav>
+          <button id="vr" hidden>进入 VR</button>
+          <button id="sound" title="声音" aria-label="关闭声音">
+            <svg><use href="#sound-icon" /></svg>
+          </button>
+          <button id="full" title="全屏" aria-label="全屏">
+            <svg><use href="#fullscreen-icon" /></svg>
+          </button>
+          <button id="guide" title="观星手册" aria-label="观星手册">
+            <svg><use href="#guide-icon" /></svg>
+          </button>
+        </nav>
+      </header>
+      <section id="console">
+        <div id="dials" role="group" aria-label="天球仪三环"></div>
+        <button id="action" hidden></button>
+        <p id="hint" role="status"></p>
+      </section>
+      <footer>
+        <button id="gate">
+          <svg><use href="#gate-icon" /></svg><span id="gate-label">塔外长阶</span>
+        </button>
+        <button id="home">
+          <svg><use href="#home-icon" /></svg><span>视角复位</span>
+        </button>
+      </footer>
+      <div id="toast" role="status" hidden></div>
+    </main>
+    <dialog id="manual">
+      <svg class="emblem"><use href="#seal" /></svg>
+      <small>VI　✧　THE OBSERVATORY</small>
+      <h2>观星手册</h2>
+      <p>沿着圆环拖动，或左右滑动底部的三枚星盘。让光点停在顶端的菱形里，松手听到钟声，圆环就会归位。</p>
+      <div class="roles"><span>日环 · 昼暮</span><span>月环 · 月升</span><span>星环 · 斗转</span></div>
+      <p>
+        <b>电脑</b>　拖动空白处环视，滚轮缩放，WASD 行走，双击地面移动。用 1、2、3 选环，按 ← → 微调。H
+        隐藏界面。
+      </p>
+      <p><b>触屏</b>　滑动星盘，或轻点逐格调整。拖动画面环视，双点地面移动，点左下角的拱门往返。</p>
+      <p>
+        <b>VR</b
+        >　按住扳机，沿远处的圆环拨动，或伸手左右滑动身前的星盘。握把选地，松开传送。摇杆左右转身，前后切换站位。
+      </p>
+      <div class="choices">
+        <button id="restart">
+          <svg><use href="#back-icon" /></svg>重新开始</button
+        ><button id="resume">继续观星</button>
+      </div>
+    </dialog>
+    <script type="module" src="./src/game/main.js"></script>
+  </body>
+</html>

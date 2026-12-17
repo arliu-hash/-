@@ -1,0 +1,442 @@
+{
+  "A01": {
+    "title": "日轮门",
+    "file": "src/models/A01.glb",
+    "source": "models/A01.forma",
+    "parts": 155,
+    "triangles": 5748,
+    "runtimeTriangles": 5748,
+    "bytes": 112876,
+    "sha256": "607f04eb38aac37c3fb468692715eb52bc53258c7ce301965c84bb7359fe48ab"
+  },
+  "A02": {
+    "title": "单跨拱廊",
+    "file": "src/models/A02.glb",
+    "source": "models/A02.forma",
+    "parts": 82,
+    "triangles": 1512,
+    "runtimeTriangles": 1512,
+    "bytes": 23792,
+    "sha256": "a4a306a5d3bb7ac4fc90469ce06702b7adeeddb7ca0a7727ef1c497d55c5cc92"
+  },
+  "A03": {
+    "title": "回廊方柱",
+    "file": "src/models/A03.glb",
+    "source": "models/A03.forma",
+    "parts": 16,
+    "triangles": 288,
+    "runtimeTriangles": 288,
+    "bytes": 11524,
+    "sha256": "4ec7190dd60a9efd159ac312049d8344ac89fcd730cbf10281462a18b40789a2"
+  },
+  "A04": {
+    "title": "筒形拱顶",
+    "file": "src/models/A04.glb",
+    "source": "models/A04.forma",
+    "parts": 18,
+    "triangles": 360,
+    "runtimeTriangles": 360,
+    "bytes": 7384,
+    "sha256": "6b3a9ad68b4f9c8c27ef7eb6290ca394cb2e32d9fd59f5744d2cc57b417c77ba"
+  },
+  "A05": {
+    "title": "外廊石阶",
+    "file": "src/models/A05.glb",
+    "source": "models/A05.forma",
+    "parts": 21,
+    "triangles": 252,
+    "runtimeTriangles": 252,
+    "bytes": 6436,
+    "sha256": "7967f53d863a9cb66f82fa11b09c5e078e2008e6e76235670dcefec3021c1373"
+  },
+  "A06": {
+    "title": "内层梯田",
+    "file": "src/models/A06.glb",
+    "source": "models/A06.forma",
+    "parts": 6,
+    "triangles": 456,
+    "runtimeTriangles": 456,
+    "bytes": 20484,
+    "sha256": "9cb93bfc9f2f12b2bf87bfe403303117f9ac84b81be264766ecc93574c711fa6"
+  },
+  "A07": {
+    "title": "中层梯田",
+    "file": "src/models/A07.glb",
+    "source": "models/A07.forma",
+    "parts": 11,
+    "triangles": 516,
+    "runtimeTriangles": 516,
+    "bytes": 22136,
+    "sha256": "c6712ce173c47de17b8e4793d4c3f04332483017643ce34bc0e3743c9f9b1d6e"
+  },
+  "A08": {
+    "title": "外层梯田",
+    "file": "src/models/A08.glb",
+    "source": "models/A08.forma",
+    "parts": 11,
+    "triangles": 516,
+    "runtimeTriangles": 516,
+    "bytes": 22140,
+    "sha256": "7e9ba81fae8507f514f89aed739d6d943b4c5d3253bd7716ca968f001ed74b38"
+  },
+  "A09": {
+    "title": "输水高架单跨",
+    "file": "src/models/A09.glb",
+    "source": "models/A09.forma",
+    "parts": 9,
+    "triangles": 328,
+    "runtimeTriangles": 328,
+    "bytes": 14416,
+    "sha256": "8011cdc5c31661b0d8a0138bcf1da1799a7a1e42bbb9c07f3ff3f1894401c92a"
+  },
+  "A10": {
+    "title": "远景浮岛",
+    "file": "src/models/A10.glb",
+    "source": "models/A10.forma",
+    "parts": 9,
+    "triangles": 534,
+    "runtimeTriangles": 534,
+    "bytes": 14728,
+    "sha256": "6e807199c253df990101713898eac80f8dd7c976cca620f42fb107ea26b91e9f"
+  },
+  "B01": {
+    "title": "倒悬母花冠",
+    "file": "src/models/B01.glb",
+    "source": "models/B01.forma",
+    "parts": 145,
+    "triangles": 20256,
+    "runtimeTriangles": 9744,
+    "bytes": 576472,
+    "sha256": "ced0e46fd54c3871e704f182e2167ed68c16cd5a5f51a439e42a7541a7fb61d7"
+  },
+  "B02": {
+    "title": "倒生根冠",
+    "file": "src/models/B02.glb",
+    "source": "models/B02.forma",
+    "parts": 91,
+    "triangles": 5424,
+    "runtimeTriangles": 4304,
+    "bytes": 88624,
+    "sha256": "d954a88269a5edb013bbc97e7ba1c69f6c50116665ee7f6d5095eb8fd38af34b"
+  },
+  "B03": {
+    "title": "母花黄铜星环",
+    "file": "src/models/B03.glb",
+    "source": "models/B03.forma",
+    "parts": 4,
+    "triangles": 1188,
+    "runtimeTriangles": 1188,
+    "bytes": 28808,
+    "sha256": "a87bfeeb63003fc7c2044980292b96f16b6bad68ce144b1213e1ae4bf74f6ffe"
+  },
+  "B04": {
+    "title": "折脊长叶",
+    "file": "src/models/B04.glb",
+    "source": "models/B04.forma",
+    "parts": 2,
+    "triangles": 144,
+    "runtimeTriangles": 80,
+    "bytes": 6896,
+    "sha256": "173004c3b477b4a0a41572f14a3a0c6d7d4578a4834f6c42c2b8f4cf056f0502"
+  },
+  "B05": {
+    "title": "日轮花头",
+    "file": "src/models/B05.glb",
+    "source": "models/B05.forma",
+    "parts": 51,
+    "triangles": 4972,
+    "runtimeTriangles": 2572,
+    "bytes": 165552,
+    "sha256": "59f5e09066bf626ca04ff165d111a9318ace521b1ee114d66fb3e1dd8598455c"
+  },
+  "B06": {
+    "title": "兰花花头",
+    "file": "src/models/B06.glb",
+    "source": "models/B06.forma",
+    "parts": 44,
+    "triangles": 3880,
+    "runtimeTriangles": 2180,
+    "bytes": 122316,
+    "sha256": "baa47eee08174ed8135acce0e68e0068eaf6f972f7765c7b5fc5c26cdf721a6b"
+  },
+  "B07": {
+    "title": "藤上垂铃",
+    "file": "src/models/B07.glb",
+    "source": "models/B07.forma",
+    "parts": 9,
+    "triangles": 358,
+    "runtimeTriangles": 158,
+    "bytes": 11704,
+    "sha256": "0256f2788dfabd4273017185d2b208f33574498189138aeb0457b43732685460"
+  },
+  "B08": {
+    "title": "五瓣星花",
+    "file": "src/models/B08.glb",
+    "source": "models/B08.forma",
+    "parts": 6,
+    "triangles": 322,
+    "runtimeTriangles": 122,
+    "bytes": 6508,
+    "sha256": "205c5f01e47b171d5693fc69db6b73b58c63b9091217badfde2b4c103b16ce33"
+  },
+  "B09": {
+    "title": "细叶枝梢",
+    "file": "src/models/B09.glb",
+    "source": "models/B09.forma",
+    "parts": 13,
+    "triangles": 554,
+    "runtimeTriangles": 170,
+    "bytes": 9152,
+    "sha256": "daa6c960aafa98fb5aa9d0ff4b40fa0deb9a1d8ec29822dc6b738b9c143fb67e"
+  },
+  "B10": {
+    "title": "巨花单瓣",
+    "file": "src/models/B10.glb",
+    "source": "models/B10.forma",
+    "parts": 1,
+    "triangles": 332,
+    "runtimeTriangles": 132,
+    "bytes": 8868,
+    "sha256": "36dcdbdd905dbc67311ad67246f7f3e188936636ab888d14e00094258ea41885"
+  },
+  "Bridge": {
+    "title": "外梯平台",
+    "file": "src/models/Bridge.glb",
+    "source": "models/Bridge.forma",
+    "parts": 3,
+    "triangles": 36,
+    "runtimeTriangles": 36,
+    "bytes": 3236,
+    "sha256": "6ed397999cd1e8c04467d6a42283ac1361896b797a0e3cd63b39e44bc50b18d5"
+  },
+  "Bud": {
+    "title": "远景花冠",
+    "file": "src/models/Bud.glb",
+    "source": "models/Bud.forma",
+    "parts": 15,
+    "triangles": 838,
+    "runtimeTriangles": 278,
+    "bytes": 12768,
+    "sha256": "85a954a58cbed4bb69bd0b6f97ccfb7f95a9c5097b6a0a6cf8913d975af7c738"
+  },
+  "Bush": {
+    "title": "梯田叶丛",
+    "file": "src/models/Bush.glb",
+    "source": "models/Bush.forma",
+    "parts": 8,
+    "triangles": 360,
+    "runtimeTriangles": 168,
+    "bytes": 21224,
+    "sha256": "bbd722248eba54d82b9c047025ac7473b109eb03354c9f61e152184625ee4377"
+  },
+  "Cascade": {
+    "title": "浮岛飞瀑",
+    "file": "src/models/Cascade.glb",
+    "source": "models/Cascade.forma",
+    "parts": 1,
+    "triangles": 76,
+    "runtimeTriangles": 76,
+    "bytes": 3588,
+    "sha256": "42ea3a1161afa382e47ac14955f777a672616c63025e3f91cdc3b6482d7307d1"
+  },
+  "Court": {
+    "title": "水庭铺装",
+    "file": "src/models/Court.glb",
+    "source": "models/Court.forma",
+    "parts": 7,
+    "triangles": 3260,
+    "runtimeTriangles": 3260,
+    "bytes": 103256,
+    "sha256": "89deb4f080560a47117794d7b21f43198ce52e492ec21a90dc4bc334ff5f7a5d"
+  },
+  "Fan": {
+    "title": "巨型折扇叶",
+    "file": "src/models/Fan.glb",
+    "source": "models/Fan.forma",
+    "parts": 9,
+    "triangles": 720,
+    "runtimeTriangles": 216,
+    "bytes": 32924,
+    "sha256": "e188ad309705c57c996c25b5e7800a543b30ff3a304a3bb991e02ff082015d3d"
+  },
+  "Flora": {
+    "title": "梯田花簇",
+    "file": "src/models/Flora.glb",
+    "source": "models/Flora.forma",
+    "parts": 8,
+    "triangles": 126,
+    "runtimeTriangles": 126,
+    "bytes": 6176,
+    "sha256": "85216e11ae1cf06e2df17280b2892000097cd38b67a904118ba14a66a1c58fa3"
+  },
+  "G01": {
+    "title": "日轮直茎",
+    "file": "src/models/G01.glb",
+    "source": "models/G01.forma",
+    "parts": 64,
+    "triangles": 5868,
+    "runtimeTriangles": 3084,
+    "bytes": 188256,
+    "sha256": "880359514f51c0ee10b2a6b58d5007dec0154f5433e4a7f7973c0a961c02cb1a"
+  },
+  "G02": {
+    "title": "螺旋兰藤",
+    "file": "src/models/G02.glb",
+    "source": "models/G02.forma",
+    "parts": 71,
+    "triangles": 3832,
+    "runtimeTriangles": 2208,
+    "bytes": 55372,
+    "sha256": "384f189a81b39ba2fc4a607071edcc764291a7685ad9776d26aa73283917fb57"
+  },
+  "G03": {
+    "title": "飞羽细枝",
+    "file": "src/models/G03.glb",
+    "source": "models/G03.forma",
+    "parts": 66,
+    "triangles": 2814,
+    "runtimeTriangles": 894,
+    "bytes": 20624,
+    "sha256": "b92919f6c5b2a076ef016edf637674281ca41c3a30e8ba66841ed83013458037"
+  },
+  "G04": {
+    "title": "驻点巨花",
+    "file": "src/models/G04.glb",
+    "source": "models/G04.forma",
+    "parts": 82,
+    "triangles": 7066,
+    "runtimeTriangles": 3048,
+    "bytes": 234156,
+    "sha256": "156ea7048f60b114606ae4dfbd21d24ff168a09aaed2614eb2e304b6c05e3064"
+  },
+  "G05": {
+    "title": "闭环花藤",
+    "file": "src/models/G05.glb",
+    "source": "models/G05.forma",
+    "parts": 36,
+    "triangles": 3552,
+    "runtimeTriangles": 2464,
+    "bytes": 73452,
+    "sha256": "5f04b53a9dbe06541ade366074534b7c12a68c1325656687fee7c160f82e8847"
+  },
+  "Ivy": {
+    "title": "垂挂花藤",
+    "file": "src/models/Ivy.glb",
+    "source": "models/Ivy.forma",
+    "parts": 26,
+    "triangles": 632,
+    "runtimeTriangles": 632,
+    "bytes": 20184,
+    "sha256": "b6aec6202cb29746c5491d124309efca93ef2340c21a3ddc73ec8c9fd4a9e569"
+  },
+  "P01": {
+    "title": "金色种子",
+    "file": "src/models/P01.glb",
+    "source": "models/P01.forma",
+    "parts": 31,
+    "triangles": 3728,
+    "runtimeTriangles": 1836,
+    "bytes": 41072,
+    "sha256": "36e21f2cc424dd1cb980b509cd0a72f83f6a6ba1516e5cf8f3692aea6adee936"
+  },
+  "P02": {
+    "title": "黄铜水盘",
+    "file": "src/models/P02.glb",
+    "source": "models/P02.forma",
+    "parts": 71,
+    "triangles": 6972,
+    "runtimeTriangles": 4988,
+    "bytes": 120456,
+    "sha256": "1f29e07d889e914bc9a4b6da1f98725c7cce27575a1e765cf35a6e6b115da000"
+  },
+  "P03": {
+    "title": "蓝釉双耳罐",
+    "file": "src/models/P03.glb",
+    "source": "models/P03.forma",
+    "parts": 24,
+    "triangles": 2608,
+    "runtimeTriangles": 2608,
+    "bytes": 69724,
+    "sha256": "75db95469aa37f7e4e8843182536125c6ed65d48176db6a7940405e6d33b45bb"
+  },
+  "P04": {
+    "title": "种子刻度环",
+    "file": "src/models/P04.glb",
+    "source": "models/P04.forma",
+    "parts": 14,
+    "triangles": 912,
+    "runtimeTriangles": 912,
+    "bytes": 28728,
+    "sha256": "7cabb0446fc586ce56d2de66841ffc979f56aed3b5756ad3046a4410156352de"
+  },
+  "Ring": {
+    "title": "日轮花蕊环",
+    "file": "src/models/Ring.glb",
+    "source": "models/Ring.forma",
+    "parts": 1,
+    "triangles": 288,
+    "runtimeTriangles": 288,
+    "bytes": 9744,
+    "sha256": "bc045c31805da48729a19781048bd9f0933c96d0197f95848f5d095848d6c8db"
+  },
+  "Spire": {
+    "title": "塔柏",
+    "file": "src/models/Spire.glb",
+    "source": "models/Spire.forma",
+    "parts": 1,
+    "triangles": 70,
+    "runtimeTriangles": 70,
+    "bytes": 3588,
+    "sha256": "f53666d02f82ebd482548e2f5ff64f0f47d54f884202687f1995e5e2b22e8179"
+  },
+  "W01": {
+    "title": "中央浅水池",
+    "file": "src/models/W01.glb",
+    "source": "models/W01.forma",
+    "parts": 170,
+    "triangles": 4952,
+    "runtimeTriangles": 4952,
+    "bytes": 49064,
+    "sha256": "5b2c44b76a658d3b791cfa0806faa2fbc6a08fc68a4c58908fa187e4341dbac2"
+  },
+  "W02": {
+    "title": "明渠直段",
+    "file": "src/models/W02.glb",
+    "source": "models/W02.forma",
+    "parts": 6,
+    "triangles": 72,
+    "runtimeTriangles": 72,
+    "bytes": 6352,
+    "sha256": "ae24d4b5b1fb176a268959d7704e443eb673c4a407711d8bba02520132fb9e7a"
+  },
+  "W03": {
+    "title": "手轮水闸",
+    "file": "src/models/W03.glb",
+    "source": "models/W03.forma",
+    "parts": 31,
+    "triangles": 808,
+    "runtimeTriangles": 808,
+    "bytes": 25240,
+    "sha256": "d67f846055cb3451288b94a0d0e870ff9bd8852995ae0873f1aa53b14cb48780"
+  },
+  "W04": {
+    "title": "池沿弧石",
+    "file": "src/models/W04.glb",
+    "source": "models/W04.forma",
+    "parts": 7,
+    "triangles": 180,
+    "runtimeTriangles": 180,
+    "bytes": 10792,
+    "sha256": "a11de39bf2c40657ad51127c445bb12a03f1d8ddb977f5e9655c404f265f8dc2"
+  },
+  "Ziggurat": {
+    "title": "云后神庙",
+    "file": "src/models/Ziggurat.glb",
+    "source": "models/Ziggurat.forma",
+    "parts": 51,
+    "triangles": 612,
+    "runtimeTriangles": 612,
+    "bytes": 14948,
+    "sha256": "0fdb704a418dfb65326fa26012684c64bc74e906cae1af936127a51840669e37"
+  }
+}

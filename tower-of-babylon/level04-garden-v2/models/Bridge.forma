@@ -1,0 +1,5 @@
+# Babylon IV / Bridge / Z-up metres / generated for Forma-Pipe
+units("m")
+Deck_1 = box(5.9,5,0.274) | move(0,0,-0.137) | mat("cream",color=(1,0.929412,0.807843),roughness=0.64) | group("Bridge")
+Curb_2 = box(5.9,0.084,0.035) | move(0,2.4,0) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Bridge")
+Curb_3 = box(5.9,0.084,0.035) | move(0,-2.4,0) | mat("gold",color=(0.866667,0.584314,0.215686),roughness=0.64) | group("Bridge")

@@ -1,0 +1,12 @@
+# VI - B15 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Moon_1 = sphere(0.09,segs=18) | mat("moon",color=(1,0.945098,0.807843),metallic=0,roughness=0.77) | group("Body")
+Crater_2 = cyl(0.009,0.006,segs=8) | move(0,0,0.089) | rot(50,0,0) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_3 = cyl(0.013,0.006,segs=8) | move(0,0,0.089) | rot(61,0,121) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_4 = cyl(0.017,0.006,segs=8) | move(0,0,0.089) | rot(72,0,242) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_5 = cyl(0.009,0.006,segs=8) | move(0,0,0.089) | rot(83,0,363) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_6 = cyl(0.013,0.006,segs=8) | move(0,0,0.089) | rot(94,0,484) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_7 = cyl(0.017,0.006,segs=8) | move(0,0,0.089) | rot(105,0,605) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_8 = cyl(0.009,0.006,segs=8) | move(0,0,0.089) | rot(116,0,726) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_9 = cyl(0.013,0.006,segs=8) | move(0,0,0.089) | rot(127,0,847) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")
+Crater_10 = cyl(0.017,0.006,segs=8) | move(0,0,0.089) | rot(138,0,968) | mat("mist",color=(0.65098,0.6,0.733333),metallic=0,roughness=0.77) | group("Body")

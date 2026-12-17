@@ -1,0 +1,5 @@
+# VI - B12 / Forma 0.4.6 / +Z up / origin in metres
+units("m")
+Alidade_1 = extrude2d([(-0.11,0),(-0.06,-0.037),(0.41,0),(-0.06,0.037)],-0.0105,0.0105) | mat("gold",color=(0.964706,0.72549,0.262745),metallic=0.47,roughness=0.34) | group("Body")
+Gem_2 = cyl(0.04,0.028,segs=8) | move(-0.068,0,0) | mat("lapis",color=(0.192157,0.32549,0.564706),metallic=0,roughness=0.77) | group("Body")
+Tip_3 = cyl(0.025,0.033,segs=10) | mat("light",color=(1,0.886275,0.576471),metallic=0.47,roughness=0.34) | group("Body")

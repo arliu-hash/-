@@ -1,0 +1,90 @@
+{
+  "Rig_Cultivator": {
+    "bones": 18,
+    "groups": 18,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_AnimalKeeper": {
+    "bones": 21,
+    "groups": 21,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_WaterTender": {
+    "bones": 18,
+    "groups": 18,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_WaderKeeper": {
+    "bones": 19,
+    "groups": 19,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Walker": {
+    "bones": 4,
+    "groups": 4,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Kid": {
+    "bones": 4,
+    "groups": 4,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Wader": {
+    "bones": 4,
+    "groups": 4,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Grazing": {
+    "bones": 4,
+    "groups": 4,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Surveyor": {
+    "bones": 18,
+    "groups": 18,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Artisan": {
+    "bones": 19,
+    "groups": 19,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  },
+  "Rig_Mason": {
+    "bones": 19,
+    "groups": 19,
+    "tracks": [
+      "Respond",
+      "Work"
+    ]
+  }
+}
