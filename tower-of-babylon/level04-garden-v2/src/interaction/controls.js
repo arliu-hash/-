@@ -1,3 +1,4 @@
+import { contactPicker } from './surfaces.js'
 import { rosette } from './rosette.js'
 import { occupied } from '../life/sites.js'
 import * as T from 'three'
@@ -12,9 +13,10 @@ function pulse(c, strength = 0.28) {
   } catch {}
 }
 // 用规则梯田的解析表面取代每帧对整个场景的网格求交。
-export function plantingPoint(ray, seed) {
+export function plantingPoint(ray, seed, mode = 'surface') {
   const target = V()
   if (ray.distanceToPoint(seed) < 0.34 && ray.origin.distanceTo(seed) < 8) return seed.clone()
+  if (mode === 'seed') return
   for (let i = 2; i >= -1; i--) {
     const h = i < 0 ? 0 : 0.48 + 1.32 * i
     if (!ray.intersectPlane(new T.Plane(up, -h), target)) continue
@@ -30,10 +32,21 @@ export function plantingPoint(ray, seed) {
     if (i >= 0) {
       if (i < height && inBed && r >= 6.6 + 2.35 * i && r <= 8.92 + 2.35 * i) return target
     } else if (r < limits.radius && !(r > 6.6 && inBed)) {
-      if (Math.hypot(target.x, target.z - pond.z) < pond.r + 0.25) target.y = 0.196
+      if (Math.hypot(target.x, target.z - pond.z) < pond.r + 0.25) {
+        ray.intersectPlane(new T.Plane(up, -0.196), target)
+        target.y = 0.196
+      }
       if (!occupied(target.x, target.z, 0.08)) return target
     }
   }
+}
+// Only the free version can start on empty sky. Snapshot a 3D point on
+// pointer-down so a later change of view cannot carry the flower along.
+export function startPoint(ray, seed, mode) {
+  const hit = plantingPoint(ray, seed, mode)
+  if (hit && (mode !== 'free' || hit.equals(seed) || ray.origin.distanceTo(hit) < 6))
+    return { point: hit, air: false }
+  if (mode === 'free') return { point: ray.at(2.45, V()), air: true }
 }
 export function inputs({
   renderer,
@@ -45,10 +58,12 @@ export function inputs({
   sound,
   portal,
   exterior,
+  mode = () => 'free',
   time,
   active,
   u,
 }) {
+  const contactAt = contactPicker(scene)
   const el = renderer.domElement,
     keys = new Set(),
     abort = new AbortController(),
@@ -62,17 +77,35 @@ export function inputs({
     hands = []
   function cancel(c, invalid = false) {
     if (!c.p) return
-    if (plants.finish(c.p, time(), invalid)) pulse(c, 0.72)
+    c.voice?.stop()
+    c.voice = null
+    if (plants.finish(c.p, time(), invalid)) {
+      pulse(c, 0.72)
+      // Keep the next hover icon off the flower until the hand aims elsewhere.
+      if (c.controller && mode() === 'free') c.releasedRay = c.ray.clone()
+    }
     c.p = null
     c.compass.hide()
   }
-  function pick(c) {
+  function pick(c, pressing = false) {
     if (exterior()) return
+    c.air = false
+    c.contact = undefined
     if (c.grip?.visible) {
       const p = c.grip.getWorldPosition(V())
-      if (p.distanceTo(seed.position) < 0.38) return seed.position.clone()
+      if (p.distanceTo(seed.position) < 0.38) {
+        if (pressing) c.contact = { kind: 'seed' }
+        return seed.position.clone()
+      }
     }
-    return plantingPoint(c.ray, seed.position)
+    const exact = pressing && mode() === 'free' && contactAt(c.ray, seed.position)
+    const hit = exact || startPoint(c.ray, seed.position, mode())
+    if (pressing && hit)
+      c.contact = exact || {
+        kind: hit.point.equals(seed.position) ? 'seed' : hit.air ? 'air' : 'ground',
+      }
+    c.air = !!hit?.air
+    return hit?.point
   }
   function start(c) {
     sound.unlock()
@@ -80,12 +113,12 @@ export function inputs({
       portal('garden')
       return true
     }
-    const p = pick(c)
+    const p = pick(c, true)
     if (!p || c.p) return false
     if (p.distanceTo(seed.position) < 0.01 && plants.list.some((q) => q.phase === 'pull' && q.fromSeed))
       return false
     const normal = c.ray.origin.clone().sub(p)
-    normal.y = 0
+    if (!c.air && Math.abs(c.ray.direction.y) < 0.93) normal.y = 0
     if (normal.length() < 0.06) normal.set(0, 0, 1)
     normal.normalize()
     c.plane = new T.Plane().setFromNormalAndCoplanarPoint(normal, p)
@@ -94,8 +127,11 @@ export function inputs({
     c.catchUp = 0
     c.near = c.grip?.visible && c.grip.getWorldPosition(V()).distanceTo(p) < 0.4
     c.origin = c.near ? c.grip.getWorldPosition(V()) : null
-    c.p = plants.begin(p, time(), normal)
+    c.p = plants.begin(p, time(), normal, c.contact)
     if (!c.p) return false
+    c.p.stroke.air = c.air
+    if (!c.near) c.p.rayDepth = normal
+    c.voice = sound.growth?.()
     c.note = 0
     sound.note(293)
     pulse(c)
@@ -114,15 +150,24 @@ export function inputs({
       c.catchUp = Math.max(c.catchUp, T.MathUtils.smoothstep(q.length(), 0.014, 0.23))
       q.addScaledVector(c.offset, c.catchUp)
     }
-    q.clampLength(0, 3.25).add(c.p.stroke.points[0])
+    q.clampLength(0, 3.25)
+    // Bring the bloom out of the costume along the view ray. Its screen
+    // projection stays under the pen. Near-hand strokes already have depth.
+    if (!c.near && c.p.contact?.kind === 'person') {
+      const lift = 0.315 * T.MathUtils.smoothstep(q.length(), 0, 0.46)
+      q.add(c.p.stroke.points[0]).lerp(
+        c.ray.origin,
+        Math.min(0.26, lift / Math.max(0.01, q.distanceTo(c.ray.origin))),
+      )
+    } else q.add(c.p.stroke.points[0])
     if (plants.pull(c.p, q, time())) {
       sound.note(988)
       pulse(c)
     }
-    const n = Math.floor(c.p.stroke.length / 0.3)
+    const n = Math.floor(c.p.stroke.length / 0.48)
     if (n > c.note) {
       c.note = n
-      sound.note([330, 392, 440, 494, 587, 659, 784][n % 7], 0, 0.55, 0.095)
+      sound.note([330, 392, 440, 494, 587, 659, 784][n % 7], 0, 0.7, 0.06)
     }
   }
   function rayFromMouse(e) {
@@ -177,7 +222,7 @@ export function inputs({
     cancel(mouse, e.type !== 'pointerup')
     mouseId = null
     looking = null
-    if (e.pointerType === 'touch' || e.type !== 'pointerup') clearHover()
+    if (mode() === 'free' || e.pointerType === 'touch' || e.type !== 'pointerup') clearHover()
   }
   for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) listen(el, event, upMouse)
   function clearHover() {
@@ -192,7 +237,7 @@ export function inputs({
     if (
       !active() ||
       document.querySelector('dialog[open]') ||
-      e.target.closest?.('input,textarea,button,[contenteditable=true]')
+      e.target.closest?.('input,textarea,button,#print-dock,[contenteditable=true]')
     )
       return
     keys.add(e.code)
@@ -207,9 +252,10 @@ export function inputs({
       cancel(c, true)
       c.compass.hide()
       c.warm = false
+      c.releasedRay = null
     }
     clearHover()
-    u.attention.value = 0
+    u.attention.value = u.drawing.value = 0
     keys.clear()
     mouseId = looking = null
   }
@@ -222,14 +268,7 @@ export function inputs({
   for (let i = 0; i < 2; i++) {
     const controller = renderer.xr.getController(i),
       grip = renderer.xr.getControllerGrip(i)
-    const dot = new T.Mesh(
-      new T.SphereGeometry(0.018, 8, 6),
-      new T.MeshBasicMaterial({ color: 0xffc948, depthTest: false }),
-    )
-    dot.renderOrder = 20
-    dot.visible = false
-    scene.add(dot)
-    const c = { ray: new T.Ray(), grip, controller, dot, compass: rosette(scene) }
+    const c = { ray: new T.Ray(), grip, controller, compass: rosette(scene) }
     c.aim = () => {
       controller.updateWorldMatrix(true, false)
       c.ray.origin.setFromMatrixPosition(controller.matrixWorld)
@@ -243,7 +282,6 @@ export function inputs({
       c.compass.hide()
       c.warm = false
       c.source = null
-      c.dot.visible = false
     })
     on(controller, 'selectstart', () => {
       if (active() && controller.visible) {
@@ -270,7 +308,6 @@ export function inputs({
   function detach() {
     reset()
     for (const c of hands) {
-      c.dot.visible = false
       if (!c.previous) continue
       rig.remove(c.controller, c.grip)
       c.previous[0]?.add(c.controller)
@@ -280,7 +317,6 @@ export function inputs({
   }
   on(renderer.xr, 'sessionend', () => {
     reset()
-    hands.forEach((c) => (c.dot.visible = false))
   })
   on(renderer.xr, 'sessionstart', reset)
   function move(x, z, dt) {
@@ -338,7 +374,6 @@ export function inputs({
       home = false
     if (renderer.xr.isPresenting) {
       for (const c of hands) {
-        c.dot.visible = false
         if (!c.controller.visible || !c.source) {
           c.compass.hide()
           c.warm = false
@@ -346,15 +381,16 @@ export function inputs({
           continue
         }
         c.aim()
-        const p = pick(c)
+        if (
+          c.releasedRay &&
+          (c.p ||
+            c.ray.direction.dot(c.releasedRay.direction) < 0.998 ||
+            c.ray.origin.distanceToSquared(c.releasedRay.origin) > 0.0064)
+        )
+          c.releasedRay = null
+        const p = c.p || c.releasedRay ? null : pick(c)
         if (c.p) drag(c)
-        else if (p) {
-          c.dot.visible = true
-          c.dot.position.copy(p)
-          if (p.distanceTo(seed.position) < 0.05) c.dot.position.lerp(c.ray.origin, 0.065)
-        }
         const warm = !c.p && p?.distanceTo(seed.position) < 0.05
-        if (c.p || warm) c.dot.visible = false
         c.compass.show(c.p?.stroke.last || p, warm, c.p?.stroke, time())
         if (warm && !c.warm) pulse(c, 0.14)
         c.warm = warm
@@ -385,7 +421,14 @@ export function inputs({
         el.style.cursor = mouseId !== null ? 'grabbing' : hover ? 'pointer' : p ? 'crosshair' : ''
     }
     u.attention.value += ((hover ? 1 : 0) - u.attention.value) * (1 - Math.exp(-dt * 12))
-    if (!mouse.p && !hands.some((h) => h.p)) move(x, z, dt)
+    let drawing = false
+    for (const c of [mouse, ...hands]) {
+      if (!c.p) continue
+      drawing = true
+      c.voice?.drive(c.p.flow.rate, c.p.stroke.length)
+    }
+    u.drawing.value += (Number(drawing) - u.drawing.value) * (1 - Math.exp(-dt * (drawing ? 6 : 1.55)))
+    if (!drawing) move(x, z, dt)
   }
   return {
     attach,

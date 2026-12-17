@@ -1,0 +1,194 @@
+:root {
+  --press-w: 0px;
+  --press-h: 0px;
+}
+body.ink-open {
+  --press-w: clamp(314px, 26vw, 374px);
+}
+body.ink-open #interface,
+body.ink-open #stage {
+  width: calc(100% - var(--press-w));
+  height: calc(100% - var(--press-h));
+}
+body.ink-open > header,
+body.ink-open > footer {
+  right: var(--press-w);
+}
+body.ink-open > footer {
+  bottom: var(--press-h);
+}
+#print-dock[hidden] {
+  display: none !important;
+}
+#print-dock {
+  position: fixed;
+  z-index: 45;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--press-w);
+  border-left: 1px solid #714d47;
+  box-shadow: -4px 0 22px #39212f15;
+  touch-action: pan-y;
+}
+#interface:not(.night) #brand {
+  text-shadow:
+    0 0 2px #ffefd6,
+    0 1px 6px #fff1c9;
+}
+nav #print-toggle {
+  padding: 0 15px;
+  gap: 8px;
+  letter-spacing: 0.04em;
+  font: 500 14px system-ui;
+}
+nav #print-toggle svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+}
+nav #print-toggle[aria-expanded='true'] {
+  background: #352438;
+  color: #fff3d9;
+}
+@media (max-width: 1120px) {
+  .ink-open nav #print-toggle span {
+    display: none;
+  }
+  .ink-open nav #print-toggle {
+    width: 42px;
+    padding: 0;
+  }
+}
+@media (max-width: 1010px) {
+  .ink-open header #title small,
+  .ink-open #brand span {
+    display: none;
+  }
+  .ink-open header h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+}
+@media (max-width: 840px), (max-height: 520px) {
+  nav #print-toggle span {
+    display: none;
+  }
+  nav #print-toggle {
+    width: 36px;
+    padding: 0;
+  }
+  .ink-open nav #print-toggle {
+    width: 36px;
+  }
+  #title svg,
+  #title small {
+    display: none;
+  }
+  .ink-open #title h1,
+  .ink-open #brand h1 {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+  .ink-open #brand svg {
+    width: 31px;
+    height: 31px;
+  }
+  .ink-open header nav {
+    gap: 4px;
+  }
+  .ink-open header nav button,
+  .ink-open header nav #vr {
+    height: 34px;
+    min-width: 34px;
+    gap: 4px;
+  }
+  .ink-open #interface footer {
+    bottom: 8px;
+  }
+  .ink-open #console {
+    bottom: 8px;
+    gap: 6px;
+  }
+  .ink-open #console .wheel {
+    width: 48px;
+  }
+  .ink-open #dials {
+    gap: 9px;
+  }
+  .ink-open footer #hint {
+    max-width: calc(100% - 80px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 840px) and (orientation: portrait) {
+  body.ink-open {
+    --press-w: 0px;
+    --press-h: min(49dvh, 470px);
+  }
+  #print-dock {
+    width: 100%;
+    height: var(--press-h);
+    border-left: 0;
+    border-top: 1px solid #714d47;
+    top: auto;
+  }
+}
+@media (max-width: 840px) and (orientation: landscape) {
+  body.ink-open {
+    --press-w: min(46vw, 310px);
+  }
+  .ink-open #title,
+  .ink-open #brand {
+    display: none;
+  }
+  .ink-open header {
+    justify-content: flex-end;
+    padding: 0;
+    top: 8px;
+  }
+  .ink-open > header {
+    padding-right: 10px;
+  }
+}
+@media (max-width: 460px) {
+  #title h1 {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+  #brand svg {
+    display: none;
+  }
+  #interface nav #vr {
+    min-width: auto;
+    padding: 0 6px;
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+  header nav button#vr svg {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  header nav {
+    gap: 3px;
+  }
+  #brand span {
+    display: none;
+  }
+  header nav #door,
+  header nav #vr {
+    font-size: 11px;
+    padding: 0 5px;
+  }
+  header nav #sound,
+  header nav #print-toggle {
+    width: 31px;
+  }
+  #interface header {
+    left: 6px;
+    right: 6px;
+  }
+}

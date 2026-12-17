@@ -23,7 +23,19 @@ export function pathFor(p) {
         .addScaledVector(raw[i + 1], 0.22)
     }
   }
-  if (p.shape.loop !== null && p.phase === 'bloom') nodes.at(-1).copy(nodes[p.shape.loop])
+  // 为二维射线补一条缓慢的纵深曲线。近抓保留控制器的原始三维轨迹。
+  // 只弯中段，不给笔尖加偏移，也不将弯曲后的点送回手势识别。
+  if (p.rayDepth) {
+    for (let i = 1; i < nodes.length - 1; i++) {
+      const d = i * st.step
+      const window = T.MathUtils.smoothstep(d, 0, 0.32) * T.MathUtils.smoothstep(st.length - d, 0, 0.44)
+      nodes[i].addScaledVector(
+        p.rayDepth,
+        window *
+          (0.102 * Math.sin(d * 4.35 + p.phaseOffset) + (p.contact?.kind === 'person' ? 0.12 : 0)),
+      )
+    }
+  }
   if (p.fromSeed) nodes.unshift(V(0, 0.467 - origin.y, 0))
   let curve = new T.CatmullRomCurve3(nodes, false, 'centripetal')
   curve.arcLengthDivisions = Math.max(24, 4 * nodes.length)
@@ -68,14 +80,17 @@ export function stemBuffer() {
 export function followTip(p, dt) {
   const tip = p.path.points.at(-1)
   p.follow ||= tip.clone()
-  const k = 1 - Math.exp(-17 * dt)
+  const k = 1 - Math.exp(-12.5 * dt)
   p.follow.lerp(tip, k)
-  const delta = p.follow.clone().sub(tip).clampLength(0, 0.058)
+  const delta = p.follow.clone().sub(tip).clampLength(0, 0.116)
   p.follow.copy(tip).add(delta)
-  const span = Math.min(0.31, p.path.length)
+  // Keep sideways drag, reject most axial compression so fast lifts never kink.
+  const tan = tip.clone().sub(p.path.points.at(-2)).normalize()
+  delta.addScaledVector(tan, -0.86 * tan.dot(delta))
+  const span = Math.min(0.44, p.path.length)
   for (let i = 1; i < p.path.steps; i++) {
     const d = p.path.length * (1 - i / p.path.steps)
-    if (d < span) p.path.points[i].addScaledVector(delta, 0.85 * Math.sin((Math.PI * d) / span) ** 2)
+    if (d < span) p.path.points[i].addScaledVector(delta, Math.sin((Math.PI * d) / span) ** 2)
   }
 }
 export function bend(p) {
@@ -102,7 +117,13 @@ export function bend(p) {
     axis.applyQuaternion(q).normalize()
     side.crossVectors(tangent, axis)
     prior.copy(tangent)
-    const radius = 0.012 + 0.013 * (1 - d / path.length) + 0.002 * Math.sin(d * 11)
+    // 空中没有土壤遮挡根部。把最初几圈截面收成金色尖芽。
+    const width = 0.012 + 0.013 * (1 - d / path.length) + 0.002 * Math.sin(d * 11)
+    const radius = p.stroke.air
+      ? width *
+        T.MathUtils.smoothstep(d, 0, 0.041) *
+        (1 + 0.42 * Math.exp(-((d - 0.044) ** 2) / 0.00055))
+      : width
     for (let j = 0; j < n; j++) {
       const u = (j * Math.PI * 2) / n + d * 1.9
       v.copy(point)
@@ -112,7 +133,8 @@ export function bend(p) {
       a.position.setXYZ(k, ...v)
       a.rest.setXYZ(k, ...v)
       const light = 0.5 + 0.5 * Math.sin(u + 0.81)
-      a.pigment.setXYZ(k, 0.16 + 0.24 * light, 0.36 + 0.21 * light, 0.24 + 0.14 * light)
+      if (p.stroke.air && d < 0.07) a.pigment.setXYZ(k, 1, 0.58 + 0.28 * light, 0.18)
+      else a.pigment.setXYZ(k, 0.16 + 0.24 * light, 0.36 + 0.21 * light, 0.24 + 0.14 * light)
       a.detail.setXYZ(k, 6, j / n, d)
     }
   }

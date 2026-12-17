@@ -172,7 +172,7 @@ test('北侧云海开口不会在空中生成种植面', () => {
   assert.equal(plantingPoint(ray(-5, -8), seed), undefined)
   assert(Math.abs(plantingPoint(ray(5, 8), seed).y - 1.8) < 1e-6)
 })
-test('实物 GLB、15 次种植、延时开花、12 秒后回收', async () => {
+test('实物 GLB、15 次间隔种植、每株独立回收', async () => {
   const { readKit } = await import('../studio/read.mjs')
   const kit = await readKit(true, false)
   const scene = new T.Scene(),
@@ -195,8 +195,9 @@ test('实物 GLB、15 次种植、延时开花、12 秒后回收', async () => {
     assert(p.stem.geometry.attributes.position.array.every(Number.isFinite))
   }
   assert.equal(n, 15)
-  assert.equal(plants.list.length, 14)
+  assert.equal(plants.list.length, 1)
   plants.update(100)
+  assert.equal(plants.list.length, 0)
   plants.dispose()
   assert.equal(scene.children.length, 0)
 })

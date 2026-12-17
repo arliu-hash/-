@@ -1,3 +1,4 @@
+import { contactEffects } from './effects/contact.js'
 import { residents } from './life/people.js'
 import { formaModels } from './models/forma.js'
 import { inputs } from './interaction/controls.js'
@@ -10,7 +11,14 @@ import { entry, limits } from '../config/garden.js'
 import { assemble } from './scene/garden.js'
 import { printStyle, pigment, sky, sunlight, poolProbe } from './shaders/print.js'
 
-export function createGarden({ renderer, camera, style, onPortal = () => {}, hint = () => {} }) {
+export function createGarden({
+  renderer,
+  camera,
+  style,
+  planting = 'free',
+  onPortal = () => {},
+  hint = () => {},
+}) {
   const scene = new T.Scene(),
     rig = new T.Group(),
     u = printStyle(style)
@@ -27,7 +35,7 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
     active = false,
     loaded = false,
     exterior = false
-  let crew, thread, kit, cull, probe, sun, garden, seed, gate, controls, plants, sound, pollen
+  let contacts, crew, thread, kit, cull, probe, sun, garden, seed, gate, controls, plants, sound, pollen
   let original,
     saved,
     disposed = false,
@@ -67,16 +75,17 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
       crew.dispose()
       return
     }
+    contacts = contactEffects(scene, u)
     sound = chimes()
     pollen = dust(scene)
     thread = pollenThread(scene, seed, u)
     plants = nursery(
       scene,
       u,
-      (tip, shape) => {
+      (tip, shape, contact) => {
         count++
-        crew.react(count === 3, tip)
-        u.wave.value = 0
+        crew.react(count === 3, tip, contact?.actor)
+        if (contact?.kind === 'seed') u.wave.value = 0
         pollen.burst(tip, elapsed)
         if (count === 3) showStart = elapsed
         sound.bloom(count === 3)
@@ -103,6 +112,7 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
       sound,
       portal,
       exterior: () => exterior,
+      mode: () => planting,
       time: () => elapsed,
       active: () => active,
       u,
@@ -124,6 +134,22 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
   veil.frustumCulled = false
   veil.visible = false
   scene.add(veil)
+  function explain() {
+    hint(
+      exterior
+        ? '点击或穿过石拱门，进入空中花园'
+        : planting === 'seed'
+          ? '按住金色种子向上拉，松手 2.5 秒后收回'
+          : '按住拖动拉花，也试试水面和人物的衣袖',
+    )
+  }
+  function setPlanting(mode) {
+    if (mode !== 'seed' && mode !== 'free') throw Error('Unknown planting mode')
+    planting = mode
+    controls?.reset()
+    hideAt = Infinity
+    explain()
+  }
   function portal(to = 'garden') {
     if (!active) return
     controls.reset()
@@ -143,7 +169,7 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
     }
     if (!renderer.xr.isPresenting) camera.rotation.set(exterior ? 0.035 : 0.055, 0, 0, 'YXZ')
     camera.updateWorldMatrix(true, false)
-    hint(exterior ? '点击或穿过石拱门，进入空中花园' : count ? '' : '按住金色种子向上拉，松手开花')
+    explain()
     onPortal(to)
   }
   async function enter(where = 'garden') {
@@ -179,7 +205,8 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
     plants.distanceLOD(camera.getWorldPosition(headPosition))
     cull(camera, renderer.xr.isPresenting)
     crew.update(dt, headPosition, exterior)
-    pollen.update(elapsed, s)
+    contacts.update(elapsed, plants.list)
+    pollen.update(elapsed, s, plants.list)
     seed.visible = !plants.list.some(
       (p) => p.phase === 'pull' && p.root.position.distanceTo(position) < 0.22,
     )
@@ -226,7 +253,7 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
     for (const m of Object.values(materials)) m.dispose()
     loading = null
     scene.background = null
-    controls = plants = seed = gate = garden = pollen = sound = null
+    contacts = controls = plants = seed = gate = garden = pollen = sound = null
   }
   return {
     scene,
@@ -238,10 +265,11 @@ export function createGarden({ renderer, camera, style, onPortal = () => {}, hin
     dispose,
     portal,
     uniforms: u,
+    setPlanting,
     toggleSound: () => sound.toggle(),
     enableAudio: () => sound.unlock(),
     get state() {
-      return { count, plants: plants?.list.length, exterior, season: u.season.value }
+      return { count, plants: plants?.list.length, exterior, season: u.season.value, planting }
     },
   }
 }

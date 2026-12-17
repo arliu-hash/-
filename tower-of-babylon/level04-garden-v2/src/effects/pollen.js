@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { at } from '../plants/curve.js'
 import { random } from '../scene/geometry.js'
 export function pollen(scene) {
   const rng = random(651),
@@ -29,6 +30,7 @@ export function pollen(scene) {
   field.frustumCulled = false
   scene.add(field)
   const seeds = Array.from({ length: count }, () => [rng() * 21 - 10, rng() * 11, rng() * 22 - 11])
+  const grain = new T.Vector3()
   let birth = -10,
     spot
   return {
@@ -36,9 +38,29 @@ export function pollen(scene) {
       birth = t
       spot = p.clone()
     },
-    update(t, s) {
+    update(t, s, plants = []) {
       const age = t - birth
+      // Reuse the airborne seeds for up to two live hands. Sample the actual
+      // stem in world space, including its bend, without another particle pass.
+      let index = 42
+      for (const plant of plants) {
+        if (plant.phase !== 'pull' || plant.stroke.length < 0.06 || index >= 90) continue
+        const end = index + 24
+        for (; index < end; index++) {
+          const [x, y, z] = seeds[index]
+          const u = (y + t * (0.66 + 0.24 * plant.flow.rate)) % 1
+          at(plant.path, plant.visibleLength * u, grain).add(plant.root.position)
+          const spread = 0.005 + 0.008 * Math.sin(u * Math.PI)
+          position.setXYZ(
+            index,
+            grain.x + x * spread,
+            grain.y + 0.039 * Math.cos(x + t * 4),
+            grain.z + z * spread,
+          )
+        }
+      }
       for (let i = 0; i < count; i++) {
+        if (i >= 42 && i < index) continue
         const [x, y, z] = seeds[i]
         if (i < 42 && age < 2.1) {
           const d = Math.sqrt(age) * 0.053

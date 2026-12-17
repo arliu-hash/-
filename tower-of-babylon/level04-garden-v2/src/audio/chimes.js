@@ -40,6 +40,35 @@ export function chimes() {
   return {
     unlock,
     note,
+    // 一只手一条持续声部。拉动速度控制音量，弧长抬升音高，停止时快速淡出。
+    growth() {
+      if (!ctx || !enabled) return
+      const reed = ctx.createOscillator(),
+        gain = ctx.createGain()
+      reed.type = 'triangle'
+      gain.gain.value = 0
+      reed.connect(gain).connect(master)
+      reed.start()
+      return {
+        drive(rate, length) {
+          const now = ctx.currentTime
+          gain.gain.setTargetAtTime(0.092 * rate, now, 0.048)
+          reed.frequency.setTargetAtTime(
+            147 * (1 + 0.57 * Math.min(length, 2.4) + rate * 0.21),
+            now,
+            0.08,
+          )
+        },
+        stop() {
+          gain.gain.setTargetAtTime(0, ctx.currentTime, 0.038)
+          reed.onended = () => {
+            reed.disconnect()
+            gain.disconnect()
+          }
+          reed.stop(ctx.currentTime + 0.24)
+        },
+      }
+    },
     bloom(grand) {
       const pitches = grand ? [196, 294, 392, 494, 587, 784, 880, 988, 1175, 1568] : [440, 660, 880]
       pitches.forEach((f, i) => note(f, grand ? i * 1.04 : i * 0.105, grand ? 3 : 1.65))

@@ -2,16 +2,25 @@ import { inkPass } from './shaders/ink.js'
 import * as T from 'three'
 import { createGarden } from './level.js'
 import './style.css'
+import '../../atelier/dock.css'
+import { attachEditor, viewport } from '../../atelier/editor.mjs'
 const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
 document.body.prepend(renderer.domElement)
 const camera = new T.PerspectiveCamera(61, 1, 0.04, 135)
 function resize() {
   if (renderer.xr.isPresenting) return
-  camera.aspect = innerWidth / innerHeight
+  const { width, height } = viewport()
+  camera.aspect = width / height
+  // Keep the two outer stations visible while the tuning desk is docked.
   camera.fov = camera.aspect < 1 ? 76 : 57
+  if (document.body.classList.contains('ink-open') && camera.aspect >= 1)
+    camera.fov =
+      (2 * Math.atan(Math.tan((Math.PI * 57) / 360) * Math.max(1, 1.46 / camera.aspect)) * 180) / Math.PI
   camera.updateProjectionMatrix()
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6))
-  renderer.setSize(innerWidth, innerHeight)
+  renderer.setPixelRatio(
+    Math.min(Math.max(devicePixelRatio, 1.35), 1.6, 2180 / Math.max(innerWidth, innerHeight)),
+  )
+  renderer.setSize(width, height)
 }
 resize()
 addEventListener('resize', resize)
@@ -22,6 +31,8 @@ const $ = (id) => document.getElementById(id)
 let hint = '',
   warning
 for (const id of ['door', 'sound', 'vr']) $(id).disabled = true
+const initialMode =
+  new URLSearchParams(location.search).get('mode') || document.documentElement.dataset.planting
 const level = createGarden({
   renderer,
   camera,
@@ -35,6 +46,7 @@ const level = createGarden({
       renderer.domElement.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 480 })
   },
 })
+if (initialMode === 'seed') level.setPlanting('seed')
 $('door').onclick = () => {
   level.portal(level.state.exterior ? 'garden' : 'stairs')
   $('door').blur()
@@ -86,14 +98,17 @@ async function launch() {
   await level.enter(new URLSearchParams(location.search).has('stairs') ? 'stairs' : 'garden')
   for (const id of ['door', 'sound', 'vr']) $(id).disabled = false
   const ink = inkPass(renderer, level.uniforms)
+  const editor = attachEditor({ level: 4, u: level.uniforms, renderer, resize })
   let last = performance.now()
   renderer.setAnimationLoop((t) => {
     level.update(Math.max(0, (t - last) * 0.001))
     last = t
     ink.draw(level.scene, camera)
+    editor.afterFrame()
   })
   function shutdown() {
     renderer.setAnimationLoop(null)
+    editor.dispose()
     ink.dispose()
     level.dispose()
     renderer.dispose()

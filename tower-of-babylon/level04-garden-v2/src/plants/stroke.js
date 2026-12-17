@@ -16,7 +16,7 @@ export class Stroke {
   push(position, now) {
     const p = position.clone(),
       root = this.points[0]
-    p.y = Math.max(root.y, p.y)
+    p.y = Math.max(this.air ? 0 : root.y, p.y)
     const speed = this.last.distanceTo(p) / Math.max(0.008, now - this.time)
     this.time = now
     this.last.copy(p)

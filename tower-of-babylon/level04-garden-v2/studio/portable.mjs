@@ -17,6 +17,20 @@ for (const name of ['index.html', 'gallery.html']) {
         '</style>',
     )
   writeFileSync('portable/' + name, html)
+  if (name === 'index.html') {
+    // Each offline entry contains the whole game. No server or query string required.
+    if (!html.includes('data-planting="free"')) throw Error('Missing default planting mode')
+    writeFileSync('portable/B-Free.html', html)
+    writeFileSync(
+      'portable/A-Seed.html',
+      html
+        .replace('data-planting="free"', 'data-planting="seed"')
+        .replace(
+          '在花园里按住任意一点拖动。试试让花破土而出，在水里荡开涟漪，或从居民的衣袖上长出来。',
+          '按住金色种子向上拖动。',
+        ),
+    )
+  }
 }
 copyFileSync('public/assets/Fell-OFL.txt', 'portable/Fell-OFL.txt')
 copyFileSync('node_modules/three/LICENSE', 'portable/Three-LICENSE.txt')

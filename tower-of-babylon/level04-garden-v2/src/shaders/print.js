@@ -1,10 +1,13 @@
 import * as T from 'three'
+import { washes, heavens, printUniforms } from '../../../atelier/press.mjs'
+import { contactUniforms, groundInk, waterInk } from './contacts.js'
 import { palette } from '../../config/garden.js'
 export function printStyle(settings = {}) {
-  const u = {}
+  const u = printUniforms(T, 4)
   for (const [key, value] of Object.entries({ ...palette, ...settings }))
     u[key] = { value: typeof value === 'string' ? new T.Color(value).convertLinearToSRGB() : value }
-  for (const key of ['clock', 'wave', 'season', 'attention', 'baked']) u[key] = { value: 0 }
+  for (const key of ['clock', 'wave', 'season', 'attention', 'drawing', 'baked']) u[key] = { value: 0 }
+  Object.assign(u, contactUniforms())
   u.wave.value = 100
   u.reflection = { value: null }
   u.sunDepth = { value: null }
@@ -52,10 +55,17 @@ float stroke(float d,float size){float a=max(.00002,fwidth(d));return 1.-smooths
 export function pigment(shared, mode = 0) {
   return new T.ShaderMaterial({
     side: T.DoubleSide,
-    uniforms: { ...shared, mode: { value: mode }, layers: { value: new T.Vector4(1, 1, 1, 1) } },
+    uniforms: {
+      ...shared,
+      mode: { value: mode },
+      flex: { value: 0 },
+      attachment: { value: new T.Vector3() },
+      layers: { value: new T.Vector4(1, 1, 1, 1) },
+    },
     vertexShader: `
-  uniform float clock,wind,season,mode,attention;
+  uniform float clock,wind,season,mode,attention,flex;
   uniform vec4 layers;
+  uniform vec3 attachment;
   attribute vec3 pigment,rest,detail;
   attribute vec2 motion;
   varying vec3 col,w,pen;
@@ -73,10 +83,42 @@ export function pigment(shared, mode = 0) {
      float d=motion.y*.062;
      b=.78+.22*smoothstep(.09+d,.7+d,season);
    }
-   if(mode==5.)b=layers[int(motion.y)];
+   if(mode==5.){
+     b=layers[int(motion.y)];
+     // Unroll from each petal's base to its tip, with slightly asymmetric lips.
+     if(detail.x==4.) {
+       float lag=.255*detail.y+.042*sin(8.*detail.z+motion.y);
+       b=smoothstep(lag*.82-.08,1.+min(lag,0.),b);
+     }
+   }
    vec3 p=mix(rest,position,b);
    if(mode==2.)p*=.28+.72*b;
-   if(mode==6.&&detail.x<5.9)p=mix(rest,position,smoothstep(motion.x,motion.x+.14,layers.x));
+   if(mode==5. && detail.x==4.){
+     float lip=detail.y*detail.y;
+     float roll=4.*b*(1.-b);
+     // Petal tips open in an arc. Axial inertia grows quadratically away from the hub.
+     p.y+=lip*(.102*roll-.081*flex*(.25+.75*b));
+     float twist=(.19*roll-.067*flex)*detail.y;
+     p.xz=mat2(cos(twist),sin(twist),-sin(twist),cos(twist))*p.xz;
+   }
+   if(mode==6.&&detail.x<5.9){
+     float sprout=smoothstep(motion.x,motion.x+.165,layers.x);
+     vec3 blade=position-rest;
+     float reach=dot(blade,blade);
+     if(detail.x==5.) {
+       // A delayed length wave along the stem. No motion at the leaf insertion.
+       float late=smoothstep(.0,.53,layers.y-.25*min(motion.x,1.8));
+       float local=clamp(sprout-.65*sprout*(1.-sprout)*detail.y,0.,1.);
+       p=rest+blade*local*(.74+.26*late);
+       p.y+=reach*local*(1.55*(1.-local)+.38*(1.-late)-.74*flex+.11*wind*sin(2.1*clock+motion.x*6.));
+     }else p=rest+blade*sprout;
+   }
+   if(mode==6.){
+     // Only the basal length bends with the garment. Both foliage and stem
+     // carry their insertion distance, including on the combined LOD.
+     float joint=detail.x>5.9?detail.z:motion.x+.02;
+     p+=attachment*(1.-smoothstep(0.,max(.001,layers.z),joint));
+   }
    #ifdef USE_INSTANCING
     p=(instanceMatrix*vec4(p,1.)).xyz;
    #endif
@@ -86,12 +128,15 @@ export function pigment(shared, mode = 0) {
    gl_Position=projectionMatrix*viewMatrix*world;
   }`,
     fragmentShader: `
+  ${washes}
   uniform vec3 ink,shadow,paper;
-  uniform float clock,hatch,outline,season,wave,mode,attention,baked;
+  uniform float clock,hatch,outline,season,wave,mode,attention,baked,flex,drawing;
+  uniform vec4 layers;
   uniform sampler2D sunDepth;uniform samplerCube reflection;
   uniform mat4 sunView;
   varying vec3 col,w,pen;
   ${noise}
+  ${mode === 0 ? groundInk : mode === 1 ? waterInk : ''}
   float shade(vec3 n){
    vec3 q=(sunView*vec4(w+n*.022,1.)).xyz*.5+.5;
    if(baked<.5||max(abs(q.x-.5),abs(q.y-.5))>.499)return 1.;
@@ -120,7 +165,7 @@ export function pigment(shared, mode = 0) {
      vec2 seams=(1.-smoothstep(vec2(0.),fw*.81+.004,d))*(1.-smoothstep(.05,.32,fw));
      float seam=max(seams.x,seams.y);
      c*=.948+.088*hash(floor(joint))+.022*valueNoise(uv*34.);
-     c=mix(c,ink,.42*seam*outline);
+     c=mix(c,ink,mix(.42,.19,bp_active)*seam*outline);
      float sand=valueNoise(uv*9.);
      c-=vec3(.18,.15,.14)*step(.958,fibre)*smoothstep(.48,.85,sand);
      if(w.y<.055)ao=.82+.18*smoothstep(2.39,2.66,length(w.xz-vec2(0.,1.15)));
@@ -148,8 +193,25 @@ export function pigment(shared, mode = 0) {
        c=mix(c,vec3(.76,.23,.24),.25*vein);
        c+=vec3(.067,.053,.029)*smoothstep(.42,.97,pen.y);
        c-=vec3(.009,.054,.036)*(1.-smoothstep(.06,.6,pen.y));
+       if(mode==5.){
+         // Curves stay attached to the Forma blade even through a deep fold.
+         float shaft=pen.z+.018*sin(8.*pen.y);
+         float fade=smoothstep(.06,.28,pen.y)*(1.-smoothstep(.78,.975,pen.y));
+         float etching=stroke(shaft,.005)*fade;
+         float washTip=smoothstep(.56,1.,pen.y);
+         float fold=smoothstep(.05,.26,abs(pen.z))*smoothstep(.16,.63,pen.y);
+         c=mix(c,shadow,.17*fold+.17*(1.-lit));
+         c=mix(c,ink,.50*etching*outline);
+         c=mix(c,vec3(1.,.966,.802),.39*washTip+.22*vein*fade);
+         c+=vec3(.22,.11,.018)*max(0.,flex)*fade;
+         c+=vec3(.23,.20,.13)*stroke(pen.y-layers.x*1.45+.18,.057)*fade;
+       }
      }else if(pen.x<5.5){
        c=mix(c,col,.39)*vec3(.997,1.09,1.033);
+       if(mode==6.) {
+         vec3 jade=mix(vec3(.12,.38,.37), vec3(.48,.81,.66), .19+.57*lit+.2*pen.y);
+         c=mix(c,jade,.84);
+       }
        if(pen.y<.999){
          float v=abs(pen.z);
          float q=pen.y*11.8-v*7.1;
@@ -159,14 +221,22 @@ export function pigment(shared, mode = 0) {
        }
      }else{
        float piping=1.-smoothstep(.018,.07,abs(pen.y-.50));
+       if(mode==6.)c=mix(c,vec3(.26,.67,.57),.47*(1.-smoothstep(.48,.95,col.r)));
        c=mix(c,vec3(.97,.73,.24),piping*.64);
+       if(mode==6.){
+         float wavefront=1.-smoothstep(0.,.2,abs(layers.x-pen.z-.12));
+         c=mix(c,vec3(1.,.84,.34),wavefront*clamp(flex*1.7,0.,1.));
+       }
      }
      if(mode==4.&&pen.x<4.5) c+=vec3(.066,.047,.045);
 
    }
    float lines=smoothstep(.81,1.,sin((pix.y+pix.x*.38)*1.64+fibre*.5));
-   c=mix(c,ink,.122*hatch*lines*(1.-lit));
-   c=mix(c,ink,outline*.62*(1.-smoothstep(.02,.154,rim))*(1.-smoothstep(11.,40.,dist)));
+   if(bp_active>.5) {
+     float keep=pen.x>3.5?.58:1.;
+     c=wash(c,col,lit,keep);
+   } else c=mix(c,ink,.122*hatch*lines*(1.-lit));
+   c=mix(c,ink,outline*mix(.62,.06,bp_active)*(1.-smoothstep(.02,.154,rim))*(1.-smoothstep(11.,40.,dist)));
    if(mode==4.&&pen.x>1.5&&pen.x<2.5)c=mix(c,col*1.09,.61);
    if(mode==2.) c=mix(c,col*1.18,.58);
    if(mode==3.)c=mix(c,vec3(1.,.85,.32),.17+attention*.21)+vec3(.22,.14,.031);
@@ -194,19 +264,35 @@ export function pigment(shared, mode = 0) {
        float bowl=1.-smoothstep(.11,.16,bowlDistance-.21*smoothstep(.04,.3,reflectionHeight));
        c=mix(c,vec3(.81,.49,.24),.64*bowl*(1.-smoothstep(.26,.39,reflectionHeight)));
        c*=.82+.18*occ;
+       if(bp_active>.5){
+         vec3 pool=mix(vec3(.16,.62,.68),vec3(.49,.86,.81),smoothstep(.48,.56,mir));
+         pool=mix(pool,bp_horizon,.67*smoothstep(.68,.72,glint+.13*distor));
+         c=mix(c,pool,.43);
+         c+=bp_paper*.40*smoothstep(.79,.83,glint);
+       }
        c=mix(c,vec3(.97,1.,.97),.77*smoothstep(.77,.91,glint));
        c+=vec3(.21,.13,.018)*attention*(1.-smoothstep(.02,.51,abs(r-.27-.13*sin(clock*3.))));
-       c=mix(c,vec3(1.,.84,.42),.92*band*(1.-smoothstep(.69,1.58,r)));
+       ${mode === 1 ? 'c=mix(c,vec3(1.,.84,.42),(.92-.76*waterActivity)*band*(1.-smoothstep(.69,1.58,r)));' : ''}
        c+=vec3(.34,.18,-.04)*(1.-smoothstep(.013,.083,abs(r-wave*2.7)));
        c=mix(c,vec3(1.,.81,.37),.88*(1.-smoothstep(.09,.54,abs(path-season*28.)))*step(.001,season));
+       ${mode === 1 ? 'c=poolRings(c,w,glint);' : ''}
      }else{
        float fall=valueNoise(vec2((w.x+w.z)*33.,w.y*1.25+clock*4.));
        c=mix(vec3(.36,.752,.83),vec3(.953,.98,.96),fall);
      }
    }
+   ${mode === 0 ? 'if(abs(n.y)>.74)c=fissures(c,w);' : ''}
    c*=ao;
+   if(bp_active>.5) c=finishInk(atmosphere(c,dist,0.),n,w,0.);
+   else {
    c=mix(c,vec3(.81,.89,.956),1.-exp(-.024*max(0.,dist-8.)));
    c=mix(c,paper,.033)+.031*(grain-.5);
+   }
+   // Lift the paper behind the active line without a second XR render pass.
+   if(mode<3. || mode==4.) {
+     float quiet=drawing*smoothstep(2.6,8.,dist);
+     c=mix(c,vec3(.78,.878,.853),.38*quiet);
+   }
    gl_FragColor=vec4(c,1.);
   }`,
   })
@@ -221,8 +307,15 @@ export function sky(u) {
       vertexShader: `varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*viewMatrix*vec4(cameraPosition+position,1.);}`,
       fragmentShader: `
  varying vec3 dir;uniform float clock;${noise}
+ ${heavens}
  void main(){
    vec3 d=normalize(dir);
+   if(bp_active>.5){
+     vec3 sky=blueHour(d,clock,0.,0.);
+     float f=pulp(vec2(d.x+d.z*1.55,d.z-d.x*.49)*8.+clock*.012);
+     float bank=1.-smoothstep(-.045,.005,d.y-.065*f);
+     gl_FragColor=vec4(mix(sky,bp_paper,.72*bank*bp_cloud),1.);return;
+   }
    float h=max(d.y,0.);
    vec3 c=mix(vec3(.928,.915,.889),vec3(.437,.793,.937),1.-exp(-4.5*h-.27));
    vec2 p=d.xz*9./max(.16,.75-d.y)+vec2(.016*clock,0.);

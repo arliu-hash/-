@@ -7,14 +7,18 @@ export function rosette(scene) {
   const uniforms = {
     clock: { value: 0 },
     progress: { value: 0 },
+    arrival: { value: 0 },
     kind: { value: 0 },
     size: { value: 0 },
   }
   const material = new T.ShaderMaterial({
     uniforms,
     transparent: true,
-    depthWrite: false,
-    depthTest: false,
+    // Write depth only inside the glyph so the ink pass cannot trace
+    // buildings through the white parchment.
+    depthWrite: true,
+    depthTest: true,
+    depthFunc: T.AlwaysDepth,
     vertexShader: `
       varying vec2 v;
       uniform float size;
@@ -26,37 +30,53 @@ export function rosette(scene) {
       }`,
     fragmentShader: `
       varying vec2 v;
-      uniform float clock,progress,kind;
-      float stroke(float x,float w){float aa=max(.013,fwidth(x));return 1.-smoothstep(w,w+aa,abs(x));}
+      uniform float clock,progress,kind,arrival;
+      float stroke(float x,float w){float aa=max(.002,fwidth(x));return 1.-smoothstep(w,w+aa,abs(x));}
+      float segment(vec2 p,vec2 a,vec2 b){
+        vec2 d=b-a;
+        return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));
+      }
       void main(){
-        float r=length(v),a=atan(v.x,v.y);
-        float angle=fract(a/6.2831853+1.);
-        float p=cos(8.*a+clock*1.28);
-        float k=.575+.032*sin(clock*4.);
-        float arc=stroke(r-k,.013);
-        float dots=stroke(r-.85,.036)*smoothstep(.6,.93,p);
-        float petals=stroke(r-.694-.064*p,.017)*smoothstep(-.7,.28,p);
-        float ring=stroke(r-k,.052);
-        float ink,fill;
-        if(kind<.5){
-          fill=arc+.5*petals+dots;
-          ink=ring*.8;
-        }else if(kind<1.5){
-          fill=arc+dots+petals+stroke(r-k+.061,.009)*step(.1,cos(4.*a));
-          ink=ring+stroke(r-.694-.064*p,.022)*smoothstep(-.7,.28,p);
-        }else{
-          float sweep=1.-smoothstep(progress-.012,progress+.012,angle);
-          fill=arc*.57+stroke(r-k,.041)*sweep+dots*.72;
-          ink=ring*.86;
+        vec3 dark=vec3(.176,.123,.174),brass=vec3(.96,.62,.14),paper=vec3(1.,.968,.851);
+        float r=length(v),a=atan(v.x,v.y),beat=sin(clock*4.);
+        float arc=fract(a/6.2831853+1.);
+        if(kind>1.5){
+          // A small, transparent hold timer clears the centre of the corolla.
+          float sweep=1.-smoothstep(progress-.012,progress+.012,arc);
+          float d=r-.667;
+          float edge=stroke(d,.086);
+          float marks=stroke(d,.028+.028*sweep);
+          float petals=stroke(r-.84,.045)*smoothstep(.51,.97,cos(8.*a));
+          vec3 face=mix(dark,mix(paper,brass,sweep),marks);
+          gl_FragColor=vec4(mix(face,paper,petals),max(edge*.84,petals)*(.61+.39*progress));
+          if(gl_FragColor.a<.08) discard;
+          return;
         }
-        vec3 gold=mix(vec3(1.,.72,.15),vec3(1.,1.,.82),.68+.32*cos(4.*a-clock*3.));
-        vec3 c=mix(vec3(.81,.39,.086),gold,clamp(fill,0.,1.));
-        float halo=.22*exp(-70.*pow(abs(r-k),2.));
-        if(kind>.5 && kind<1.5){
-          halo+=.21*(1.-smoothstep(.12,.99,r));
-          c=mix(c,vec3(1.,.90,.46),.67*step(ink,.4));
-        }
-        gl_FragColor=vec4(c,clamp(ink+fill+halo,0.,1.)*(kind<.5?.68:1.));
+        float hot=step(.5,kind);
+        float pulse=.013*beat;
+        vec2 q=v-vec2(0.,hot*(.676+pulse));
+        float size=mix(.616,.246,hot)*(.69+.31*arrival);
+        // Off-white medallion with a fine ink nib. The seed stays visible below it.
+        q/=size;
+        float angle=atan(q.y,q.x);
+        float d=length(q)-.938+.016*sin(5.*angle+.6)+.008*sin(13.*angle);
+        float face=1.-smoothstep(-.01,fwidth(d),d);
+        float rim=stroke(d,.025);
+        float tick=stroke(length(q)-.805,.006)*step(.62,cos(4.*angle+.6));
+        vec2 pen=q-vec2(0.,.079*beat);
+        float dir=segment(pen,vec2(0.,-.27),vec2(0.,.50));
+        dir=min(dir,segment(vec2(abs(pen.x),pen.y),vec2(0.,.50),vec2(.238,.205)));
+        float arrow=stroke(dir,.038);
+        float foot=stroke(length(pen-vec2(0.,-.435)),.086);
+        vec3 c=mix(paper,brass,clamp(.77*tick+foot,0.,1.));
+        c=mix(c,dark,max(arrow,rim));
+        float k=.386+pulse,base=stroke(r-k,.021)*hot;
+        float gleam=stroke(r-k,.006)*hot;
+        float beads=stroke(r-k-.068,.015)*smoothstep(.67,.96,cos(10.*a-clock))*hot;
+        float chain=max(base,beads)*smoothstep(.26,.55,abs(a));
+        c=mix(c,mix(dark,mix(brass,paper,.6),max(gleam,beads)),chain);
+        gl_FragColor=vec4(c,max(max(face,rim),chain)*(.55+.45*arrival));
+        if(gl_FragColor.a<.08) discard;
       }`,
   })
   const obj = new T.Mesh(new T.PlaneGeometry(), material)
@@ -65,13 +85,17 @@ export function rosette(scene) {
   obj.frustumCulled = false
   obj.visible = false
   scene.add(obj)
+  let entered = 0
   return {
     show(point, hot, stroke, t) {
+      const kind = stroke ? 2 : hot ? 1 : 0
+      if (!obj.visible || uniforms.kind.value !== kind) entered = t
       obj.visible = !!point
       if (!point) return
       obj.position.copy(point)
-      uniforms.kind.value = stroke ? 2 : hot ? 1 : 0
-      uniforms.size.value = stroke ? 0.146 : hot ? 0.359 : 0.088
+      uniforms.kind.value = kind
+      uniforms.arrival.value = T.MathUtils.smoothstep(t - entered, 0, 0.16)
+      uniforms.size.value = stroke ? 0.132 : hot ? 0.535 : 0.212
       uniforms.clock.value = t
       uniforms.progress.value = stroke?.valid
         ? T.MathUtils.clamp((t - stroke.still) / limits.hold, 0, 1)

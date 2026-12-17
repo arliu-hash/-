@@ -163,3 +163,32 @@ dialog::backdrop {
     padding: 14px 8px;
   }
 }
+
+@media (max-width: 970px) {
+  footer #hint {
+    font-size: 12px;
+    letter-spacing: 0;
+    padding: 0 10px;
+    line-height: 35px;
+  }
+}
+@media (max-width: 420px) {
+  footer {
+    justify-content: flex-start;
+    padding-left: 3vw;
+  }
+  footer #hint {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+}
+@media (max-height: 510px) {
+  footer #hint,
+  .ink-open footer #hint {
+    display: none;
+  }
+  footer {
+    min-height: 56px;
+    padding: 8px 12px;
+  }
+}

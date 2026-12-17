@@ -1,4 +1,6 @@
 import * as T from 'three'
+import { clothInk } from '../shaders/contacts.js'
+import { washes } from '../../../atelier/press.mjs'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import farIndices from './distance.json'
@@ -11,7 +13,14 @@ const files = import.meta.glob('./*.glb', { query: '?url&inline', import: 'defau
 function pigment(u, echo, clock) {
   return new T.ShaderMaterial({
     vertexColors: true,
-    uniforms: { night: u.night || { value: 0 }, echo, clock, sunView: u.sunView, sunDepth: u.sunDepth },
+    uniforms: {
+      ...u,
+      night: u.night || { value: 0 },
+      echo,
+      clock,
+      sunView: u.sunView,
+      sunDepth: u.sunDepth,
+    },
     vertexShader: `
     #include <skinning_pars_vertex>
     varying vec3 dye, n, w;
@@ -27,6 +36,8 @@ function pigment(u, echo, clock) {
       gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
     }`,
     fragmentShader: `
+    ${washes}
+    ${clothInk}
     uniform float night,echo,clock;
     uniform mat4 sunView;
     uniform sampler2D sunDepth;
@@ -41,7 +52,8 @@ function pigment(u, echo, clock) {
       vec3 v=pow(max(dye,vec3(.00001)),vec3(.4545));
       vec3 c=v*mix(vec3(.69,.64,.79),vec3(1.,.995,.94),sun)+vec3(.05,.035,.083)*(1.-sun);
       float hatch=smoothstep(.73,1.,sin((gl_FragCoord.y+gl_FragCoord.x*.38)*1.59));
-      c*=1.-.046*hatch*(1.-sun);
+      c*=1.-.046*hatch*(1.-sun)*(1.-bp_active);
+      if(bp_active>.5) c=wash(c,v,sun,.80);
       c+=vec3(.058,.041,.013)*smoothstep(.65,1.,L);
       // Fine liquid streaks on the pale turquoise spout, in world metres.
       if(dye.b>.65 && dye.g>.91 && dye.r<.45){
@@ -54,8 +66,9 @@ function pigment(u, echo, clock) {
       c=mix(c,c*vec3(.50,.57,.81)+vec3(.053,.046,.12)+lamp*(v*vec3(.49,.31,.04)+vec3(.13,.068,.008)),night);
       c+=night*vec3(.85,.62,.14)*(1.-smoothstep(.10,.33,lens));
       c+=edge*(vec3(.12,.19,.34)*night+vec3(.44,.26,.06)*echo);
-      c=mix(c,vec3(.27,.19,.27),.4*smoothstep(.79,.98,edge));
-      gl_FragColor=vec4(c,1.);
+      if(bp_active>.5) c=finishInk(c,N,w,night);
+      else c=mix(c,vec3(.27,.19,.27),.4*smoothstep(.79,.98,edge));
+      gl_FragColor=vec4(embroidery(c,w),1.);
     }`,
   })
 }
@@ -153,13 +166,16 @@ export async function residents(scene, u) {
   let time = 0,
     turn = 0,
     cooldown = 0
-  function react(big = false, tip = null) {
+  function react(big = false, tip = null, touched) {
+    // The wearer can respond even while the wider garden is cooling down.
+    const wearer = touched && actors.find((a) => a.skin.name === touched)
+    if (wearer && wearer.age < 0) wearer.due = time
     if (time < cooldown && !big) return
     cooldown = time + 1.8
     path.start(big, tip)
     echo.value = big ? 1 : 0.56
     actors.forEach((a, i) => {
-      a.due = time + 0.12 * i
+      a.due = a === wearer ? time : time + 0.12 * i
     })
   }
   return {

@@ -12,6 +12,13 @@ export const limits = {
   points: 88,
   step: 0.038,
   minLength: 0.212,
+  // 射线和手柄统一按米计。短拉、有效、提前开花三个区间独立于采样密度。
+  unfurl: 0.456,
+  petalTime: 1.78,
+  leafTime: 2.2,
+  // 从松手算起，所有落点使用相同的停留时间和原路回收时间，单位为秒。
+  linger: 2.5,
+  rewind: 0.84,
   hold: 1,
   show: 12,
   radius: 11.6,
