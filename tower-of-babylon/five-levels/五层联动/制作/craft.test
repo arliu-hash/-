@@ -1,0 +1,23 @@
+await ready(1);await click('start');await page.evaluate(()=>{save({water:true});travel(3,2)})
+await ready(3)
+const eq=async (title)=>{await page.waitForFunction(t=>api.ui.act===t,title,{timeout:70000})}
+const job=async title=>{await press('g');await eq(title);await press('e');await until(()=>api.ui.busy);await wait(400);console.log(title)}
+await job('吊取石料');await page.keyboard.down('e')
+await until(()=>parseFloat(frame.contentDocument.getElementById('needle').style.left)>=62)
+await page.keyboard.up('e')
+await until(()=>s.forge===1);await wait(500)
+await page.reload();await ready(1);await click('start');await ready(3);await shot('resumed')
+await job('雕刻印模')
+for(let i=0;i<3;i++){await press('e');await wait(700)}
+await until(()=>s.forge===2);await wait(350)
+await job('锻打铜坯')
+for(let j=0;j<3;j++){
+ await until(()=>{const find=id=>frame.contentDocument.getElementById(id);const t=parseFloat(find('needle').style.left)-parseFloat(find('range').style.left);return t>=5&&t<21&&find('operate').textContent==='落锤'})
+ await press('e');await wait(400);if(!j)await shot('hammer')
+}
+await until(()=>s.forge===3);await wait(400);await job('淬冷铜印')
+await page.keyboard.down('e');await until(()=>s.forge===4);await page.keyboard.up('e')
+await shot('reward');await press('e');await wait(450)
+await press('g');await eq('升往空中花园');await press('e');await ready(4);await wait(500);await press('e');await wait(500);await press('e');await wait(1500);await shot('newstamp')
+await click('map');await shot('map');await click('resume')
+await click('extra');await wait(600);await click('extra');await ready(3);await shot('return3')

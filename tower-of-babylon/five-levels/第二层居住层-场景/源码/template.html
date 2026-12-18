@@ -1,0 +1,88 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>巴别塔 · 悬空聚落与永昼庭院</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#7cbbbe;font:14px/1.5 system-ui;color:#fff7db;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,.corner,#load{position:fixed;z-index:2}
+header{top:0;left:0;right:0;padding:3.3vh 3.5vw 70px;background:linear-gradient(#2318166b,transparent);pointer-events:none;text-shadow:0 1px 5px #56230b6e}
+small{font:600 12px system-ui;letter-spacing:3px}h1{font:600 clamp(25px,2.4vw,42px)/1.2 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.12em;margin:9px 0}.corner{top:4vh;right:3.3vw}
+footer{bottom:0;left:0;right:0;background:linear-gradient(transparent,#261e19ac);padding:47px 3.5vw 22px;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:#263a37cc;color:inherit;backdrop-filter:blur(8px);pointer-events:auto}button:hover{background:#30655c}
+nav{display:flex;gap:4px;background:#273834d9;border-radius:12px;padding:4px;pointer-events:auto}nav button{background:transparent;white-space:nowrap}button.on{background:#fff1d5;color:#513728}#play{background:#a14335ed}#load{inset:0;display:grid;place-items:center;letter-spacing:4px;background:#36605b}p{margin:0 0 7px;text-shadow:0 1px 4px #2b1b11}
+.hide header,.hide footer,.hide .corner{display:none}#restore{position:fixed;top:20px;right:20px;display:none;opacity:0;background:transparent}.hide #restore{display:block}.hide #restore:hover{background:#273834d9;opacity:1}
+@media(max-width:970px){p{display:none}footer{justify-content:center}button{font-size:13px;padding:9px}.corner{top:20px}}@media(max-width:580px){nav{max-width:98vw;overflow:auto}nav button{padding:7px}header small{font-size:9px;letter-spacing:1px}.corner button{font-size:12px;padding:8px}footer{padding:30px 1vw 14px}}
+#action{z-index:3;position:fixed;left:50%;bottom:94px;transform:translateX(-50%);white-space:nowrap;background:#203c39ed;box-shadow:0 3px 14px #52372133,inset 0 0 0 1px #fff4cf55;overflow:hidden;padding:8px 18px 8px 9px;border-radius:25px;font-weight:500;letter-spacing:1px}
+#action:hover{background:#275c54}
+#action::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:#ffd296;width:var(--p)}
+kbd{background:#fff0d3;color:#623c2a;display:inline-grid;place-items:center;border-radius:50%;width:27px;height:27px;font:600 15px system-ui;margin-right:10px}
+.hide #action{display:none}
+.corner{display:flex;gap:6px}
+#motion,#audio{background:#203c39bc}
+#motion[aria-pressed=true],#audio[aria-pressed=true]{color:#ffe1a4}
+@media(max-width:740px){
+header{padding:11px 14px 55px}h1{font-size:19px;margin:4px 0}.corner{top:75px;right:auto;left:12px;gap:3px}.corner button{font-size:12px;padding:7px 6px}
+#action{bottom:78px}nav{max-width:98vw;overflow:auto}
+}
+@media(max-height:490px){.corner{top:8px;right:8px;left:auto}header{display:none}#action{bottom:58px}footer{padding-bottom:4px}}
+#vr{color:#273e3b;background:#ffe7b4;display:flex;gap:7px;align-items:center;font-weight:600}
+#vrPanel{max-width:min(450px,92vw);margin:auto;padding:26px 28px 24px;color:#324640;background:#fff1d9;border:1px solid #ffe0ac;border-radius:19px;box-shadow:0 22px 75px #15160f4a}
+#vrPanel::backdrop{background:#152b2b85;backdrop-filter:blur(4px)}
+#vrPanel small{color:#a54b37;font-size:11px}
+#vrPanel h2{margin:6px 0 13px;font:600 26px "Songti SC",serif;letter-spacing:.06em}
+#vrPanel ol{margin:10px 0 16px;padding:12px 0;list-style:none;border-block:1px solid #bd986c52}
+#vrPanel li{padding:5px 0;display:flex;gap:15px;align-items:baseline}
+#vrPanel b{white-space:nowrap;color:#914738}
+#vrPanel button{color:#fff0d6;background:#234943}
+#vrPanel #closePanel{position:absolute;right:15px;top:14px;color:#5b5142;background:none;font-size:24px;padding:0 7px}
+#vrPanel #launchXR{background:#a94835}
+#vrPanel #launchXR:disabled{opacity:.46;cursor:not-allowed}
+#vrStatus{font-size:13px;color:#77614e;margin:14px 0}
+#vrPanel .choices{display:flex;gap:9px}
+.choices button{flex:1}
+.immersive header,.immersive .corner,.immersive footer,.immersive #action,.immersive #restore{display:none}
+#trainer{position:fixed;inset:0;z-index:4;pointer-events:none;text-align:center}
+#trainer button{pointer-events:auto;white-space:nowrap}
+#stations{display:flex;gap:5px;margin:18px auto 0;width:max-content;max-width:100vw}
+#exitXR{position:absolute;right:3vw;top:18px}
+#lesson{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);min-width:min(410px,95vw);background:#173932ee;padding:13px 18px;color:#fff3d8;white-space:nowrap;border-radius:15px}
+#lesson strong{font-weight:500;font-size:16px}
+#lesson div{display:flex;align-items:center;gap:16px;margin-top:9px}
+#lesson button{padding:5px 10px;font-size:13px;background:#fff3d819}
+#lesson #next{background:#ad5038}
+#lesson i{display:block;background:#ffffff33;flex:1;height:4px;border-radius:6px;overflow:hidden}
+#progress{display:block;background:#ffce85;height:4px}
+@media(max-width:740px){.corner{gap:3px;flex-wrap:wrap;right:4px}.corner button,#vr{padding:6px;font-size:12px}#vr svg{display:none}#exitXR{top:6px;right:8px}#stations{margin-top:51px}#lesson{bottom:7px;padding:8px 12px}#lesson strong{font-size:14px}#vrPanel{padding:19px}#lesson div{margin-top:4px}}
+@media(max-height:490px){#stations{margin-top:6px}#exitXR{top:6px}#lesson{display:flex;align-items:center;gap:8px}#lesson div{margin-top:0;gap:6px}#lesson i{display:none}}
+#stations{max-width:calc(100vw - 245px);overflow-x:auto;scrollbar-width:none}
+#stations button{position:relative;padding:9px 12px;font-size:14px}
+#stations .checked::after{content:'';position:absolute;bottom:3px;width:5px;height:5px;left:calc(50% - 2.5px);border-radius:50%;background:#ffba6c}
+#stations .on.checked::after{background:#a54630}
+#stationScore{position:absolute;left:3vw;top:20px;padding:8px 13px;background:#1c3835de;border-radius:12px;font-size:14px;letter-spacing:2px;font-variant-numeric:tabular-nums}
+#next{min-width:70px}
+@media(max-width:1130px){
+ #stations{margin-top:8px;max-width:calc(100vw - 210px);display:grid;grid-template-columns:repeat(5,auto);gap:1px}
+ #exitXR,#stationScore{top:12px}
+ #stations button{padding:7px 10px;font-size:13px}
+}
+@media(max-width:680px){
+ #stations{max-width:calc(100vw - 12px);margin-top:50px}
+ #stations button{font-size:clamp(11px,3vw,13px);padding:7px 5px}
+ #stationScore,#exitXR{top:6px}
+ #lesson strong{font-size:13px}
+}
+@media(max-height:480px){
+ #stations{display:flex;margin-top:6px;max-width:calc(100vw - 185px)}
+ #stationScore{font-size:12px}
+}
+</style>
+<header><small id=zone>BABEL　 /　02 A</small><h1 id=title>悬空聚落</h1></header><div class=corner><button id=vr><svg width="20" height="16" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3h16q2 0 2 2v8q0 2-2 2h-5l-3-3-3 3H4q-2 0-2-2V5q0-2 2-2Z"/><circle cx="7" cy="9" r="1.8"/><circle cx="17" cy="9" r="1.8"/></svg>VR</button><button id=audio aria-pressed=false>声音关</button><button id=motion>动态开</button><button id=play>▷　自动漫游</button> <button id=reset>回到起点</button> <button id=hide>隐藏</button></div>
+<button id=action hidden><kbd>E</kbd><span id=verb></span></button><footer><nav id=views></nav><p>拖动环视　WASD 行走　E 互动　H 隐藏</p></footer><button id=restore>显示界面</button><div id=load>正在进入居住层</div>
+<dialog id="vrPanel" aria-labelledby="xrTitle">
+<button id="closePanel" aria-label="关闭">×</button>
+<small>BABEL　 /　02　·　VR</small><h2 id="xrTitle">十站漫游 · 从云端到树梢</h2>
+<ol><li><b>云上</b>拉动升降杆，牵引巨手，踏过悬桥。</li><li><b>街巷</b>抖开织物，向居民挥手，送梭打纬。</li><li><b>庭院</b>拨开粉帘，汲水浇花，唤醒生命树。</li><li><b>环廊</b>沿金环登阶，抵达第三层入口。</li></ol>
+头显中按住扳机、握把键或捏合操作。抬头选站，或左右拨动摇杆。桌面预演可用鼠标拖动和点选，过桥和登阶也可按 W。第三层为独立网页，确认前往将退出 VR。
+<div id="vrStatus" role="status"></div>
+<div class="choices"><button id="launchXR" disabled>进入 VR</button><button id="previewXR">桌面预演</button></div>
+</dialog>
+<section id="trainer" hidden><span id="stationScore" aria-label="已完成体验点"></span><nav id="stations"></nav><button id="exitXR">返回漫游</button>
+<div id="lesson"><strong id="instruction" aria-live="polite"></strong><div><button id="again">重置</button><i><span id="progress"></span></i><button id="next">下一站</button></div></div></section>
+<script id=payload type=application/octet-stream>__SCENE__</script><script>__APP__</script></html>

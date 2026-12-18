@@ -1,0 +1,24 @@
+{
+  "name": "level04-garden-v2",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./ && vite build --base ./ --config studio/gallery.config.js && node studio/portable.mjs",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "scenery": "node studio/scenery.mjs",
+    "generate": "node studio/generate.mjs",
+    "models": "node studio/build.mjs",
+    "export": "node studio/export.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "forma-3d": "0.4.6",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

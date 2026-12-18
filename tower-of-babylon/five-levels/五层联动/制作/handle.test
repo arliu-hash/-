@@ -1,0 +1,4 @@
+await ready(1);await click('start');await page.evaluate(()=>{save({water:true});travel(2,0)})
+await ready(2);await wait(600);await press('g')
+await until(()=>api.ui.act.includes('登台'));await shot('handleCheck')
+await press('e');await ready(3);await wait(800);await press('e');await ready(2);await shot('downCheck')

@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>巴别塔 · 借日</title>
+<link rel="stylesheet" href="塔/game.css"><body>
+<svg style="position:absolute;width:0;height:0"><defs>
+<symbol id="wing" viewBox="0 0 204 74">
+<g stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="102" cy="37" r="21"/><circle cx="102" cy="37" r="25" stroke-dasharray="1 3"/><path d="M102 0v10m0 54v10M83 18l-6-6m44 6 6-6M83 56l-6 6m44-6 6 6"/>
+<path d="M74 28L3 19l12 10 58 5M73 38l-52-4 12 9h41M75 47H40l13 8 24-4M130 28l71-9-12 10-58 5m0 4 52-4-12 9h-41m-1 4h35l-13 8-24-4"/></g>
+<circle cx="102" cy="37" r="16" fill="currentColor"/></symbol>
+</defs></svg>
+<main id="stage"></main>
+<section id="hud" hidden>
+ <div id="heading"><svg><use href="#wing"/></svg><div><small id="roman"></small><h2 id="place"></h2></div></div>
+ <div id="tools"><button id="audio">声音 · 开</button><button id="map">塔图　☰</button></div>
+ <div id="bottom"><span id="task"></span><nav><button id="extra"></button><button id="guide"></button><button id="act" class="gold"></button></nav></div>
+ <div id="echo" hidden></div>
+</section>
+<section id="intro">
+ <article><svg class="emblem"><use href="#wing"/></svg>
+ <small>T O W E R　 O F　 B A B E L</small>
+ <h1>巴别塔</h1><div class="chapter">借　日</div>
+ <p>沿长阶而上，去借一束太阳的光。</p>
+ <nav><button id="start" class="gold" disabled>风起云间…</button><button id="free">自由漫游</button></nav>
+ <button id="restart" hidden>从头开始</button>
+ </article>
+</section>
+<section id="menu" hidden><article>
+ <div class="line"><small>THE ASCENT　 /　塔 图</small><button id="close">关闭　×</button></div>
+ <h2 id="mode"></h2><div id="levels"></div>
+ <p id="help"></p><div class="line"><button id="home">回到标题</button><button id="resume" class="gold">继续探索</button></div>
+</article></section>
+<section id="lift" hidden><div class="beam"></div><article><svg class="emblem"><use href="#wing"/></svg><small id="num"></small><h2 id="next"></h2><p id="poem"></p></article></section>
+<section id="ending" hidden><div class="sun"></div><article><small>第一章　　·　　借日</small><h2>日光归塔</h2><p id="epilogue"></p><button id="look" class="gold">回望壁画</button> <button id="revisit">重访塔层</button></article></section>
+<section id="failure" hidden><article>升降台暂时停靠<p id="reason"></p><button onclick="location.reload()">返回标题</button></article></section>
+<script src="塔/game.js"></script>

@@ -1,0 +1,19 @@
+<section id=quest>
+ <button id=order>
+ <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="18.5" stroke-dasharray="1 3"/><path d="M14 18L11 13Q18 17 20 16L23 12L22 20Q28 22 38 12Q36 24 26 25L33 25L30 31L33 35H29L26 29H21L18 35H14L17 28L16 24L12 25L10 22Z M21 25Q31 22 35 17M12 38H34"/><circle cx="15" cy="20" r="1" fill="currentColor"/></svg>
+ <span><small id=count></small><b><span id=job></span><em id=meters></em></b></span>
+ </button>
+ <div><button id=guide><kbd>G</kbd><span id=hint></span></button><button id=again hidden>重做</button></div>
+</section>
+<button hidden id=way title="沿路前往工位" aria-label="沿路前往工位"></button>
+<output hidden id=notice aria-live=polite></output>
+<section id=work hidden>
+ <button id=leave>退出　Esc</button>
+ <div><small id=sequence></small><h2 id=task></h2></div>
+ <div id=bench>
+  <div id=tip aria-live=polite></div>
+  <div id=gauge><div id=range></div><div id=fill></div><div id=needle></div></div>
+  <button id=perform><kbd>E</kbd><span id=operate></span></button>
+ </div>
+</section>
+<button id=cut hidden aria-label="凿刻标记处"></button>

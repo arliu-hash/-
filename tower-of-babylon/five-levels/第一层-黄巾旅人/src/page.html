@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>巴别塔 · 黄巾旅人</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:#649ca6;font:14px -apple-system,"PingFang SC",sans-serif;color:#fff5d9;user-select:none;touch-action:none}
+canvas{display:block;width:100vw;height:100dvh;cursor:grab}canvas:active{cursor:grabbing}
+#hud{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#27131370,transparent 18%,transparent 78%,#211515cf);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3vw,44px);transition:opacity .25s}
+.hide #hud{opacity:0}.hide button{pointer-events:none}
+header,footer,nav,section{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}
+header{align-items:flex-start}section{gap:16px}svg{display:block}
+small{color:#ffe4a8;font:600 11px ui-monospace,monospace;letter-spacing:.16em}h1{font:600 26px/1.2 "Songti SC","Noto Serif SC",serif;margin:5px 0 0;letter-spacing:.14em;text-shadow:0 2px 8px #1b1210a1}
+button{pointer-events:auto;cursor:pointer;font:inherit;border-radius:7px;border:1px solid #ffe4b459;background:#211c1aeb;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:11px 15px;min-height:42px;touch-action:none}
+button:hover,button.on{background:#ffd388;color:#302111;border-color:#ffeaba}
+button:active{transform:translateY(1px)}.icon{width:43px;padding:0}
+footer{align-items:flex-end}#walk{background:#ffcf7f;color:#301c10;font-weight:600}
+#path{width:min(37vw,440px);text-shadow:0 1px 3px #211613,0 0 12px #211613}#path div{display:flex;align-items:center;justify-content:space-between}#meter{font:13px monospace;letter-spacing:.04em}
+#track{height:2px;display:block;margin:14px 0 12px;background:#fff3;margin-right:6px}#fill{display:block;height:100%;background:#ffe1a2;position:relative}
+#fill:after{position:absolute;right:-4px;top:-3px;width:8px;height:8px;background:#ffe1a2;transform:rotate(45deg);content:""}
+p{margin:0;font-size:12px;color:#fff6db;letter-spacing:.06em}
+#notice{position:absolute;top:15%;left:50%;transform:translateX(-50%);background:#231c1bea;padding:10px 18px;border-radius:6px;opacity:0;transition:opacity .2s}
+#notice.show{opacity:1}#stepper{display:none}
+@media(max-width:790px),(pointer:coarse){#stepper{display:flex}footer{flex-wrap:wrap;gap:16px}#path{width:100%}#path p{display:none}button{padding:9px 10px;min-height:40px}nav{gap:5px}h1{font-size:20px}section>svg{display:none}small{font-size:10px}#hud{padding:18px}section{gap:5px}.icon{width:38px}header button{font-size:12px}#track{margin:9px 0 0}footer nav{font-size:13px}}
+@media(max-width:490px){#hud{padding:16px 10px}footer{gap:11px}footer nav button{padding:9px}#stepper .icon{width:34px}#name{font-size:12px}#walk svg{display:none}header nav button{padding:8px}h1{letter-spacing:.06em}#meter{font-size:11px}}
+@media(max-width:380px){header nav button{font-size:11px;padding:6px 4px}.icon{width:29px}h1{font-size:16px}}[hidden]{display:none!important}@media(max-width:420px){header nav{gap:4px}header nav button{padding:6px;font-size:11px}h1{font-size:16px}header .icon{width:29px}}@media(max-width:340px){header nav{flex-wrap:wrap;max-width:172px;justify-content:end}}</style>
+<div id="hud"><header><section><svg width="44" height="50" viewBox="0 0 44 50" fill="none" stroke="#ffe09b" stroke-width="2"><path d="M22 1V8M16 16V9H28V16M11 24V17H33V24M6 32V25H38V32M1 41V33H43V41M1 45H43M18 42V39Q22 32 26 39V42"/></svg><div><small>BABEL　/　01</small><h1>黄巾旅人</h1></div></section>
+<nav><button id="mode">第一人称</button><button id="reverse">看正面</button><button class="icon" id="pause" aria-label="暂停" title="暂停 / 播放（空格）">Ⅱ</button><button class="icon" id="home" aria-label="返回起点" title="返回起点（R）">↺</button></nav></header>
+<div role="status" id="notice">载入远景…</div>
+<footer><div id="path"><div><span id="name">观景台</span><span id="meter"></span></div><span id="track"><i id="fill"></i></span><p>W / S 行走　·　拖动环视　·　V 切换视角　·　H 隐藏</p></div>
+<nav id="stepper"><button class="icon" id="back" aria-label="后退">↓</button><button class="icon" id="next" aria-label="前进">↑</button></nav>
+<nav><button id="pillars">拱柱后</button><button id="walk"><svg width="13" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M2 1L13 7 2 13Z"/></svg><span id="walkText">沿阶漫游</span></button></nav></footer></div>
+<script>/*CODE*/</script></html>

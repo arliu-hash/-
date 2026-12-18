@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/makehumancommunity/mpfb2",
+  "commit": "232321450cb8f1090efb30dd70465c6749dc94d6",
+  "files": {
+    "african-male-young.target.gz": {
+      "path": "src/mpfb/data/targets/macrodetails/african-male-young.target.gz",
+      "git_blob_sha1": "9766ea5744d25cbe5fac564ec5c2a67c2020d78e",
+      "bytes": 132860
+    },
+    "rig.default.json": {
+      "path": "src/mpfb/data/rigs/standard/rig.default.json",
+      "git_blob_sha1": "85900f3ac30228f403eadb10cb370f2f99f41263",
+      "bytes": 126355
+    },
+    "asian-male-young.target.gz": {
+      "path": "src/mpfb/data/targets/macrodetails/asian-male-young.target.gz",
+      "git_blob_sha1": "bdf5b7e7c91df84ef277e312d9809ee62475f2c4",
+      "bytes": 130005
+    },
+    "base.obj": {
+      "path": "src/mpfb/data/3dobjs/base.obj",
+      "git_blob_sha1": "d26635e9326e3cca30778fd7b9c00062b03cce09",
+      "bytes": 1749303
+    },
+    "universal-male-young-averagemuscle-averageweight.target.gz": {
+      "path": "src/mpfb/data/targets/macrodetails/universal-male-young-averagemuscle-averageweight.target.gz",
+      "git_blob_sha1": "4cc4b83c564a121719ce45f0389e50b01932f358",
+      "bytes": 76
+    },
+    "weights.default.json": {
+      "path": "src/mpfb/data/rigs/standard/weights.default.json",
+      "git_blob_sha1": "1328020289b65b019f0881841bf40418c315fef7",
+      "bytes": 5034981
+    },
+    "caucasian-male-young.target.gz": {
+      "path": "src/mpfb/data/targets/macrodetails/caucasian-male-young.target.gz",
+      "git_blob_sha1": "a422546d7026c93e17f04679249f5c7e2d3b7800",
+      "bytes": 127922
+    }
+  }
+}

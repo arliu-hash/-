@@ -1,0 +1,30 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>巴别塔 · 第三层 · 石屑与余响</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#7cbbbe;font:14px/1.5 system-ui;color:#fff7db;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,.corner,#load{position:fixed;z-index:2}
+header{top:0;left:0;right:0;padding:3.3vh 3.5vw 70px;background:linear-gradient(#2318166b,transparent);pointer-events:none;text-shadow:0 1px 5px #56230b6e}
+small{font:600 12px system-ui;letter-spacing:3px}h1{font:600 clamp(25px,2.4vw,42px)/1.2 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.12em;margin:9px 0}.corner{top:4vh;right:3.3vw}
+footer{bottom:0;left:0;right:0;background:linear-gradient(transparent,#261e19ac);padding:47px 3.5vw 22px;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:#263a37cc;color:inherit;backdrop-filter:blur(8px);pointer-events:auto}button:hover{background:#30655c}
+nav{display:flex;gap:4px;background:#273834d9;border-radius:12px;padding:4px;pointer-events:auto}nav button{background:transparent;white-space:nowrap}button.on{background:#fff1d5;color:#513728}#play{background:#a14335ed}#load{inset:0;display:grid;place-items:center;letter-spacing:4px;background:#36605b}p{margin:0 0 7px;text-shadow:0 1px 4px #2b1b11}
+.hide header,.hide footer,.hide .corner{display:none}#restore{position:fixed;top:20px;right:20px;display:none;opacity:0;background:transparent}.hide #restore{display:block}.hide #restore:hover{background:#273834d9;opacity:1}
+@media(max-width:970px){p{display:none}footer{justify-content:center}button{font-size:13px;padding:9px}.corner{top:20px}}@media(max-width:580px){nav{max-width:98vw;overflow:auto}nav button{padding:7px}header small{font-size:9px;letter-spacing:1px}.corner button{font-size:12px;padding:8px}footer{padding:30px 1vw 14px}}
+#action{z-index:3;position:fixed;left:50%;bottom:94px;transform:translateX(-50%);white-space:nowrap;background:#203c39ed;box-shadow:0 3px 14px #52372133,inset 0 0 0 1px #fff4cf55;overflow:hidden;padding:8px 18px 8px 9px;border-radius:25px;font-weight:500;letter-spacing:1px}
+#action:hover{background:#275c54}
+#action::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:#ffd296;width:var(--p)}
+kbd{background:#fff0d3;color:#623c2a;display:inline-grid;place-items:center;border-radius:50%;width:27px;height:27px;font:600 15px system-ui;margin-right:10px}
+.hide #action{display:none}
+.corner{display:flex;gap:6px}
+#motion,#audio{background:#203c39bc}
+#motion[aria-pressed=true],#audio[aria-pressed=true]{color:#ffe1a4}
+@media(max-width:740px){
+header{padding:11px 14px 55px}h1{font-size:19px;margin:4px 0}.corner{top:75px;right:auto;left:12px;gap:3px}.corner button{font-size:12px;padding:7px 6px}
+#action{bottom:78px}nav{max-width:98vw;overflow:auto}
+}
+@media(max-height:490px){.corner{top:8px;right:8px;left:auto}header{display:none}#action{bottom:58px}footer{padding-bottom:4px}}
+#veil{position:fixed;inset:0;opacity:0;pointer-events:none;background:#ffeecb;z-index:1}#pad{position:fixed;bottom:120px;left:18px;display:none}.hide #pad{display:none}
+@media(pointer:coarse){#pad{display:grid;gap:6px}#pad button{touch-action:none;font-size:20px}}
+__CSS__</style>__HUD__<div id="veil"></div><div id="pad"><button data-v="1">↑</button><button data-v="-1">↓</button></div>
+<header><small id=zone>BABEL　 /　03 A</small><h1 id=title>塔外雕刻长廊</h1></header><div class=corner><button id=lens title="F 切换细节机位">近看</button><button id=audio aria-pressed=false>声音关</button><button id=motion>动态开</button><button id=play>▷　自动漫游</button> <button id=reset>回到起点</button> <button id=hide>隐藏</button></div>
+<button id=action hidden><kbd>E</kbd><span id=verb></span></button><footer><nav id=views></nav><nav hidden id=macros></nav><p>WASD 行走　E 互动　G 带路　F 近看　H 隐藏</p></footer><button id=restore>显示界面</button><div id=load>正在进入雕刻长廊</div>
+<script id=payload type=application/octet-stream>__SCENE__</script><script>__APP__</script></html>
